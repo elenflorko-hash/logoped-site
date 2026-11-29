@@ -28,7 +28,7 @@
         <a href="#prices">Цены</a>
         <a href="#schedule">Расписание</a>
         <a href="#faq">Вопросы</a>
-        <a href="#contacts" class="btn btn--small" data-contact>Записаться</a>
+        <a href="#contacts" class="btn btn--small">Записаться</a>
       </nav>
       <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -565,21 +565,7 @@
     <img src="" alt="">
   </div>
 
-  <div class="contact-modal" id="contactModal" hidden role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
-    <div class="contact-modal__panel">
-      <button class="contact-modal__close" type="button" aria-label="Закрыть">&times;</button>
-      <h3 id="contactModalTitle">Как удобнее связаться?</h3>
-      <p class="contact-modal__slot" id="contactModalSlot"></p>
-      <div class="contact-modal__actions">
-        <a class="btn btn--small" id="contactWhatsApp" href="https://wa.me/79267214261" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn btn--small btn--ghost" id="contactTelegram" href="https://t.me/+79267214261" target="_blank" rel="noopener">Telegram</a>
-        <a class="btn btn--small btn--ghost" href="tel:+79267214261">Позвонить</a>
-        <button class="btn btn--small btn--ghost" type="button" id="contactCopy">Скопировать e-mail</button>
-        <a class="btn btn--small btn--ghost" id="contactMail" href="mailto:florko.e@yandex.ru">Открыть почту</a>
-      </div>
-      <p class="contact-modal__hint" id="contactCopyHint"></p>
-    </div>
-  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="js/main.js"></script>
 </body>
