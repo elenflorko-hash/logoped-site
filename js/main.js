@@ -92,3 +92,75 @@ document.addEventListener("keydown", (e) => {
   document.querySelector('.hero__nav--prev').addEventListener('click', function () { show(current - 1); });
 })();
 
+/* Модальное окно «Как связаться» вместо почтового клиента */
+(function () {
+  var modal = document.getElementById('contactModal');
+  if (!modal) return;
+  var slot = document.getElementById('contactModalSlot');
+  var wa = document.getElementById('contactWhatsApp');
+  var tg = document.getElementById('contactTelegram');
+  var mail = document.getElementById('contactMail');
+  var copyBtn = document.getElementById('contactCopy');
+  var hint = document.getElementById('contactCopyHint');
+  var PHONE = '79267214261';
+  var EMAIL = 'florko.e@yandex.ru';
+
+  function openContactModal(mailto, subject) {
+    mail.setAttribute('href', mailto);
+    slot.textContent = subject || 'Напишите мне любым удобным способом';
+    wa.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(subject || 'Здравствуйте! Хотела бы записаться на занятие');
+    tg.href = 'https://t.me/+' + PHONE;
+    hint.textContent = '';
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeContactModal() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!modal.hidden && (e.target === modal || e.target.closest('.contact-modal__close'))) {
+      closeContactModal();
+      return;
+    }
+    var link = e.target.closest('a[href^="mailto:"]');
+    if (link) {
+      e.preventDefault();
+      var href = link.getAttribute('href');
+      var qIndex = href.indexOf('?');
+      var addr = qIndex === -1 ? href : href.slice(0, qIndex);
+      var subject = qIndex === -1 ? '' : decodeURIComponent(href.slice(qIndex + 1).replace(/^subject=/, ''));
+      openContactModal(addr, subject);
+      return;
+    }
+    var cta = e.target.closest('[data-contact]');
+    if (cta) {
+      e.preventDefault();
+      openContactModal('mailto:' + EMAIL, '');
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) closeContactModal();
+  });
+
+  copyBtn.addEventListener('click', function () {
+    function done() { hint.textContent = 'Адрес скопирован: ' + EMAIL; }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = EMAIL;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (err) { hint.textContent = EMAIL; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(EMAIL).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+})();
+

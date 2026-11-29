@@ -528,3 +528,41 @@
 @media (prefers-reduced-motion: reduce) {
   .schedule__garland .bulb { animation: none; }
 }
+
+/* Модальное окно «Как связаться» */
+.contact-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(25, 24, 18, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.contact-modal[hidden] { display: none; }
+.contact-modal__panel {
+  position: relative;
+  width: min(440px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 24px;
+}
+.contact-modal__panel h3 { margin: 0 0 6px; font-size: 1.2rem; color: var(--ink); }
+.contact-modal__slot { margin: 0 0 18px; color: var(--ink-soft); font-size: 0.95rem; }
+.contact-modal__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.contact-modal__actions .btn { flex: 1 1 45%; text-align: center; }
+.contact-modal__close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: 0;
+  background: none;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.contact-modal__hint { margin: 14px 0 0; min-height: 1.2em; color: var(--olive-dark); font-size: 0.9rem; }
