@@ -92,50 +92,6 @@ document.addEventListener("keydown", (e) => {
   document.querySelector('.hero__nav--prev').addEventListener('click', function () { show(current - 1); });
 })();
 
-/* Клик по почте/ячейке расписания: копируем адрес и показываем уведомление */
-(function () {
-  var toast = document.getElementById('toast');
-  if (!toast) return;
-  var hideTimer = null;
-
-  function showToast(text) {
-    toast.textContent = text;
-    toast.classList.add('is-visible');
-    clearTimeout(hideTimer);
-    hideTimer = setTimeout(function () { toast.classList.remove('is-visible'); }, 4000);
-  }
-
-  function copyEmail(addr, subject) {
-    function done() {
-      showToast(subject ? 'Адрес скопирован. В письме укажите: «' + subject + '»' : 'Адрес скопирован: ' + addr);
-    }
-    function fallback() {
-      var ta = document.createElement('textarea');
-      ta.value = addr;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); done(); } catch (err) { showToast('Адрес: ' + addr); }
-      document.body.removeChild(ta);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(addr).then(done, fallback);
-    } else {
-      fallback();
-    }
-  }
-
-  document.addEventListener('click', function (e) {
-    var link = e.target.closest('a[href^="mailto:"]');
-    if (!link) return;
-    e.preventDefault();
-    var href = link.getAttribute('href');
-    var qIndex = href.indexOf('?');
-    var addr = qIndex === -1 ? href.slice(7) : href.slice(7, qIndex);
-    var subject = qIndex === -1 ? '' : decodeURIComponent(href.slice(qIndex + 1).replace(/^subject=/, ''));
-    copyEmail(addr, subject);
-  });
-})();
-
 /* Форма отзыва: отправка на почту через Web3Forms; без ключа — тестовый режим */
 (function () {
   var form = document.getElementById('reviewForm');
