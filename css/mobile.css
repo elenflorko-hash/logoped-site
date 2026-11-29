@@ -1,0 +1,73 @@
+@media (max-width: 960px) {
+  .hero__inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero__photo { max-width: 420px; }
+  .about__grid { grid-template-columns: 1fr; gap: 36px; }
+  .steps { grid-template-columns: 1fr; }
+  .steps::before { display: none; }
+  .step__time { top: 24px; right: 22px; }
+  .contacts__grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
+@media (max-width: 760px) {
+  .nav {
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 20px 24px 28px;
+    gap: 18px;
+    transform: translateY(-130%);
+    transition: transform 0.3s ease;
+  }
+  .nav.is-open { transform: none; }
+  .nav > a:not(.btn) { font-size: 1.05rem; }
+  .nav .btn { text-align: center; }
+  .burger { display: block; }
+
+  .section { padding: 64px 0; }
+  .hero { padding: 48px 0 64px; }
+  .section__head { margin-bottom: 36px; }
+
+  .marquee__sleigh { width: 92px; }
+  .marquee__unit { font-size: 0.88rem; gap: 14px; }
+
+
+  .services__grid { grid-template-columns: 1fr; }
+  .prices__grid { grid-template-columns: 1fr; max-width: none; }
+  .footer__inner { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 18px; }
+  .service__signs { grid-template-columns: 1fr; }
+  .hero__actions .btn { width: 100%; text-align: center; }
+  .price { padding: 30px 24px; }
+  .price__value { font-size: 2rem; }
+  .step { padding: 26px 24px; }
+}
+
+/* Документы на мобильных */
+@media (max-width: 860px) {
+  .doc-card { flex-direction: column; }
+  .doc-card img {
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    height: 280px;
+    object-fit: contain;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+  .doc-card figcaption { padding: 20px 22px 24px; }
+}
+
+/* Институты и расписание на мобильных */
+@media (max-width: 860px) {
+  .edu-grid { grid-template-columns: 1fr; gap: 16px; }
+  .schedule__table { font-size: 0.8rem; }
+  .schedule__table th, .schedule__table td { padding: 8px 6px; }
+}

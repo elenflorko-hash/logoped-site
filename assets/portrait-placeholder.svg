@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Здесь будет фото Елены Николаевны">
+  <rect width="400" height="500" rx="14" fill="#efeade"/>
+  <circle cx="200" cy="185" r="72" fill="#cfd4bd"/>
+  <path d="M75 420c0-72 56-118 125-118s125 46 125 118v30H75z" fill="#cfd4bd"/>
+  <text x="200" y="478" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" fill="#8a8474">Фото: assets/photo.jpg</text>
+</svg>
