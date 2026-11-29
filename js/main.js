@@ -170,7 +170,7 @@ document.addEventListener("keydown", (e) => {
     })
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        if (data.success) { showThanks(false); }
+        if (data.success) { showThanks(false); if (window.ym) ym(114767307, 'reachGoal', 'review_sent'); }
         else { btn.disabled = false; status.textContent = 'Не получилось отправить. Напишите мне напрямую: florko.e@yandex.ru'; }
       })
       .catch(function () {
@@ -228,6 +228,7 @@ document.addEventListener("keydown", (e) => {
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (data.success) {
+          if (window.ym) ym(114767307, 'reachGoal', 'booking_sent');
           var thanks = document.createElement('p');
           thanks.className = 'booking__thanks';
           thanks.textContent = 'Спасибо! Заявка отправлена. Я свяжусь с вами для подтверждения.';
