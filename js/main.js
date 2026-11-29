@@ -180,3 +180,68 @@ document.addEventListener("keydown", (e) => {
   });
 })();
 
+/* Запись из расписания: кнопка «Свободно» открывает форму заявки */
+(function () {
+  var modal = document.getElementById('bookingModal');
+  if (!modal) return;
+  var slotText = document.getElementById('bookingSlot');
+  var subject = document.getElementById('bookingSubject');
+  var slotField = document.getElementById('bookingSlotField');
+  var form = document.getElementById('bookingForm');
+  var status = document.getElementById('bookingStatus');
+
+  function open(slot) {
+    slotText.textContent = slot;
+    subject.value = 'Запись: ' + slot;
+    slotField.value = slot;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    form.querySelector('input[name="name"]').focus();
+  }
+
+  function close() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.free__btn');
+    if (btn) { open(btn.getAttribute('data-slot')); return; }
+    if (e.target === modal || e.target.closest('.booking__close')) close();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) close();
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.textContent = '';
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' }
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data.success) {
+          var thanks = document.createElement('p');
+          thanks.className = 'booking__thanks';
+          thanks.textContent = 'Спасибо! Заявка отправлена. Я свяжусь с вами для подтверждения.';
+          form.replaceChildren(thanks);
+          setTimeout(close, 2500);
+        } else {
+          btn.disabled = false;
+          status.textContent = 'Не получилось отправить. Напишите мне напрямую: florko.e@yandex.ru';
+        }
+      })
+      .catch(function () {
+        btn.disabled = false;
+        status.textContent = 'Не получилось отправить. Напишите мне напрямую: florko.e@yandex.ru';
+      });
+  });
+})();
+
