@@ -412,6 +412,88 @@
   font-size: 0.88rem;
 }
 
+/* Отзывы */
+.review-list {
+  max-width: 640px;
+  margin: 0 auto 24px;
+}
+.review-list__empty {
+  margin: 0;
+  padding: 18px 22px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+.review-list blockquote.review {
+  margin: 0 0 14px;
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.review-list blockquote.review p { margin: 0 0 8px; }
+.review-list blockquote.review footer { color: var(--ink-soft); font-size: 0.85rem; }
+
+.review-form {
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+.review-form label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+.review-form label span {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.review-form input,
+.review-form textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.review-form textarea { resize: vertical; min-height: 110px; }
+.review-form input:focus,
+.review-form textarea:focus { outline: 2px solid var(--olive); border-color: transparent; }
+.review-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+@media (max-width: 600px) {
+  .review-form { padding: 20px 18px; }
+  .review-form__row { grid-template-columns: 1fr; }
+}
+.review-form .btn { width: 100%; text-align: center; }
+.review-form__status {
+  margin: 12px 0 0;
+  min-height: 1.2em;
+  color: #a4543f;
+  font-size: 0.9rem;
+}
+.review-form__thanks {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--olive-dark);
+}
+
 /* Галерея */
 .gallery__stage { position: relative; }
 

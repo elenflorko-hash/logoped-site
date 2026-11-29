@@ -136,3 +136,47 @@ document.addEventListener("keydown", (e) => {
   });
 })();
 
+/* Форма отзыва: отправка на почту через Web3Forms; без ключа — тестовый режим */
+(function () {
+  var form = document.getElementById('reviewForm');
+  if (!form) return;
+  var status = document.getElementById('reviewFormStatus');
+
+  function showThanks(testMode) {
+    var thanks = document.createElement('p');
+    thanks.className = 'review-form__thanks';
+    thanks.textContent = 'Спасибо! Ваш отзыв получен. Я свяжусь с вами после проверки.';
+    form.replaceChildren(thanks);
+    if (testMode) {
+      var note = document.createElement('p');
+      note.className = 'review-form__status';
+      note.textContent = 'Тестовый режим: ключ отправки ещё не подключён, письмо не ушло.';
+      form.appendChild(note);
+    }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.textContent = '';
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var key = form.querySelector('[name="access_key"]').value;
+    if (key === 'YOUR_ACCESS_KEY') { showThanks(true); return; }
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { Accept: 'application/json' }
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data.success) { showThanks(false); }
+        else { btn.disabled = false; status.textContent = 'Не получилось отправить. Напишите мне напрямую: florko.e@yandex.ru'; }
+      })
+      .catch(function () {
+        btn.disabled = false;
+        status.textContent = 'Не получилось отправить. Напишите мне напрямую: florko.e@yandex.ru';
+      });
+  });
+})();
+
