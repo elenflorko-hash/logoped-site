@@ -416,7 +416,7 @@
           <p class="section__lead">Выберите удобное время из свободных окошек. Если нужного времени нет &mdash; напишите мне, добавлю вас в лист ожидания.</p>
         </div>
         <div class="schedule__wrap reveal">
-          <!-- Как обновлять без программиста: свободная ячейка — <td class="free"><a href="mailto:florko.e@yandex.ru?subject=Запись: ДЕНЬ ВРЕМЯ">Свободно</a></td>, занятая — <td class="busy">Занято</td>. -->
+          <!-- Как обновлять без программиста: свободная ячейка — <td class="free"><a href="mailto:florko.e@yandex.ru?subject=Запись: ДЕНЬ ВРЕМЯ">Свободно</a></td>, занятая — <td class="busy">Занято</td>, спорная — <td class="check"><a href="mailto:florko.e@yandex.ru?subject=Запись: ДЕНЬ ВРЕМЯ (уточнить)">Уточняйте</a></td>. -->
           <svg class="schedule__garland" viewBox="0 0 780 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M0 14 Q65 48 130 14 Q195 48 260 14 Q325 48 390 14 Q455 48 520 14 Q585 48 650 14 Q715 48 780 14" fill="none" stroke="#58643f" stroke-width="4" stroke-linecap="round"/>
             <circle class="bulb" cx="130" cy="14" r="3.5" fill="#bf3b2e" style="animation-delay:-1.3s"/>
@@ -465,11 +465,12 @@
               <tr><th>13:00</th><td class="free"><a href="mailto:florko.e@yandex.ru?subject=Запись: пн 13:00">Свободно</a></td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="free"><a href="mailto:florko.e@yandex.ru?subject=Запись: пт 13:00">Свободно</a></td></tr>
               <tr><th>14:00</th><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td></tr>
               <tr><th>15:00</th><td class="busy">Занято</td><td class="free"><a href="mailto:florko.e@yandex.ru?subject=Запись: вт 15:00">Свободно</a></td><td class="busy">Занято</td><td class="free"><a href="mailto:florko.e@yandex.ru?subject=Запись: чт 15:00">Свободно</a></td><td class="busy">Занято</td></tr>
-              <tr><th>16:00</th><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td></tr>
+              <tr><th>16:00</th><td class="busy">Занято</td><td class="check"><a href="mailto:florko.e@yandex.ru?subject=Запись: вт 16:00 (уточнить)">Уточняйте</a></td><td class="busy">Занято</td><td class="check"><a href="mailto:florko.e@yandex.ru?subject=Запись: чт 16:00 (уточнить)">Уточняйте</a></td><td class="busy">Занято</td></tr>
               <tr><th>17:00</th><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="free"><a href="mailto:florko.e@yandex.ru?subject=Запись: пт 17:00">Свободно</a></td></tr>
-              <tr><th>18:00</th><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td></tr>
+              <tr><th>18:00</th><td class="check"><a href="mailto:florko.e@yandex.ru?subject=Запись: пн 18:00 (уточнить)">Уточняйте</a></td><td class="busy">Занято</td><td class="check"><a href="mailto:florko.e@yandex.ru?subject=Запись: ср 18:00 (уточнить)">Уточняйте</a></td><td class="busy">Занято</td><td class="busy">Занято</td></tr>
             </tbody>
           </table>
+          <p class="schedule__legend"><span><span class="dot dot--free"></span>Свободно</span><span><span class="dot dot--busy"></span>Занято</span><span><span class="dot dot--check"></span>Уточняйте</span></p>
           <svg class="schedule__presents" viewBox="0 0 760 92" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect x="298" y="48" width="72" height="42" rx="6" fill="#c98f5f"/>
             <rect x="292" y="34" width="84" height="16" rx="5" fill="#58643f"/>

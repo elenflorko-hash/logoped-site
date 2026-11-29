@@ -354,6 +354,8 @@
 
 .schedule__table {
   width: 100%;
+  min-width: 620px;
+  table-layout: fixed;
   border-collapse: collapse;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -370,7 +372,8 @@
 }
 
 .schedule__table thead th {
-  background: var(--bg-alt);
+  background: var(--olive);
+  color: #fff;
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -398,11 +401,46 @@
 .schedule__table td.free a:hover { background: var(--olive); color: #fff; }
 
 .schedule__table td.busy {
-  color: var(--khaki);
-  background: #f1eee5;
-  opacity: 0.55;
+  color: #9c6f57;
+  background: #f0e0d5;
   font-size: 0.85rem;
 }
+
+.schedule__table td.check {
+  background: #f7ead2;
+}
+
+.schedule__table td.check a {
+  display: block;
+  color: #8a6a3c;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.schedule__table td.check a:hover { background: #e3a94f; color: #fff; }
+
+.schedule__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 26px;
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+.schedule__legend .dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 7px;
+  border-radius: 4px;
+  vertical-align: -1px;
+}
+.dot--free { background: #dcead0; }
+.dot--busy { background: #f0e0d5; border: 1px solid #e3cbb8; }
+.dot--check { background: #f7ead2; }
 
 .schedule__note {
   margin-top: 16px;
