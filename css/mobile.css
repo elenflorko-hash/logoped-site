@@ -50,19 +50,11 @@
   .step { padding: 26px 24px; }
 }
 
-/* Документы на мобильных */
+/* Документы на мобильных: лента листается свайпом, стрелки не нужны */
 @media (max-width: 860px) {
-  .doc-card { flex-direction: column; }
-  .doc-card img {
-    width: 100%;
-    max-width: none;
-    min-height: 0;
-    height: 280px;
-    object-fit: contain;
-    border-right: none;
-    border-bottom: 1px solid var(--line);
-  }
-  .doc-card figcaption { padding: 20px 22px 24px; }
+  .docs__nav { display: none; }
+  .doc-card img { height: 250px; }
+  .doc-card figcaption { padding: 18px 18px 20px; }
 }
 
 /* Институты и расписание на мобильных */

@@ -57,6 +57,25 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
 });
 
+/* Лента документов: стрелки прокручивают ряд, на мобильных — свайп */
+(function () {
+  var list = document.getElementById('docsList');
+  if (!list) return;
+  var prev = document.querySelector('.docs__btn--prev');
+  var next = document.querySelector('.docs__btn--next');
+  function step() { return Math.max(280, list.clientWidth * 0.8); }
+  function update() {
+    var max = list.scrollWidth - list.clientWidth - 2;
+    prev.disabled = list.scrollLeft <= 2;
+    next.disabled = list.scrollLeft >= max;
+  }
+  prev.addEventListener('click', function () { list.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  next.addEventListener('click', function () { list.scrollBy({ left: step(), behavior: 'smooth' }); });
+  list.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+
 /* Падающий снег */
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
