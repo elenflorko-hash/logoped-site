@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elenflorko-hash.github.io/logoped-site/sitemap.xml
