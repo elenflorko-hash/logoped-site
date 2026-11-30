@@ -17,6 +17,26 @@
   <link rel="stylesheet" href="css/blocks.css">
   <link rel="stylesheet" href="css/mobile.css">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="canonical" href="https://elenflorko-hash.github.io/logoped-site/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Логопед-дефектолог Елена Николаевна Флорко",
+    "image": "https://elenflorko-hash.github.io/logoped-site/assets/photo.jpg",
+    "url": "https://elenflorko-hash.github.io/logoped-site/",
+    "telephone": "+79267214261",
+    "priceRange": "1000 ₽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Дубна",
+      "streetAddress": "ул. Станционная, 32",
+      "addressCountry": "RU"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 56.738994, "longitude": 37.162788 },
+    "description": "Логопед-дефектолог: диагностика и коррекция речи у детей от 4 лет. ОНР, звукопроизношение, дисграфия, дислексия. Очный приём в Дубне."
+  }
+  </script>
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -568,6 +588,7 @@
           <input type="hidden" name="access_key" value="37e0dcf2-429f-4e87-a8e6-5cb69fe34e90">
           <input type="hidden" name="subject" value="Новый отзыв с сайта">
           <input type="hidden" name="from_name" value="Сайт Флорко Елена Николаевна">
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
           <div class="review-form__row">
             <label><span>Как вас зовут *</span><input type="text" name="name" placeholder="Например, мама Маши" required></label>
             <label><span>Контакт для связи</span><input type="text" name="contact" placeholder="Телефон или мессенджер &mdash; по желанию"></label>
@@ -620,17 +641,16 @@
     <img src="" alt="">
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <div class="booking" id="bookingModal" hidden>
+  <div class="booking" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" hidden>
     <div class="booking__dialog">
       <button class="booking__close" type="button" aria-label="Закрыть">&times;</button>
-      <h3>Запись на занятие</h3>
+      <h3 id="bookingTitle">Запись на занятие</h3>
       <p class="booking__slot" id="bookingSlot"></p>
       <form class="booking__form" id="bookingForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
         <input type="hidden" name="access_key" value="37e0dcf2-429f-4e87-a8e6-5cb69fe34e90">
         <input type="hidden" name="subject" id="bookingSubject" value="">
         <input type="hidden" name="from_name" value="Сайт Флорко Елена Николаевна">
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
         <input type="hidden" name="Время" id="bookingSlotField" value="">
         <label><span>Как вас зовут *</span><input type="text" name="name" placeholder="Например, мама Маши" required></label>
         <label><span>Телефон или мессенджер *</span><input type="text" name="contact" placeholder="Куда вам ответить" required></label>

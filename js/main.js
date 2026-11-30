@@ -146,7 +146,10 @@ document.addEventListener("keydown", (e) => {
   var form = document.getElementById('bookingForm');
   var status = document.getElementById('bookingStatus');
 
+  var lastFocused = null;
+
   function open(slot) {
+    lastFocused = document.activeElement;
     slotText.textContent = slot;
     subject.value = 'Запись: ' + slot;
     slotField.value = slot;
@@ -158,6 +161,8 @@ document.addEventListener("keydown", (e) => {
   function close() {
     modal.hidden = true;
     document.body.style.overflow = '';
+    if (lastFocused && document.contains(lastFocused)) lastFocused.focus();
+    lastFocused = null;
   }
 
   document.addEventListener('click', function (e) {

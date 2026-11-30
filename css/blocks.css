@@ -617,25 +617,6 @@
   .schedule__garland .bulb { animation: none; }
 }
 
-/* Всплывающее уведомление «адрес скопирован» */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 28px;
-  transform: translate(-50%, 20px);
-  z-index: 120;
-  background: var(--olive-dark);
-  color: #fff;
-  font-size: 0.95rem;
-  padding: 12px 22px;
-  border-radius: 999px;
-  box-shadow: var(--shadow);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
-
 /* ============ Модалка записи на занятие ============ */
 .booking[hidden] { display: none; }
 .booking {
