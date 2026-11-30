@@ -244,6 +244,7 @@
   display: flex;
   gap: 20px;
   overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x proximity;
   scrollbar-width: thin;
   scrollbar-color: var(--olive) transparent;
