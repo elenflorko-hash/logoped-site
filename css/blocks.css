@@ -710,3 +710,30 @@
 .review-form .form-consent span,
 .booking__form .form-consent span { display: inline; margin: 0; font-weight: 500; font-size: 0.85rem; color: var(--ink-soft); }
 .form-consent input[type="checkbox"] { width: auto; margin-top: 3px; accent-color: var(--olive); }
+.form-consent a { color: var(--olive-dark); text-decoration: underline; text-underline-offset: 2px; }
+
+/* Подсказка «как найти кабинет» под картой */
+.contacts__way {
+  padding: 14px 18px;
+  background: var(--olive-dark);
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+/* Сноска в футере: оговорка + ссылка на политику */
+.footer__note { flex-basis: 100%; color: #98a08e; }
+.footer a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Страница политики обработки персональных данных */
+.privacy { padding: 64px 0 96px; }
+.privacy__inner { max-width: 780px; }
+.privacy__inner h1 { font-size: clamp(1.6rem, 3.2vw, 2.25rem); }
+.privacy__updated { color: var(--ink-soft); font-size: 0.9rem; margin: 10px 0 30px; }
+.privacy__inner h3 { margin: 26px 0 8px; }
+.privacy__inner p, .privacy__inner li { color: var(--ink-soft); font-size: 0.97rem; }
+.privacy__inner p { margin-top: 10px; }
+.privacy__inner ul { margin: 8px 0 0 22px; }
+.privacy__inner li { margin-top: 6px; }
+.privacy__inner a { color: var(--olive-dark); text-decoration: underline; text-underline-offset: 2px; }
+.privacy__back { margin-top: 36px; }
+.privacy__back a { text-decoration: none; }
