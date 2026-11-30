@@ -73,6 +73,7 @@ document.addEventListener("keydown", (e) => {
   next.addEventListener('click', function () { list.scrollBy({ left: step(), behavior: 'smooth' }); });
   list.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update);
+  window.addEventListener('load', update);
   update();
 })();
 
