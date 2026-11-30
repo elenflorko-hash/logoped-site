@@ -435,7 +435,6 @@
               <li>Рекомендации для родителей между занятиями</li>
               <li>Оптимальный ритм &mdash; 2 раза в неделю (8 занятий в месяц)</li>
             </ul>
-            <a href="#contacts" class="btn">Записаться на занятие</a>
           </div>
         </div>
         <p class="prices__note reveal">Продолжительность занятия зависит от возраста и состояния ребёнка&nbsp;&mdash; уточню после диагностики.</p>
@@ -449,10 +448,10 @@
         <div class="section__head reveal">
           <p class="section__eyebrow">Запись</p>
           <h2>Расписание свободных мест</h2>
-          <p class="section__lead">Выберите удобное время из свободных окошек. Если нужного времени нет &mdash; напишите мне, добавлю вас в лист ожидания.</p>
+          <p class="section__lead">Актуальные окна для регулярных занятий (подбор постоянного времени проводится после первичной диагностики). Если подходящего времени нет &mdash; напишите мне, добавлю вас в лист ожидания.</p>
         </div>
         <div class="schedule__wrap reveal">
-          <!-- Как обновлять без программиста: свободная ячейка — <td class="free"><button class="free__btn" data-slot="ДЕНЬ ВРЕМЯ">Свободно</button></td> (открывает форму записи), занятая — <td class="busy">Занято</td>. Если нужна запись письмом: <a href="mailto:florko.e@yandex.ru?subject=Запись: ДЕНЬ ВРЕМЯ">Свободно</a>. -->
+          <!-- Как обновлять без программиста: свободная ячейка — <td class="free">Свободно</td>, занятая — <td class="busy">Занято</td>. Таблица информационная, кнопок внутри нет. -->
           <svg class="schedule__garland" viewBox="0 0 780 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M0 14 Q65 48 130 14 Q195 48 260 14 Q325 48 390 14 Q455 48 520 14 Q585 48 650 14 Q715 48 780 14" fill="none" stroke="#58643f" stroke-width="4" stroke-linecap="round"/>
             <circle class="bulb" cx="130" cy="14" r="3.5" fill="#bf3b2e" style="animation-delay:-1.3s"/>
@@ -494,16 +493,16 @@
               <tr><th>Время</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th></tr>
             </thead>
             <tbody>
-              <tr><th>9:00</th><td class="free"><button class="free__btn" data-slot="пн 9:00">Свободно</button></td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="free"><button class="free__btn" data-slot="пт 9:00">Свободно</button></td></tr>
-              <tr><th>10:00</th><td class="free"><button class="free__btn" data-slot="пн 10:00">Свободно</button></td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="free"><button class="free__btn" data-slot="пт 10:00">Свободно</button></td></tr>
-              <tr><th>11:00</th><td class="free"><button class="free__btn" data-slot="пн 11:00">Свободно</button></td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="free"><button class="free__btn" data-slot="пт 11:00">Свободно</button></td></tr>
-              <tr><th>12:00</th><td class="free"><button class="free__btn" data-slot="пн 12:00">Свободно</button></td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="free"><button class="free__btn" data-slot="пт 12:00">Свободно</button></td></tr>
-              <tr><th>13:00</th><td class="free"><button class="free__btn" data-slot="пн 13:00">Свободно</button></td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="free"><button class="free__btn" data-slot="пт 13:00">Свободно</button></td></tr>
+              <tr><th>9:00</th><td class="free">Свободно</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="free">Свободно</td></tr>
+              <tr><th>10:00</th><td class="free">Свободно</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="free">Свободно</td></tr>
+              <tr><th>11:00</th><td class="free">Свободно</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="free">Свободно</td></tr>
+              <tr><th>12:00</th><td class="free">Свободно</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="free">Свободно</td></tr>
+              <tr><th>13:00</th><td class="free">Свободно</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="free">Свободно</td></tr>
               <tr><th>14:00</th><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td></tr>
-              <tr><th>15:00</th><td class="busy">Занято</td><td class="free"><button class="free__btn" data-slot="вт 15:00">Свободно</button></td><td class="busy">Занято</td><td class="free"><button class="free__btn" data-slot="чт 15:00">Свободно</button></td><td class="busy">Занято</td></tr>
+              <tr><th>15:00</th><td class="busy">Занято</td><td class="free">Свободно</td><td class="busy">Занято</td><td class="free">Свободно</td><td class="busy">Занято</td></tr>
               <tr><th>16:00</th><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td></tr>
-              <tr><th>17:00</th><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="free"><button class="free__btn" data-slot="пт 17:00">Свободно</button></td></tr>
-              <tr><th>18:00</th><td class="busy">Занято</td><td class="free"><button class="free__btn" data-slot="вт 18:00">Свободно</button></td><td class="busy">Занято</td><td class="free"><button class="free__btn" data-slot="чт 18:00">Свободно</button></td><td class="busy">Занято</td></tr>
+              <tr><th>17:00</th><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="busy">Занято</td><td class="free">Свободно</td></tr>
+              <tr><th>18:00</th><td class="busy">Занято</td><td class="free">Свободно</td><td class="busy">Занято</td><td class="free">Свободно</td><td class="busy">Занято</td></tr>
             </tbody>
           </table>
           <svg class="schedule__presents" viewBox="0 0 760 92" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -523,6 +522,9 @@
             <circle cx="490" cy="26" r="4" fill="#efe6d2"/>
             <circle cx="499" cy="26" r="4" fill="#efe6d2"/>
           </svg>
+        </div>
+        <div class="schedule__cta reveal">
+          <a href="#contacts" class="btn">Записаться на диагностику</a>
         </div>
         <p class="schedule__note"><strong>С 9 ноября по 5 декабря занятия не проводятся</strong> &mdash; в этот период записываю только на диагностику. Занятия &mdash; пн&ndash;пт с 9:00 до 19:00; диагностика &mdash; в любой день, даже в выходной, по договорённости.</p>
       </div>
@@ -554,7 +556,7 @@
           </div>
           <div class="faq__item reveal">
             <h3>Что взять с собой на диагностику?</h3>
-            <p>Если есть &mdash; предыдущие заключения невролога, логопеда или выписки из медкарты. Специально готовить ребёнка не нужно.</p>
+            <p>Если есть &mdash; предыдущие заключения невролога, ЛОР-врача или логопеда, выписки из медкарты. Специально готовить ребёнка не нужно.</p>
           </div>
           <div class="faq__item reveal">
             <h3>Правила отмены и переноса занятий</h3>
@@ -614,7 +616,7 @@
           <ul class="contacts__list reveal">
             <li><a href="tel:+79267214261"><span>Телефон</span>+7 (926) 721-42-61</a></li>
             <li><a href="https://wa.me/79267214261" target="_blank" rel="noopener"><span>WhatsApp</span>Написать в WhatsApp</a></li>
-            <li><a href="https://t.me/+79267214261" target="_blank" rel="noopener"><span>Telegram</span>Написать в Telegram</a></li>
+            <li><a href="https://t.me/Elen_Florko" target="_blank" rel="noopener"><span>Telegram</span>@Elen_Florko</a></li>
             <li><a href="https://vk.com/eflorko" target="_blank" rel="noopener"><span>ВКонтакте</span>страница ВКонтакте</a></li>
             <li><a href="mailto:florko.e@yandex.ru"><span>Электронная почта</span>florko.e@yandex.ru</a></li>
             <li><span class="contacts__addr"><span>Адрес</span>Дубна, ул. Станционная, 32</span></li>
@@ -639,27 +641,6 @@
   <div class="lightbox" id="lightbox" hidden>
     <button class="lightbox__close" type="button" aria-label="Закрыть">&times;</button>
     <img src="" alt="">
-  </div>
-
-  <div class="booking" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" hidden>
-    <div class="booking__dialog">
-      <button class="booking__close" type="button" aria-label="Закрыть">&times;</button>
-      <h3 id="bookingTitle">Запись на занятие</h3>
-      <p class="booking__slot" id="bookingSlot"></p>
-      <form class="booking__form" id="bookingForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
-        <input type="hidden" name="access_key" value="37e0dcf2-429f-4e87-a8e6-5cb69fe34e90">
-        <input type="hidden" name="subject" id="bookingSubject" value="">
-        <input type="hidden" name="from_name" value="Сайт Флорко Елена Николаевна">
-        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-        <input type="hidden" name="Время" id="bookingSlotField" value="">
-        <label><span>Как вас зовут *</span><input type="text" name="name" placeholder="Например, мама Маши" required></label>
-        <label><span>Телефон или мессенджер *</span><input type="text" name="contact" placeholder="Куда вам ответить" required></label>
-        <label><span>Комментарий</span><textarea name="message" rows="3" placeholder="Возраст ребёнка, что вас беспокоит &mdash; по желанию"></textarea></label>
-        <label class="form-consent"><input type="checkbox" name="consent" required><span>Отправляя заявку, я даю согласие на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
-        <button class="btn" type="submit">Отправить заявку</button>
-        <p class="booking__status" id="bookingStatus"></p>
-      </form>
-    </div>
   </div>
 
   <script src="js/main.js"></script>
