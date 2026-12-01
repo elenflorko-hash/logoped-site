@@ -52,6 +52,11 @@
   .step { padding: 26px 24px; }
 }
 
+/* Контакты на узких экранах: карточки в одну колонку, номер не рвётся */
+@media (max-width: 560px) {
+  .contacts__list { grid-template-columns: 1fr; }
+}
+
 /* Документы на мобильных: лента листается свайпом, стрелки не нужны */
 @media (max-width: 860px) {
   .docs__nav { display: none; }

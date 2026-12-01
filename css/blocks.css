@@ -180,7 +180,7 @@
   font-size: 0.92rem;
   color: #fff !important;
 }
-.contacts__list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.contacts__list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .contacts__list > li:last-child { grid-column: 1 / -1; }
 .contacts__list a, .contacts__addr {
   display: flex;
