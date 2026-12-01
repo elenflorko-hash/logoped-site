@@ -464,19 +464,10 @@
 /* Отзывы */
 #reviews { padding: 40px 0 48px; }
 #reviews .section__head { margin-bottom: 24px; }
-.reviews__grid {
-  display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 18px;
-  max-width: 820px;
-  align-items: start;
-}
-@media (max-width: 900px) {
-  .reviews__grid { grid-template-columns: 1fr; }
-}
+.reviews__grid { max-width: 640px; margin: 0 auto; }
 .review-list {
   max-width: none;
-  margin: 0;
+  margin: 0 0 18px;
 }
 .review-list__empty {
   margin: 0;
