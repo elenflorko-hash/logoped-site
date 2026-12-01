@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=3">
-  <link rel="stylesheet" href="css/blocks.css?v=7">
+  <link rel="stylesheet" href="css/blocks.css?v=8">
   <link rel="stylesheet" href="css/mobile.css?v=3">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta name="yandex-verification" content="25e75c4d2dfe7c5e">
@@ -606,14 +606,11 @@
           <h2>Поделитесь впечатлениями</h2>
           <p class="section__lead">Мне очень важно ваше мнение. Все отзывы я читаю лично и публикую на сайте только с вашего разрешения.</p>
         </div>
-        <div class="reviews__grid">
-          <div class="review-list reveal">
-            <svg class="review-list__trees" viewBox="0 0 380 150" aria-hidden="true"><g><rect x="55" y="126" width="10" height="14" rx="2" fill="#8a7a5c"/><polygon points="60,22 32,62 88,62" fill="#6f7d55"/><polygon points="60,50 24,94 96,94" fill="#63714b"/><polygon points="60,80 16,128 104,128" fill="#58643f"/><circle cx="47" cy="74" r="5" fill="#efe6d2"/><circle cx="78" cy="56" r="4" fill="#a8a08c"/><circle cx="63" cy="106" r="5" fill="#c98f5f"/><circle cx="42" cy="118" r="4" fill="#efe6d2"/></g><g><rect x="190" y="120" width="12" height="18" rx="2" fill="#8a7a5c"/><polygon points="196,10 162,58 230,58" fill="#6f7d55"/><polygon points="196,44 152,96 240,96" fill="#63714b"/><polygon points="196,78 142,124 250,124" fill="#58643f"/><circle cx="176" cy="70" r="5" fill="#c98f5f"/><circle cx="216" cy="52" r="4" fill="#efe6d2"/><circle cx="199" cy="102" r="5" fill="#a8a08c"/><circle cx="170" cy="114" r="4" fill="#c98f5f"/><circle cx="228" cy="110" r="4" fill="#efe6d2"/><circle cx="196" cy="4" r="3" fill="#c98f5f"/></g><g><rect x="315" y="126" width="10" height="14" rx="2" fill="#8a7a5c"/><polygon points="320,30 292,66 348,66" fill="#6f7d55"/><polygon points="320,54 284,96 356,96" fill="#63714b"/><polygon points="320,82 276,128 364,128" fill="#58643f"/><circle cx="334" cy="78" r="5" fill="#efe6d2"/><circle cx="303" cy="58" r="4" fill="#c98f5f"/><circle cx="318" cy="108" r="5" fill="#a8a08c"/><circle cx="340" cy="116" r="4" fill="#c98f5f"/></g><line x1="10" y1="141" x2="370" y2="141" stroke="#e2dccd" stroke-width="2" stroke-linecap="round"/></svg>
-            <!-- Как добавлять отзывы вручную: <blockquote class="review"><p>текст отзыва</p><footer>Мама Маши, апрель 2026</footer></blockquote> -->
-          </div>
-          <div class="review-form-wrap reveal">
-            <p class="review-form__hint">Здесь появятся отзывы родителей. Напишите пару слов после занятия &mdash; и я опубликую их с вашего разрешения.</p>
-            <form class="review-form" id="reviewForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <div class="review-list reveal">
+          <p class="review-list__empty">Здесь появятся отзывы родителей. Напишите пару слов после занятия &mdash; и я опубликую их с вашего разрешения.</p>
+          <!-- Как добавлять отзывы вручную: <blockquote class="review"><p>текст отзыва</p><footer>Мама Маши, апрель 2026</footer></blockquote> -->
+        </div>
+        <form class="review-form reveal" id="reviewForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
           <input type="hidden" name="access_key" value="37e0dcf2-429f-4e87-a8e6-5cb69fe34e90">
           <input type="hidden" name="subject" value="Новый отзыв с сайта">
           <input type="hidden" name="from_name" value="Сайт Флорко Елена Николаевна">
@@ -622,13 +619,11 @@
             <label><span>Как вас зовут *</span><input type="text" name="name" placeholder="Например, мама Маши" required></label>
             <label><span>Контакт для связи</span><input type="text" name="contact" placeholder="Телефон или мессенджер &mdash; по желанию"></label>
           </div>
-          <label><span>Ваш отзыв *</span><textarea name="message" rows="3" placeholder="Что понравилось, каких результатов удалось добиться" required></textarea></label>
+          <label><span>Ваш отзыв *</span><textarea name="message" rows="5" placeholder="Что понравилось, каких результатов удалось добиться" required></textarea></label>
           <label class="form-consent"><input type="checkbox" name="consent" required><span>Отправляя отзыв, я даю согласие на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
           <button class="btn" type="submit">Отправить отзыв</button>
           <p class="review-form__status" id="reviewFormStatus"></p>
-            </form>
-          </div>
-        </div>
+        </form>
       </div>
     </section>
 

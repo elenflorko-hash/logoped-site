@@ -462,23 +462,18 @@
 }
 
 /* Отзывы */
-#reviews { padding: 36px 0 44px; }
-.reviews__grid {
-  position: relative;
-  max-width: 820px;
-  margin: 0;
-}
 .review-list {
-  max-width: none;
-  margin: 0;
+  max-width: 640px;
+  margin: 0 auto 24px;
 }
-.review-list__trees {
-  display: block;
-  position: absolute;
-  top: 10px;
-  left: calc(556px - 50vw);
-  width: 300px;
+.review-list__empty {
   margin: 0;
+  padding: 18px 22px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-size: 0.92rem;
 }
 .review-list blockquote.review {
   margin: 0 0 14px;
@@ -492,29 +487,29 @@
 .review-list blockquote.review footer { color: var(--ink-soft); font-size: 0.85rem; }
 
 .review-form {
-  max-width: none;
-  margin: 0;
+  max-width: 640px;
+  margin: 0 auto;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 18px 22px;
+  padding: 28px;
 }
 .review-form label {
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
   font-size: 0.9rem;
 }
 .review-form label span {
   display: block;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
   font-weight: 600;
   color: var(--ink);
 }
 .review-form input,
 .review-form textarea {
   width: 100%;
-  padding: 10px 14px;
+  padding: 13px 15px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--bg);
@@ -522,7 +517,7 @@
   font: inherit;
   font-size: 1rem;
 }
-.review-form textarea { resize: vertical; min-height: 84px; }
+.review-form textarea { resize: vertical; min-height: 110px; }
 .review-form input:focus,
 .review-form textarea:focus { outline: 2px solid var(--olive); border-color: transparent; }
 .review-form__row {
@@ -533,22 +528,8 @@
 @media (max-width: 600px) {
   .review-form { padding: 20px 18px; }
   .review-form__row { grid-template-columns: 1fr; }
-  .review-form-wrap { max-width: none; }
 }
 .review-form .btn { width: 100%; text-align: center; }
-.review-form-wrap { position: relative; max-width: 520px; }
-.review-form__hint {
-  margin: 0 0 12px;
-  color: var(--ink-soft);
-  font-size: 0.92rem;
-}
-@media (max-width: 1711px) {
-  .review-list__trees {
-    position: static;
-    max-width: 300px;
-    margin: 0 auto 12px;
-  }
-}
 .review-form__status {
   margin: 12px 0 0;
   min-height: 1.2em;
