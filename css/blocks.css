@@ -462,13 +462,14 @@
 }
 
 /* Отзывы */
+#reviews { position: relative; padding: 40px 0 52px; }
 .review-list {
-  max-width: 640px;
-  margin: 0 auto 24px;
+  max-width: 560px;
+  margin: 0 auto 18px;
 }
 .review-list__empty {
   margin: 0;
-  padding: 18px 22px;
+  padding: 14px 18px;
   border: 1px dashed var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -487,29 +488,29 @@
 .review-list blockquote.review footer { color: var(--ink-soft); font-size: 0.85rem; }
 
 .review-form {
-  max-width: 640px;
+  max-width: 560px;
   margin: 0 auto;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 28px;
+  padding: 20px 24px;
 }
 .review-form label {
   display: block;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
   font-size: 0.9rem;
 }
 .review-form label span {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   font-weight: 600;
   color: var(--ink);
 }
 .review-form input,
 .review-form textarea {
   width: 100%;
-  padding: 13px 15px;
+  padding: 10px 14px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--bg);
@@ -517,7 +518,7 @@
   font: inherit;
   font-size: 1rem;
 }
-.review-form textarea { resize: vertical; min-height: 110px; }
+.review-form textarea { resize: vertical; min-height: 84px; }
 .review-form input:focus,
 .review-form textarea:focus { outline: 2px solid var(--olive); border-color: transparent; }
 .review-form__row {
@@ -530,6 +531,17 @@
   .review-form__row { grid-template-columns: 1fr; }
 }
 .review-form .btn { width: 100%; text-align: center; }
+.reviews__santa {
+  position: absolute;
+  right: 24px;
+  bottom: 16px;
+  width: 230px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+@media (max-width: 1150px) {
+  .reviews__santa { display: none; }
+}
 .review-form__status {
   margin: 12px 0 0;
   min-height: 1.2em;
