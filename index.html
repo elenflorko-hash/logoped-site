@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=3">
-  <link rel="stylesheet" href="css/blocks.css?v=8">
+  <link rel="stylesheet" href="css/blocks.css?v=9">
   <link rel="stylesheet" href="css/mobile.css?v=3">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta name="yandex-verification" content="25e75c4d2dfe7c5e">
@@ -606,24 +606,26 @@
           <h2>Поделитесь впечатлениями</h2>
           <p class="section__lead">Мне очень важно ваше мнение. Все отзывы я читаю лично и публикую на сайте только с вашего разрешения.</p>
         </div>
-        <div class="review-list reveal">
-          <p class="review-list__empty">Здесь появятся отзывы родителей. Напишите пару слов после занятия &mdash; и я опубликую их с вашего разрешения.</p>
-          <!-- Как добавлять отзывы вручную: <blockquote class="review"><p>текст отзыва</p><footer>Мама Маши, апрель 2026</footer></blockquote> -->
-        </div>
-        <form class="review-form reveal" id="reviewForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
-          <input type="hidden" name="access_key" value="37e0dcf2-429f-4e87-a8e6-5cb69fe34e90">
-          <input type="hidden" name="subject" value="Новый отзыв с сайта">
-          <input type="hidden" name="from_name" value="Сайт Флорко Елена Николаевна">
-          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-          <div class="review-form__row">
-            <label><span>Как вас зовут *</span><input type="text" name="name" placeholder="Например, мама Маши" required></label>
-            <label><span>Контакт для связи</span><input type="text" name="contact" placeholder="Телефон или мессенджер &mdash; по желанию"></label>
+        <div class="reviews__grid">
+          <div class="review-list reveal">
+            <p class="review-list__empty">Здесь появятся отзывы родителей. Напишите пару слов после занятия &mdash; и я опубликую их с вашего разрешения.</p>
+            <!-- Как добавлять отзывы вручную: <blockquote class="review"><p>текст отзыва</p><footer>Мама Маши, апрель 2026</footer></blockquote> -->
           </div>
-          <label><span>Ваш отзыв *</span><textarea name="message" rows="5" placeholder="Что понравилось, каких результатов удалось добиться" required></textarea></label>
-          <label class="form-consent"><input type="checkbox" name="consent" required><span>Отправляя отзыв, я даю согласие на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
-          <button class="btn" type="submit">Отправить отзыв</button>
-          <p class="review-form__status" id="reviewFormStatus"></p>
-        </form>
+          <form class="review-form reveal" id="reviewForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="37e0dcf2-429f-4e87-a8e6-5cb69fe34e90">
+            <input type="hidden" name="subject" value="Новый отзыв с сайта">
+            <input type="hidden" name="from_name" value="Сайт Флорко Елена Николаевна">
+            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+            <div class="review-form__row">
+              <label><span>Как вас зовут *</span><input type="text" name="name" placeholder="Например, мама Маши" required></label>
+              <label><span>Контакт для связи</span><input type="text" name="contact" placeholder="Телефон или мессенджер &mdash; по желанию"></label>
+            </div>
+            <label><span>Ваш отзыв *</span><textarea name="message" rows="3" placeholder="Что понравилось, каких результатов удалось добиться" required></textarea></label>
+            <label class="form-consent"><input type="checkbox" name="consent" required><span>Отправляя отзыв, я даю согласие на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
+            <button class="btn" type="submit">Отправить отзыв</button>
+            <p class="review-form__status" id="reviewFormStatus"></p>
+          </form>
+        </div>
       </div>
     </section>
 
