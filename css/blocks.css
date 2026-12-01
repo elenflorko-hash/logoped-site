@@ -166,41 +166,41 @@
 #contacts { padding: 40px 0 48px; }
 .contacts__grid { gap: 32px; }
 .contacts__text > p:not(.section__eyebrow) { margin-top: 12px; }
-.contacts__cat { margin-top: 18px !important; padding: 12px 16px; }
-.contacts__list { gap: 10px; }
-.contacts__list a, .contacts__addr { padding: 12px 16px; }
+.contacts__cat { margin-top: 18px !important; padding: 10px 14px; }
 .contacts .section__eyebrow { color: #cfd8bd; }
-.contacts__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.contacts__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
 .contacts__text h2 { margin-top: 8px; }
 .contacts__text > p:not(.section__eyebrow) { color: #d7dcc8; margin-top: 16px; max-width: 480px; }
 .contacts__cat {
-  margin-top: 24px !important;
+  margin-top: 20px !important;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--radius);
-  padding: 14px 18px;
+  padding: 11px 16px;
+  font-size: 0.92rem;
   color: #fff !important;
 }
-.contacts__list { list-style: none; display: grid; gap: 12px; }
+.contacts__list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.contacts__list > li:last-child { grid-column: 1 / -1; }
 .contacts__list a, .contacts__addr {
   display: flex;
   flex-direction: column;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--radius);
-  padding: 16px 22px;
-  font-size: 1.1rem;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.98rem;
   font-weight: 600;
   transition: background 0.2s ease;
 }
 .contacts__list a:hover { background: rgba(255, 255, 255, 0.14); }
 .contacts__list a > span:first-child, .contacts__addr > span:first-child {
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #cfd8bd;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .footer { background: #23261c; color: #b9bfae; padding: 28px 0; font-size: 0.88rem; }
