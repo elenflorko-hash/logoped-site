@@ -475,14 +475,11 @@
   max-width: none;
   margin: 0;
 }
-.review-list__empty {
-  margin: 0;
-  padding: 14px 18px;
-  border: 1px dashed var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--ink-soft);
-  font-size: 0.92rem;
+.review-list__trees {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  margin: 4px auto;
 }
 .review-list blockquote.review {
   margin: 0 0 14px;
@@ -496,8 +493,6 @@
 .review-list blockquote.review footer { color: var(--ink-soft); font-size: 0.85rem; }
 
 .review-form {
-  position: relative;
-  z-index: 1;
   max-width: none;
   margin: 0;
   background: var(--surface);
@@ -542,18 +537,13 @@
 }
 .review-form .btn { width: 100%; text-align: center; }
 .review-form-wrap { position: relative; }
-.review-form-wrap__santa {
-  position: absolute;
-  right: -160px;
-  top: -40px;
-  width: 300px;
-  transform: scaleX(-1);
-  mix-blend-mode: multiply;
-  pointer-events: none;
+.review-form__hint {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
 }
 @media (max-width: 1360px) {
   .reviews__grid { grid-template-columns: 1fr; max-width: 560px; }
-  .review-form-wrap__santa { display: none; }
 }
 .review-form__status {
   margin: 12px 0 0;
