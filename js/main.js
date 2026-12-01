@@ -77,6 +77,19 @@ document.addEventListener("keydown", (e) => {
   update();
 })();
 
+/* Кнопка «Наверх»: появляется после прокрутки, как в VK */
+(function () {
+  var btn = document.getElementById('toTop');
+  if (!btn) return;
+  window.addEventListener('scroll', function () {
+    btn.classList.toggle('is-visible', window.scrollY > 500);
+  }, { passive: true });
+  btn.addEventListener('click', function () {
+    var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+  });
+})();
+
 /* Падающий снег */
 (function () {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
