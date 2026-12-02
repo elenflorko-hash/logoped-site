@@ -90,27 +90,6 @@ document.addEventListener("keydown", (e) => {
   });
 })();
 
-/* Падающий снег */
-(function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var layer = document.createElement('div');
-  layer.className = 'snow';
-  layer.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(layer);
-  var count = window.innerWidth < 600 ? 18 : 32;
-  for (var i = 0; i < count; i++) {
-    var flake = document.createElement('span');
-    flake.className = 'snow__flake';
-    flake.textContent = '❄';
-    flake.style.left = (Math.random() * 100) + 'vw';
-    flake.style.fontSize = (8 + Math.random() * 10) + 'px';
-    flake.style.opacity = (0.3 + Math.random() * 0.4).toFixed(2);
-    flake.style.animationDuration = (9 + Math.random() * 14) + 's';
-    flake.style.animationDelay = (-Math.random() * 22) + 's';
-    layer.appendChild(flake);
-  }
-})();
-
 /* Галерея на первом экране: стрелки листают фотографии справа налево */
 (function () {
   var photos = Array.prototype.slice.call(document.querySelectorAll('#heroSlides .hero__slide'));
