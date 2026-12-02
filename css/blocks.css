@@ -696,20 +696,3 @@
 .privacy__inner a { color: var(--olive-dark); text-decoration: underline; text-underline-offset: 2px; }
 .privacy__back { margin-top: 36px; }
 .privacy__back a { text-decoration: none; }
-
-/* ============ Зимние снежинки (1 декабря — 10 января) ============ */
-.snow { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 40; }
-.snow__flake {
-  position: absolute;
-  top: -32px;
-  color: var(--khaki);
-  animation: snow-fall linear infinite;
-  will-change: transform;
-}
-@keyframes snow-fall {
-  from { transform: translate(0, 0) rotate(0deg); }
-  to { transform: translate(var(--sway, 0px), 105vh) rotate(200deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .snow { display: none; }
-}
