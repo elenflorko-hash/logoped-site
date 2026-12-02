@@ -169,3 +169,29 @@ document.addEventListener("keydown", (e) => {
   });
 })();
 
+/* Зимние снежинки: с 1 декабря по 10 января, дальше сами выключаются */
+(function () {
+  var now = new Date();
+  var m = now.getMonth(), d = now.getDate();
+  var season = (m === 11 && d >= 1) || (m === 0 && d <= 10);
+  if (!season) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var snow = document.createElement('div');
+  snow.className = 'snow';
+  snow.setAttribute('aria-hidden', 'true');
+  var count = window.innerWidth < 600 ? 16 : 34;
+  var html = '';
+  for (var i = 0; i < count; i++) {
+    var size = (8 + Math.random() * 8).toFixed(1);
+    var left = (Math.random() * 100).toFixed(2);
+    var dur = (16 + Math.random() * 14).toFixed(1);
+    var delay = (-Math.random() * dur).toFixed(1);
+    var sway = (Math.random() * 120 - 60).toFixed(0);
+    var op = (0.2 + Math.random() * 0.3).toFixed(2);
+    html += '<span class="snow__flake" style="left:' + left + '%;font-size:' + size + 'px;opacity:' + op +
+      ';animation-duration:' + dur + 's;animation-delay:' + delay + 's;--sway:' + sway + 'px">\u2744\uFE0E</span>';
+  }
+  snow.innerHTML = html;
+  document.body.appendChild(snow);
+})();
+
