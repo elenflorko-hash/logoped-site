@@ -199,6 +199,34 @@ a { color: inherit; text-decoration: none; }
 .card h3 { margin-bottom: 6px; font-size: 1rem; }
 .card p { font-size: 0.95rem; color: var(--ink-soft); }
 
+/* Падающий снег (новогодний декор) */
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  overflow: hidden;
+}
+
+.snow__flake {
+  position: absolute;
+  top: -6vh;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(88, 100, 63, 0.25);
+  animation: snowfall linear infinite;
+  will-change: transform;
+}
+
+@keyframes snowfall {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(2vw, 55vh) rotate(180deg); }
+  100% { transform: translate(-1vw, 112vh) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow__flake { animation: none; opacity: 0.25; }
+}
+
 /* ============ Новогодний декор ============ */
 
 /* Бегущая строка: Санта с оленем + сообщение о сессии */
