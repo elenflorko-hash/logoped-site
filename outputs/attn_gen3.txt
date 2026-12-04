@@ -1,0 +1,57 @@
+s011|toy drum with two wooden drumsticks
+s022|red rescue helicopter flying
+s037|crying toddler with big tears
+s041|campfire with orange flames and logs
+s042|happy laughing children faces
+s051|pair of walking shoes with footprints
+s059|faucet with single falling water drop
+s075|two clapping hands
+s089|goat with horns standing in meadow
+s090|grey donkey standing
+s091|wolf howling at crescent moon
+s092|brown bear standing in forest
+s094|elephant spraying water with trunk
+s131|young deer fawn standing in a forest clearing
+s153|three happy children cheering joyfully with open mouths
+s155|grey rain cloud with falling blue raindrops
+s156|cheeky smiling child face sticking out tongue
+s160|small forest brook stream with clear water over stones
+s168|smiling red heart with radiating pulse waves
+s171|colorful soap bubbles floating in the air
+s173|sleepy child yawning with wide open mouth
+s177|toy cash register with coins and banknotes
+s179|wooden swing for children hanging from a frame
+s184|electric spark with small lightning bolts from a wire
+s192|open storybook with a page turning
+s194|electric hair clipper for cutting hair
+s196|spinning gold coin with motion lines
+s206|soft teddy bear plush squeaky toy
+s208|piece of chalk writing on a green school blackboard
+s213|old radio set with static noise waves
+s214|happy crowd of people cheering with raised hands
+s221|lion roaring with wide open mouth
+s223|tiger roaring with wide open mouth
+s225|elevator doors with glowing floor indicator button
+s227|two kitchen knives crossing and scraping each other
+s245|hand snapping fingers with tiny motion sparks
+s246|vintage camera with flash burst
+#END
+s010|electric hand mixer whisking cream in a glass bowl
+s012|colorful children xylophone with two mallets
+s013|wooden music box with tiny ballerina and musical notes
+s014|cute friendly toy robot waving
+s015|yellow rubber bath duck squeaky toy
+s016|colorful striped bouncing rubber ball
+s020|cartoon motorcycle side view
+s025|baby crib mobile with stars and little clouds hanging
+s026|smiling baby sitting on a blanket
+s027|retro television set with antenna
+s029|ceramic vase smashed into pieces on the floor
+s033|kitchen knife cutting bread on a wooden board
+s034|waiter tray with teacup spoon and saucer
+s036|park water fountain with water splashes
+s043|carpenter hand saw sawing a wooden plank
+s050|child brushing teeth with toothbrush
+s078|man sneezing into handkerchief
+s095|spotted jaguar sitting in jungle
+s137|man running in sports clothes

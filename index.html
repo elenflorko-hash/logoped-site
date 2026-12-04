@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=6">
-  <link rel="stylesheet" href="css/blocks.css?v=10">
-  <link rel="stylesheet" href="css/mobile.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/blocks.css?v=15">
+  <link rel="stylesheet" href="css/mobile.css?v=5">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta name="yandex-verification" content="25e75c4d2dfe7c5e">
   <link rel="canonical" href="https://florko-logoped.ru/">
@@ -74,13 +74,24 @@
     <div class="container header__inner">
       <a href="#hero" class="logo">Елена Николаевна Флорко<span class="logo__sub">логопед-дефектолог · Дубна</span></a>
       <nav class="nav" id="nav">
-        <a href="#about">Обо мне</a>
-        <a href="#services">Услуги</a>
-        <a href="#process">Диагностика</a>
-        <a href="#prices">Цены</a>
-        <a href="#schedule">Расписание</a>
-        <a href="#faq">Вопросы</a>
+        <div class="navmenu" id="navmenu">
+          <button class="navmenu__btn" id="navMenuBtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="navMenuList">
+            <span class="navmenu__label">Разделы</span>
+            <svg class="navmenu__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="navmenu__list" id="navMenuList">
+            <a href="#about">Обо мне</a>
+            <a href="#docs">Документы</a>
+            <a href="#services">Услуги</a>
+            <a href="#process">Диагностика</a>
+            <a href="#prices">Цены</a>
+            <a href="#schedule">Расписание</a>
+            <a href="#faq">Вопросы</a>
+            <a href="#reviews">Отзывы</a>
+          </div>
+        </div>
         <a href="homework.html" class="nav-pill">Ученикам</a>
+        <button class="share-btn share-btn--nav" type="button" aria-label="Поделиться сайтом" title="Поделиться сайтом"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
         <a href="#contacts" class="btn btn--small" data-track="Записаться">Записаться</a>
       </nav>
       <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
@@ -363,6 +374,7 @@
               <li>Не выговаривает [р], [л], шипящие</li>
               <li>Путает звуки, слоги, окончания</li>
             </ul>
+            <p class="service__goal">Цель: чистая звуковая речь, связные фразы и уверенная подготовка к школе.</p>
           </article>
           <div class="services__mini">
             <article class="service service--mini reveal">
@@ -618,7 +630,26 @@
         </div>
         <div class="reviews__grid">
           <div class="review-list reveal">
-            <p class="review-list__empty">Здесь появятся отзывы родителей. Напишите пару слов после занятия &mdash; и я опубликую их с вашего разрешения.</p>
+            <blockquote class="review review--photo">
+              <span class="review__stickers">
+                <span class="review__sticker">
+                  <span class="review__tape" aria-hidden="true"></span>
+                  <img class="review__photo" src="assets/review-ksenia.jpg?v=1" alt="Ксения за игрой «Поймай звук»" width="200" height="267" loading="lazy">
+                </span>
+                <span class="review__sticker review__sticker--alt">
+                  <span class="review__tape review__tape--alt" aria-hidden="true"></span>
+                  <img class="review__photo" src="assets/review-ksenia-2.jpg?v=1" alt="Ксения лепит овощи из пластилина" width="420" height="314" loading="lazy">
+                </span>
+              </span>
+              <div class="review__body">
+                <p class="review__author">Надежда, мама Ксении</p>
+                <p>Зона ожидания для родителей уютная, ребёнок с удовольствием идет на занятия.</p>
+                <p>Занятия длятся час, но пролетают незаметно, так как логопед работает не только над речью, но и развивает память и мышление.</p>
+                <p>У дочери был межзубный сигматизм с трёх лет, благодаря занятиям (4 месяца, даже с перерывами) дочь справилась с проблемой, говорит чётко и уверенно.</p>
+                <p>В общем, очень советую!</p>
+                <p class="review__reply"><span class="review__reply-label">Ответ Елены</span>Спасибо! Мне очень приятно было работать с вами! Успехов!</p>
+              </div>
+            </blockquote>
             <!-- Как добавлять отзывы вручную: <blockquote class="review"><p>текст отзыва</p><footer>Ольга, мама Тимура, апрель 2026</footer></blockquote> -->
           </div>
           <form class="review-form reveal" id="reviewForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
@@ -626,9 +657,10 @@
             <input type="hidden" name="subject" value="Новый отзыв с сайта">
             <input type="hidden" name="from_name" value="Сайт Флорко Елена Николаевна">
             <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+            <h3 class="review-form__title">Оставить отзыв</h3>
             <div class="review-form__row">
-              <label><span>Как вас зовут *</span><input type="text" name="name" placeholder="Например, мама Ксении" required></label>
-              <label><span>Контакт для связи</span><input type="text" name="contact" placeholder="Телефон или мессенджер"></label>
+              <label><span>Как вас зовут *</span><input type="text" name="name" placeholder="мама Анна" required></label>
+              <label><span>Контакт для связи</span><input type="text" name="contact" placeholder="телефон / @ник"></label>
             </div>
             <label><span>Ваш отзыв *</span><textarea name="message" rows="3" placeholder="Что понравилось, каких результатов удалось добиться" required></textarea></label>
             <label class="form-consent"><input type="checkbox" name="consent" required><span>Отправляя отзыв, я даю согласие на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
@@ -644,7 +676,7 @@
       <div class="container">
         <div class="contacts__grid">
           <div class="contacts__text reveal">
-            <p class="section__eyebrow">Контакты</p>
+            <p class="section__eyebrow">Контакты <button class="share-btn share-icon" type="button" aria-label="Поделиться сайтом" title="Поделиться сайтом"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button></p>
             <h2>Запишитесь на диагностику</h2>
             <p>Напишите или позвоните&nbsp;&mdash; отвечу на вопросы и подберём удобное время.</p>
             <p class="contacts__cat"><strong>Важно:</strong> дома есть кошка (учтите, если у ребёнка аллергия).</p>
@@ -682,7 +714,7 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
   </button>
 
-  <script src="js/main.js?v=6"></script>
+  <script src="js/main.js?v=11"></script>
   <script src="js/analytics.js?v=2"></script>
 </body>
 </html>

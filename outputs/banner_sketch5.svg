@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="512" viewBox="0 0 1536 512">
+<style>@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&amp;display=swap');
+.t{font-family:'Comfortaa','Comic Sans MS',sans-serif;font-weight:700}</style>
+<defs>
+<filter id="wc" x="-25%" y="-25%" width="150%" height="150%">
+<feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="9" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<filter id="wc2" x="-30%" y="-30%" width="160%" height="160%">
+<feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="3" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<radialGradient id="wB"><stop offset="0" stop-color="#9fc9e0" stop-opacity=".6"/><stop offset=".7" stop-color="#9fc9e0" stop-opacity=".35"/><stop offset="1" stop-color="#9fc9e0" stop-opacity="0"/></radialGradient>
+<radialGradient id="wT"><stop offset="0" stop-color="#8fd0d8" stop-opacity=".55"/><stop offset=".7" stop-color="#8fd0d8" stop-opacity=".3"/><stop offset="1" stop-color="#8fd0d8" stop-opacity="0"/></radialGradient>
+<radialGradient id="wG"><stop offset="0" stop-color="#9fcf8a" stop-opacity=".5"/><stop offset=".7" stop-color="#9fcf8a" stop-opacity=".28"/><stop offset="1" stop-color="#9fcf8a" stop-opacity="0"/></radialGradient>
+<radialGradient id="wR"><stop offset="0" stop-color="#7fa9d9" stop-opacity=".55"/><stop offset=".65" stop-color="#7fa9d9" stop-opacity=".32"/><stop offset="1" stop-color="#7fa9d9" stop-opacity="0"/></radialGradient>
+<radialGradient id="crownG" cx=".45" cy=".38" r=".8">
+<stop offset="0" stop-color="#cde9ae" stop-opacity=".62"/>
+<stop offset=".55" stop-color="#93bd72" stop-opacity=".55"/>
+<stop offset="1" stop-color="#5c8750" stop-opacity=".6"/>
+</radialGradient>
+<linearGradient id="trunkG" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#2f4c66"/>
+<stop offset=".38" stop-color="#5f7e99" stop-opacity=".95"/>
+<stop offset=".62" stop-color="#47667f"/>
+<stop offset="1" stop-color="#2c4760"/>
+</linearGradient>

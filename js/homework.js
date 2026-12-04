@@ -19,15 +19,17 @@ const HW_CALENDAR = [
     date: "2026-11-28",
     title: "Занятие № 4",
     summary: "Выдох: сдувание ватного шарика до финиша. Слоги СА-СО-СЫ, слова «сумка, суп, носки». Артикуляция: «Улыбка» и «Трубочка», удержание 5 секунд. Лепка буквы С из пластилина. Чтение коротких стихов про осень.",
-    rating: "🌟 Отлично! 7 из 7",
-    stickers: [{ icon: "✏️", text: "Повторить: артикуляция («Трубочка»)", tab: 5 }]
+    rating: "Отлично! 7 из 7",
+    ratingIcon: "star",
+    stickers: [{ icon: "pencil", text: "Повторить: артикуляция («Трубочка»)", tab: 5 }]
   },
   {
     date: "2026-11-24",
     title: "Занятие № 3",
     summary: "Звуки [С] и [З]: выдели звук в ряду слов, похлопай, услышав [С]. Игра «Назови одним словом» (мебель, посуда, транспорт). Пальчиковая игра «Семья». Раскрась зимующие птицы и назови их.",
-    rating: "🚀 Супер-старт! 7 из 7",
-    stickers: [{ icon: "🎧", text: "Повторить: фонематический слух", tab: 3 }]
+    rating: "Супер-старт! 7 из 7",
+    ratingIcon: "rocket",
+    stickers: [{ icon: "headphones", text: "Повторить: фонематический слух", tab: 3 }]
   }
 ];
 
@@ -158,23 +160,23 @@ const HW_CALENDAR = [
 
   function saveView(view) {
     if (!currentCode) return;
-    try { localStorage.setItem(viewKey(), view); } catch (e) {}
+    try { sessionStorage.setItem(viewKey(), view); } catch (e) {}
   }
 
   function loadView() {
     let v = "diary";
-    try { v = localStorage.getItem(viewKey()) || "diary"; } catch (e) {}
+    try { v = sessionStorage.getItem(viewKey()) || "diary"; } catch (e) {}
     return v === "tasks" ? "tasks" : "diary";
   }
 
   function saveTab() {
     if (!currentCode) return;
-    try { localStorage.setItem(tabKey(), String(activeTab)); } catch (e) {}
+    try { sessionStorage.setItem(tabKey(), String(activeTab)); } catch (e) {}
   }
 
   function loadTab() {
     let n = 1;
-    try { n = parseInt(localStorage.getItem(tabKey()) || "1", 10); } catch (e) {}
+    try { n = parseInt(sessionStorage.getItem(tabKey()) || "1", 10); } catch (e) {}
     if (!n || n < 1 || n > BLOCK_COUNT) n = 1;
     return n;
   }
@@ -228,8 +230,11 @@ const HW_CALENDAR = [
         slot.innerHTML = ROCKET_SVG;
       });
       slot.appendChild(img);
-    } else if (pupil.avatarEmoji && pupil.avatarEmoji !== "🚀") {
-      slot.textContent = pupil.avatarEmoji;
+    } else if (window.ICON && pupil.avatarIcon && pupil.avatarIcon !== "rocket") {
+      var ak = pupil.avatarIcon;
+      slot.innerHTML = ak === "star"
+        ? window.ICON.get("star", { fill: "#c89d3c", color: "#8a6d1f" })
+        : window.ICON.get(ak, { color: "#5c634d" });
     } else {
       slot.innerHTML = ROCKET_SVG;
     }
@@ -318,7 +323,14 @@ const HW_CALENDAR = [
       if (entry.rating) {
         const rating = document.createElement("span");
         rating.className = "hw-diary__rating";
-        rating.textContent = entry.rating;
+        var ric = "";
+        if (window.ICON && entry.ratingIcon) {
+          ric = entry.ratingIcon === "star"
+            ? window.ICON.get("star", { fill: "#c89d3c", color: "#6a5a16" })
+            : window.ICON.get(entry.ratingIcon, { color: "#6a5a16" });
+        }
+        rating.innerHTML = ric + '<span class="hw-diary__rating-text"></span>';
+        rating.querySelector(".hw-diary__rating-text").textContent = entry.rating;
         body.appendChild(rating);
       }
       if (Array.isArray(entry.stickers)) {
@@ -326,7 +338,8 @@ const HW_CALENDAR = [
           const chip = document.createElement("button");
           chip.type = "button";
           chip.className = "hw-diary__sticker";
-          chip.textContent = (st.icon ? st.icon + " " : "") + (st.text || "");
+          chip.innerHTML = (window.ICON && st.icon ? window.ICON.get(st.icon) : "") + '<span class="hw-diary__sticker-text"></span>';
+          chip.querySelector(".hw-diary__sticker-text").textContent = st.text || "";
           if (st.tab) chip.addEventListener("click", function () { jumpToTab(Number(st.tab)); });
           body.appendChild(chip);
         });
@@ -383,7 +396,7 @@ const HW_CALENDAR = [
     });
   }
 
-  function renderCabinet(pupil) {
+  function renderCabinet(pupil, restoreView) {
     renderAvatar(pupil);
     document.getElementById("pupilName").textContent = pupil.name;
     document.getElementById("pupilGoal").textContent = "· " + pupil.goal;
@@ -395,7 +408,7 @@ const HW_CALENDAR = [
       applyProgress();
       showTab(loadTab());
       renderDiary();
-      if (loadView() === "tasks") showTasks(); else showDiary();
+      if (restoreView && loadView() === "tasks") showTasks(); else showDiary();
       if (window.HW_GAMES) window.HW_GAMES.onOpen(currentCode);
       if (window.FINGERS_HW) window.FINGERS_HW.onOpen(currentCode);
     } else {
@@ -406,11 +419,11 @@ const HW_CALENDAR = [
     }
   }
 
-  function openCabinet(code) {
+  function openCabinet(code, restoreView) {
     const pupil = findPupil(code);
     if (!pupil) return false;
     currentCode = normalize(code);
-    renderCabinet(pupil);
+    renderCabinet(pupil, !!restoreView);
     gateView.hidden = true;
     cabinetView.hidden = false;
     if (homeworkSection) homeworkSection.classList.add("hw-has-cabinet");
@@ -425,6 +438,7 @@ const HW_CALENDAR = [
 
   function closeCabinet() {
     try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(viewKey()); sessionStorage.removeItem(tabKey()); } catch (e) {}
     if (window.HW_GAMES) window.HW_GAMES.onClose();
     if (window.FINGERS_HW) window.FINGERS_HW.onClose();
     cabinetView.hidden = true;
@@ -443,7 +457,7 @@ const HW_CALENDAR = [
   loginForm.addEventListener("submit", function (e) {
     e.preventDefault();
     loginError.hidden = true;
-    if (!openCabinet(codeInput.value)) {
+    if (!openCabinet(codeInput.value, false)) {
       loginError.textContent = "Код не найден. Проверьте правильность ввода или уточните ваш персональный код у логопеда.";
       loginError.hidden = false;
     }
@@ -453,5 +467,5 @@ const HW_CALENDAR = [
 
   let saved = "";
   try { saved = localStorage.getItem(STORAGE_KEY) || ""; } catch (e) {}
-  if (saved) openCabinet(saved);
+  if (saved) openCabinet(saved, true);
 })();

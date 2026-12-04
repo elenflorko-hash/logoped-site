@@ -1,0 +1,4 @@
+homework.html:294: &#10067; (U+2753 ❓) | <img class="attn-img" id="attnImg" hidden alt=""><span class="attn-emoji" id="attnEmoji">&#10067;</span>
+homework.html:299: &#127881; (U+1F389 🎉) | <p class="attn-end__title">Время вышло! &#127881;</p>
+homework.html:406: &#128196; (U+1F4C4 📄) | <span class="pdf-card__icon" aria-hidden="true">&#128196;</span>
+homework.html:437: &#128196; (U+1F4C4 📄) | <span class="pdf-card__icon" aria-hidden="true">&#128196;</span>

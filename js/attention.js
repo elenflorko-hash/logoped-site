@@ -140,7 +140,7 @@
       imgEl.hidden = false;
       emojiEl.hidden = true;
     } else {
-      emojiEl.textContent = it.e;
+      emojiEl.innerHTML = window.ICON ? window.ICON.get("volume", { color: "#5c634d" }) : "";
       emojiEl.hidden = false;
       if (imgEl) imgEl.hidden = true;
     }

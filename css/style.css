@@ -15,7 +15,7 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
 body {
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -54,6 +54,10 @@ a { color: inherit; text-decoration: none; }
 .btn--ghost:hover { background: var(--olive); color: #fff; }
 .btn--small { padding: 10px 20px; font-size: 0.9rem; }
 
+/* Декоративные SVG-иконки (вместо эмодзи) — строгий размер, без растягивания на весь блок */
+.diary-icon svg, .sticker-icon svg, .btn-icon svg,
+h1 svg, h2 svg, h3 svg { width: 18px; height: 18px; max-width: 18px; max-height: 18px; flex-shrink: 0; vertical-align: middle; }
+
 .header {
   position: sticky;
   top: 0;
@@ -73,13 +77,53 @@ a { color: inherit; text-decoration: none; }
   gap: 20px;
 }
 
-.logo { font-weight: 700; font-size: 1.05rem; display: flex; flex-direction: column; line-height: 1.25; }
+.logo { font-weight: 700; font-size: 1.05rem; display: flex; flex-direction: column; gap: 2px; line-height: 1.2; }
 .logo__sub { font-weight: 500; font-size: 0.75rem; color: var(--ink-soft); letter-spacing: 0.04em; text-transform: uppercase; }
 
 .nav { display: flex; align-items: center; gap: 18px; }
 .nav > a:not(.btn) { font-size: 0.9rem; font-weight: 500; color: var(--ink-soft); transition: color 0.2s ease; white-space: nowrap; }
 .nav > a:not(.btn):hover { color: var(--olive-dark); }
 .nav .nav-pill { border: 1px solid #6b705c; border-radius: 999px; padding: 6px 14px; }
+/* Одинаковая высота всех элементов шапки: три пилюли + залитая CTA */
+.nav .nav-pill, .nav .navmenu__btn, .nav .share-btn, .nav .btn--small { line-height: 1.5; }
+.nav .btn--small { padding: 6px 18px; border-width: 1px; }
+
+/* Навигация «Разделы»: кнопка с текущим разделом + выпадающий лист */
+.navmenu { position: relative; }
+.navmenu__btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: inherit; font-size: 0.9rem; font-weight: 500;
+  color: var(--ink-soft); background: transparent;
+  border: 1px solid #6b705c; border-radius: 999px;
+  cursor: pointer; padding: 6px 14px; white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.navmenu__btn:hover { color: var(--olive-dark); border-color: var(--olive-dark); background: rgba(111, 125, 85, 0.08); }
+.navmenu.is-open .navmenu__btn { color: var(--olive-dark); border-color: var(--olive-dark); background: rgba(111, 125, 85, 0.08); }
+.navmenu__chev { transition: transform 0.2s ease; flex-shrink: 0; }
+.navmenu.is-open .navmenu__chev { transform: rotate(180deg); }
+.navmenu__list {
+  position: absolute; top: calc(100% + 10px); left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  min-width: 220px; padding: 8px;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 12px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 2px;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  z-index: 60;
+}
+.navmenu.is-open .navmenu__list {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+.navmenu__list a {
+  font-size: 0.92rem; font-weight: 500; color: var(--ink-soft);
+  padding: 9px 12px; border-radius: 8px; white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.navmenu__list a:hover { background: var(--bg-alt); color: var(--olive-dark); }
+.navmenu__list a.is-active { background: rgba(111, 125, 85, 0.1); color: var(--olive-dark); font-weight: 600; }
 
 .burger { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
 .burger span {
@@ -306,4 +350,18 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 960px) {
   #process::after { display: none; }
   #contacts::after { height: 180px; }
+}
+
+/* «Обо мне»: домик с тёплыми окнами под карточками-рамками */
+.about__cards::after {
+  content: "";
+  display: block;
+  height: 180px;
+  opacity: 0.13;
+  background: no-repeat center bottom / contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 210 175'%3E%3Cellipse cx='105' cy='165' rx='95' ry='9' fill='%23efe6d2'/%3E%3Crect x='142' y='52' width='13' height='24' fill='%232c3225'/%3E%3Ccircle cx='148' cy='44' r='5' fill='%23efe6d2'/%3E%3Ccircle cx='154' cy='34' r='6' fill='%23efe6d2'/%3E%3Ccircle cx='161' cy='23' r='7' fill='%23efe6d2'/%3E%3Crect x='50' y='90' width='110' height='70' fill='%2358643f'/%3E%3Cpolygon points='38,93 105,42 172,93' fill='%232c3225'/%3E%3Cpath d='M44 88 L105 45 L166 88' stroke='%23efe6d2' stroke-width='6' fill='none' stroke-linejoin='round'/%3E%3Crect x='64' y='104' width='30' height='26' rx='2' fill='%23efe6d2'/%3E%3Cpath d='M79 104 V130 M64 117 H94' stroke='%2358643f' stroke-width='2'/%3E%3Crect x='116' y='104' width='30' height='26' rx='2' fill='%23efe6d2'/%3E%3Cpath d='M131 104 V130 M116 117 H146' stroke='%2358643f' stroke-width='2'/%3E%3Crect x='96' y='118' width='18' height='42' rx='2' fill='%23c98f5f'/%3E%3Ccircle cx='110' cy='140' r='1.8' fill='%23efe6d2'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 600px) {
+  .about__cards::after { height: 130px; }
 }

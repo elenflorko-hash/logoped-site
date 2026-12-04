@@ -271,7 +271,7 @@ window.HW_GAMES = (function () {
         const rem = Math.max(0, 10 - elapsed);
         out.textContent = rem.toFixed(1).replace(".", ",");
         if (rem <= 0) {
-          out.textContent = "Готово! 🎉";
+          out.innerHTML = "Готово! " + (window.ICON ? window.ICON.get("checkCircle", { color: "#5c634d" }) : "");
           btn.disabled = false;
           btn.textContent = "Ещё раз";
           clearInterval(tick);

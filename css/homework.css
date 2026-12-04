@@ -360,6 +360,13 @@ body.hw-has-cabinet .sp-mini { display: none; }
 .hw-diary__sticker { border: 1px dashed #c7bfa8; background: #fffdf6; color: var(--ink); font-size: 0.84rem; font-weight: 600; border-radius: 999px; padding: 6px 13px; cursor: pointer; transition: border-color 0.2s, background 0.2s, color 0.2s; }
 .hw-diary__sticker:hover { border-color: var(--olive); background: #eef1e5; color: var(--olive-dark); }
 
+/* Строгий размер SVG-иконок в дневнике, кнопках и играх — без растягивания на весь блок */
+.hw-diary__rating svg, .hw-diary__sticker svg { width: 18px; height: 18px; max-width: 18px; max-height: 18px; flex-shrink: 0; vertical-align: middle; }
+.attn-start svg, .clap-btn svg { width: 18px; height: 18px; flex-shrink: 0; vertical-align: middle; }
+.pdf-card__icon svg { width: 18px; height: 18px; vertical-align: middle; }
+.attn-emoji svg { width: 48px; height: 48px; flex-shrink: 0; vertical-align: middle; }
+.attn-medal { width: 22px; height: 22px; vertical-align: middle; }
+
 .hw-diary__report-btn { margin-top: 2px; border: none; background: transparent; color: var(--olive-dark); font-weight: 700; font-size: 0.9rem; cursor: pointer; padding: 4px 2px; text-decoration: underline; text-underline-offset: 3px; }
 .hw-diary__report { margin-top: 8px; }
 .hw-diary__topics { margin: 0; padding-left: 20px; display: grid; gap: 7px; color: var(--ink-soft); font-size: 0.93rem; line-height: 1.55; }
@@ -558,13 +565,13 @@ body.finger-exiting::before { opacity: 0; }
 .hw-subtabs { display: flex; gap: 8px; margin: 8px 0 12px; flex-wrap: wrap; }
 .hw-subtab { border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft); font-weight: 700; font-size: 0.95rem; border-radius: 999px; padding: 8px 18px; cursor: pointer; transition: background 0.2s, color 0.2s, border-color 0.2s; }
 .hw-subtab.is-active { background: var(--olive); border-color: var(--olive); color: #fff; }
-.attn-head { display: flex; align-items: center; justify-content: center; margin: 4px 0 10px; }
+.attn-head { display: flex; align-items: center; justify-content: center; margin: 4px 0 10px; min-height: 32px; }
 .attn-timer { display: flex; align-items: center; gap: 8px; color: var(--olive-dark); font-weight: 800; }
 .attn-timer svg { width: 24px; height: 32px; }
 .attn-time { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 .attn-timer.is-low .attn-time { color: #c0392b; }
-.attn-stage { position: relative; text-align: center; padding: 6px 0 4px; }
-.attn-start { border: none; cursor: pointer; background: var(--olive); color: #fff; font-size: 1.15rem; font-weight: 700; border-radius: 999px; padding: 16px 36px; box-shadow: 0 8px 20px rgba(111, 125, 85, 0.35); transition: transform 0.12s, background 0.2s; }
+.attn-stage { position: relative; text-align: center; padding: 6px 0 4px; min-height: 300px; display: flex; flex-direction: column; justify-content: center; }
+.attn-start { border: none; cursor: pointer; background: var(--olive); color: #fff; font-size: 1.15rem; font-weight: 700; border-radius: 999px; padding: 16px 36px; box-shadow: 0 8px 20px rgba(111, 125, 85, 0.35); transition: transform 0.12s, background 0.2s; align-self: center; }
 .attn-start:hover { background: var(--olive-dark); }
 .attn-card { background: var(--bg-alt); border-radius: 16px; padding: 22px 18px; }
 .attn-wave { display: flex; gap: 6px; justify-content: center; align-items: flex-end; height: 36px; margin-bottom: 10px; }
@@ -594,4 +601,5 @@ body.finger-exiting::before { opacity: 0; }
 @media (max-width: 430px) {
   .hw-subtab { padding: 7px 13px; font-size: 0.88rem; }
   .attn-actions .attn-mini, .attn-actions .attn-next { flex: 1; }
+  .attn-stage { min-height: 352px; }
 }

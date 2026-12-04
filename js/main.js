@@ -20,6 +20,72 @@ window.addEventListener("scroll", () => {
   header.classList.toggle("is-scrolled", window.scrollY > 8);
 }, { passive: true });
 
+/* Навигация «Разделы»: выпадающий лист + подсветка текущей секции при скролле */
+(function () {
+  const navmenu = document.getElementById("navmenu");
+  const btn = document.getElementById("navMenuBtn");
+  const list = document.getElementById("navMenuList");
+  if (!navmenu || !btn || !list) return;
+  const label = btn.querySelector(".navmenu__label");
+  const links = Array.prototype.slice.call(list.querySelectorAll("a[href^='#']"));
+  const SECTIONS = [
+    ["about", "Обо мне"],
+    ["docs", "Документы"],
+    ["services", "Услуги"],
+    ["process", "Диагностика"],
+    ["prices", "Цены"],
+    ["schedule", "Расписание"],
+    ["faq", "Вопросы"],
+    ["reviews", "Отзывы"],
+    ["contacts", "Контакты"],
+  ];
+  const DESKTOP = window.matchMedia("(min-width: 761px)");
+
+  function setOpen(open) {
+    navmenu.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+  }
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setOpen(!navmenu.classList.contains("is-open"));
+  });
+  document.addEventListener("click", (e) => {
+    if (!navmenu.contains(e.target)) setOpen(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setOpen(false);
+  });
+  list.addEventListener("click", () => setOpen(false));
+
+  let hoverTimer = null;
+  navmenu.addEventListener("mouseenter", () => {
+    if (!DESKTOP.matches) return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => setOpen(true), 150);
+  });
+  navmenu.addEventListener("mouseleave", () => {
+    if (!DESKTOP.matches) return;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => setOpen(false), 250);
+  });
+
+  function updateSpy() {
+    let active = null;
+    for (let i = 0; i < SECTIONS.length; i++) {
+      const el = document.getElementById(SECTIONS[i][0]);
+      if (el && el.getBoundingClientRect().top <= 140) active = SECTIONS[i];
+    }
+    label.textContent = active ? active[1] : "Разделы";
+    links.forEach((a) => {
+      const id = a.getAttribute("href").slice(1);
+      a.classList.toggle("is-active", !!active && id === active[0]);
+    });
+  }
+  window.addEventListener("scroll", updateSpy, { passive: true });
+  updateSpy();
+})();
+
 const observer = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -166,6 +232,62 @@ document.addEventListener("keydown", (e) => {
         btn.disabled = false;
         status.textContent = 'Не получилось отправить. Напишите мне напрямую: florko.e@yandex.ru';
       });
+  });
+})();
+
+/* Кнопка «Поделиться сайтом»: на телефоне — системный шаринг, на компьютере — копирование ссылки */
+(function () {
+  var SHARE_TEXT = 'Рекомендую логопеда-дефектолога в Дубне (ул. Станционная, 32) — Флорко Елена Николаевна: https://florko-logoped.ru';
+  var buttons = document.querySelectorAll('.share-btn');
+  if (!buttons.length) return;
+
+  function isMobile() {
+    return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (('share' in navigator) && window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  }
+
+  function flash(btn) {
+    if (btn.dataset.busy) return;
+    var label = btn.querySelector('.share-btn__label');
+    btn.dataset.busy = '1';
+    btn.classList.add('is-copied');
+    if (label) label.textContent = 'Ссылка скопирована!';
+    setTimeout(function () {
+      if (label) label.textContent = btn.dataset.origLabel || 'Поделиться сайтом';
+      btn.classList.remove('is-copied');
+      delete btn.dataset.busy;
+    }, 3000);
+  }
+
+  function copyText() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(SHARE_TEXT);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = SHARE_TEXT;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      ok ? resolve() : reject(new Error('copy failed'));
+    });
+  }
+
+  Array.prototype.forEach.call(buttons, function (btn) {
+    var label = btn.querySelector('.share-btn__label');
+    if (label) btn.dataset.origLabel = label.textContent;
+    btn.addEventListener('click', function () {
+      if (isMobile() && navigator.share) {
+        navigator.share({ title: 'Флорко Елена Николаевна — логопед-дефектолог в Дубне', text: SHARE_TEXT }).catch(function () {});
+      } else {
+        copyText().then(function () { flash(btn); }).catch(function () { flash(btn); });
+      }
+    });
   });
 })();
 

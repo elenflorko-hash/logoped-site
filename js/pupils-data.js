@@ -5,7 +5,7 @@
       ДЕМО — алиас кабинета Амира (для проверки).
    2. name — имя ученика, goal — текущая цель работы.
    3. photoUrl — ссылка на фотографию ученика (например, "assets/students/amir.jpg").
-      Если фото нет — показывается аватар-эмодзи из avatarEmoji (🚀, 🦁, 🦊, 🦉).
+       Если фото нет — показывается SVG-аватар из avatarIcon ("rocket", "paw", "star").
    4. hwDate — дата выдачи задания в формате ГГГГ-ММ-ДД (показывается в бейдже карточки).
    5. hwGiven: true — домашнее задание выдано (показываются блоки); false — пусто.
 */
@@ -15,28 +15,28 @@ window.PUPILS_HW = {
     goal: "База под верхнеязычные звуки [Ш, Ж, Р, Л], автоматизация [С, З].",
     photoUrl: "",         // например: "assets/students/amir.jpg"
     hwDate: "2026-12-02",
-    avatarEmoji: "🚀",
+    avatarIcon: "rocket",
     hwGiven: true
   },
   "КОСМОС": {
     name: "Имя ученика",
     goal: "Цель работы появится после начала занятий",
     photoUrl: "",
-    avatarEmoji: "🦁",
+    avatarIcon: "paw",
     hwGiven: false
   },
   "РАКЕТА": {
     name: "Имя ученика",
     goal: "Цель работы появится после начала занятий",
     photoUrl: "",
-    avatarEmoji: "⭐",
+    avatarIcon: "star",
     hwGiven: false
   },
   "ЗВЕЗДА": {
     name: "Имя ученика",
     goal: "Цель работы появится после начала занятий",
     photoUrl: "",
-    avatarEmoji: "🌟",
+    avatarIcon: "star",
     hwGiven: false
   }
 };

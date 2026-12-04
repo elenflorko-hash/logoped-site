@@ -29,6 +29,19 @@
   .nav .btn { text-align: center; }
   .burger { display: block; }
 
+  /* Лист «Разделы» на мобильных показан сразу внутри меню бургера */
+  .nav .navmenu { display: flex; }
+  .nav .navmenu__btn { display: none; }
+  .nav .navmenu__list {
+    position: static; transform: none;
+    opacity: 1; visibility: visible; pointer-events: auto;
+    min-width: 0; padding: 0;
+    background: none; border: none; box-shadow: none;
+    flex-direction: column; gap: 14px;
+  }
+  .nav .navmenu__list a { font-size: 1.05rem; padding: 2px 0; border-radius: 0; }
+  .logo__sub { display: none; }
+
   .section { padding: 64px 0; }
   .hero { padding: 48px 0 64px; }
   .section__head { margin-bottom: 36px; }
@@ -45,6 +58,7 @@
 
 @media (max-width: 480px) {
   .container { padding: 0 18px; }
+  .services__mini { grid-template-columns: 1fr; }
   .service__signs { grid-template-columns: 1fr; }
   .hero__actions .btn { width: 100%; text-align: center; }
   .price { padding: 30px 24px; }
