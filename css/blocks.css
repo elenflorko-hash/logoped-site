@@ -696,3 +696,7 @@
 .privacy__inner a { color: var(--olive-dark); text-decoration: underline; text-underline-offset: 2px; }
 .privacy__back { margin-top: 36px; }
 .privacy__back a { text-decoration: none; }
+
+/* Карточка услуги-ссылка (ведение в раздел «Домашнее задание») */
+.service--link h3 { transition: color 0.2s ease; }
+.service--link:hover h3 { color: var(--olive-dark); }

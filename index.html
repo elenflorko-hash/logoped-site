@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
   <link rel="stylesheet" href="css/blocks.css?v=10">
-  <link rel="stylesheet" href="css/mobile.css?v=3">
+  <link rel="stylesheet" href="css/mobile.css?v=4">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta name="yandex-verification" content="25e75c4d2dfe7c5e">
   <link rel="canonical" href="https://florko-logoped.ru/">
@@ -75,12 +75,13 @@
       <a href="#hero" class="logo">Елена Николаевна Флорко<span class="logo__sub">логопед-дефектолог · Дубна</span></a>
       <nav class="nav" id="nav">
         <a href="#about">Обо мне</a>
-        <a href="#services">С чем я работаю</a>
+        <a href="#services">Услуги</a>
         <a href="#process">Диагностика</a>
         <a href="#prices">Цены</a>
         <a href="#schedule">Расписание</a>
         <a href="#faq">Вопросы</a>
-        <a href="#contacts" class="btn btn--small">Записаться</a>
+        <a href="homework.html" class="nav-pill">Ученикам</a>
+        <a href="#contacts" class="btn btn--small" data-track="Записаться">Записаться</a>
       </nav>
       <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -151,7 +152,7 @@
           <h1>Логопед-дефектолог в&nbsp;Дубне. Системный подход к&nbsp;речи вашего ребёнка</h1>
           <p class="hero__subtitle">Провожу диагностику, выявляю причину и составляю чёткий план коррекции. Работаю с детьми с ЗРР, ОНР, дислексией, дисграфией.</p>
           <div class="hero__actions">
-            <a href="#contacts" class="btn">Записаться на диагностику</a>
+            <a href="#contacts" class="btn" data-track="Записаться">Записаться на диагностику</a>
             <a href="#process" class="btn btn--ghost">Как проходит диагностика</a>
           </div>
           <ul class="hero__facts">
@@ -391,6 +392,15 @@
                 <p>Коррекция письма и чтения у школьников: буквы, списывание, пересказ.</p>
               </div>
             </article>
+            <a class="service service--mini service--link reveal" href="homework.html">
+              <span class="service__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/></svg>
+              </span>
+              <div>
+                <h3>Домашнее задание</h3>
+                <p>Личный кабинет для действующих учеников: задания на неделю, памятки и материалы. Вход по персональному коду.</p>
+              </div>
+            </a>
           </div>
         </div>
       </div>
@@ -447,7 +457,7 @@
               <li>Заключение и коррекционный маршрут</li>
               <li>Результат в тот же день</li>
             </ul>
-            <a href="#contacts" class="btn btn--ghost">Записаться на диагностику</a>
+            <a href="#contacts" class="btn btn--ghost" data-track="Записаться">Записаться на диагностику</a>
           </div>
           <div class="price price--featured reveal">
             <span class="price__badge">Основной формат</span>
@@ -548,7 +558,7 @@
           </svg>
         </div>
         <div class="schedule__cta reveal">
-          <a href="#contacts" class="btn">Записаться на диагностику</a>
+          <a href="#contacts" class="btn" data-track="Записаться">Записаться на диагностику</a>
         </div>
         <p class="schedule__note"><strong>С 9 ноября по 5 декабря занятия не проводятся</strong> &mdash; в этот период записываю только на диагностику. Занятия &mdash; пн&ndash;пт с 9:00 до 19:00; диагностика &mdash; в любой день, даже в выходной, по договорённости.</p>
       </div>
@@ -640,8 +650,8 @@
             <p class="contacts__cat"><strong>Важно:</strong> дома есть кошка (учтите, если у ребёнка аллергия).</p>
           </div>
           <ul class="contacts__list reveal">
-            <li><a href="tel:+79267214261"><span>Телефон <strong>·</strong> WhatsApp</span>+7 (926) 721-42-61</a></li>
-            <li><a href="https://t.me/Elen_Florko" target="_blank" rel="noopener"><span>Telegram</span>@Elen_Florko</a></li>
+            <li><a href="tel:+79267214261" data-track="WhatsApp"><span>Телефон <strong>·</strong> WhatsApp</span>+7 (926) 721-42-61</a></li>
+            <li><a href="https://t.me/Elen_Florko" target="_blank" rel="noopener" data-track="Telegram"><span>Telegram</span>@Elen_Florko</a></li>
             <li><a href="https://vk.com/eflorko" target="_blank" rel="noopener"><span>ВКонтакте</span>eflorko</a></li>
             <li><a href="mailto:florko.e@yandex.ru"><span>Электронная почта</span>florko.e@yandex.ru</a></li>
             <li><span class="contacts__addr"><span>Адрес</span>Дубна, ул. Станционная, 32</span></li>
@@ -673,5 +683,6 @@
   </button>
 
   <script src="js/main.js?v=6"></script>
+  <script src="js/analytics.js?v=2"></script>
 </body>
 </html>

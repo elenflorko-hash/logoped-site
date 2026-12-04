@@ -70,3 +70,12 @@
   .schedule__table { font-size: 0.8rem; }
   .schedule__table th, .schedule__table td { padding: 8px 6px; }
 }
+
+/* Меню на средних экранах: compact, чтобы всё стояло в одну строку */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .logo { font-size: 0.95rem; }
+  .nav { gap: 12px; }
+  .nav > a:not(.btn) { font-size: 0.83rem; }
+  .nav .nav-pill { padding: 5px 12px; }
+}
+

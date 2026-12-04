@@ -1,0 +1,323 @@
+/* ============ Закрытая панель admin.html (оливково-кремовый стиль сайта) ============ */
+.admin-body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.admin-body a { color: var(--olive-dark); }
+
+/* --- Форма входа --- */
+.admin-login {
+  max-width: 420px;
+  margin: 10vh auto;
+  padding: 0 20px;
+}
+
+.admin-login__card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px 28px;
+}
+
+.admin-login__card h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  color: var(--olive-dark);
+}
+
+.admin-login__card p {
+  margin: 0 0 20px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.admin-login label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.admin-login input[type="password"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.admin-login input[type="password"]:focus {
+  outline: 2px solid var(--olive);
+  border-color: transparent;
+}
+
+.admin-login .btn {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.admin-back-row { margin: 12px 0 0; text-align: center; }
+.admin-back { color: var(--olive-dark); font-size: 14px; }
+.admin-back:hover { text-decoration: underline; }
+.admin-error {
+  margin: 12px 0 0;
+  color: #a33d2b;
+  font-size: 14px;
+}
+
+/* --- Каркас панели --- */
+.admin-wrap {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+.admin-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.admin-head h1 {
+  margin: 0;
+  font-size: 26px;
+  color: var(--olive-dark);
+}
+
+.admin-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.admin-head__spacer { flex: 1; }
+
+.btn--small2 {
+  padding: 8px 14px;
+  font-size: 13.5px;
+}
+
+.btn--ghost {
+  background: transparent;
+  border: 1px solid var(--olive);
+  color: var(--olive-dark);
+  border-radius: 10px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 14px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn--ghost:hover { background: var(--olive); color: #fff; }
+
+/* --- Секции --- */
+.admin-section {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 26px;
+}
+
+.admin-section h2 {
+  margin: 0 0 18px;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.admin-metrica-link {
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--olive-dark);
+  border: 1px dashed var(--khaki);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+.admin-metrica-link:hover { border-color: var(--olive); background: var(--bg-alt); }
+
+/* --- Карточки-сводки --- */
+.admin-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.admin-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.admin-card__value {
+  display: block;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--olive-dark);
+  line-height: 1.1;
+}
+
+.admin-card__label {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* --- Таблицы --- */
+.admin-table-wrap { overflow-x: auto; }
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.admin-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--bg-alt);
+  border-bottom: 2px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.admin-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.admin-table tr:last-child td { border-bottom: none; }
+
+.admin-empty { color: var(--ink-soft); font-style: italic; }
+
+/* --- Ученики: имя, прогресс, бейджи --- */
+.pupil-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pupil-emoji { font-size: 24px; }
+
+.pupil-meta { display: flex; flex-direction: column; }
+
+.pupil-meta small { color: var(--ink-soft); font-size: 12px; }
+
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 150px;
+}
+
+.progress-text {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.progress-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--khaki);
+}
+
+.progress-bar__fill.is-full { background: var(--olive); }
+
+.badge-row {
+  display: inline-flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.block-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-alt);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.block-badge.is-done {
+  background: var(--olive);
+  border-color: var(--olive-dark);
+  color: #fff;
+}
+
+/* --- Синхронизация --- */
+.admin-sync code {
+  display: inline-block;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.admin-note {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.admin-foot {
+  margin-top: 30px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+}
+
+@media (max-width: 640px) {
+  .admin-metrica-link {
+    position: static;
+    display: inline-block;
+    margin-bottom: 14px;
+  }
+
+  .admin-section { padding: 16px; }
+  .admin-card__value { font-size: 28px; }
+}
