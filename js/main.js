@@ -72,9 +72,12 @@ window.addEventListener("scroll", () => {
 
   function updateSpy() {
     let active = null;
+    const docEl = document.documentElement;
+    const atBottom = window.innerHeight + window.scrollY >= docEl.scrollHeight - 4;
     for (let i = 0; i < SECTIONS.length; i++) {
       const el = document.getElementById(SECTIONS[i][0]);
-      if (el && el.getBoundingClientRect().top <= 140) active = SECTIONS[i];
+      if (!el) continue;
+      if (atBottom || el.getBoundingClientRect().top <= 140) active = SECTIONS[i];
     }
     label.textContent = active ? active[1] : "Разделы";
     links.forEach((a) => {

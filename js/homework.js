@@ -14,22 +14,6 @@ const HW_CALENDAR = [
     title: "Текущее задание",
     current: true,
     summary: "Речевой выдох «Плавный ветерок» (игра «Звёздная дорожка»), пальчиковая гимнастика, фонематический слух [С/З/Ш], когнитивные игры, артикуляционная гимнастика, автоматизация [С]/[З] (лист № 2), лексическая тема «Зимующие птицы»."
-  },
-  {
-    date: "2026-11-28",
-    title: "Занятие № 4",
-    summary: "Выдох: сдувание ватного шарика до финиша. Слоги СА-СО-СЫ, слова «сумка, суп, носки». Артикуляция: «Улыбка» и «Трубочка», удержание 5 секунд. Лепка буквы С из пластилина. Чтение коротких стихов про осень.",
-    rating: "Отлично! 7 из 7",
-    ratingIcon: "star",
-    stickers: [{ icon: "pencil", text: "Повторить: артикуляция («Трубочка»)", tab: 5 }]
-  },
-  {
-    date: "2026-11-24",
-    title: "Занятие № 3",
-    summary: "Звуки [С] и [З]: выдели звук в ряду слов, похлопай, услышав [С]. Игра «Назови одним словом» (мебель, посуда, транспорт). Пальчиковая игра «Семья». Раскрась зимующие птицы и назови их.",
-    rating: "Супер-старт! 7 из 7",
-    ratingIcon: "rocket",
-    stickers: [{ icon: "headphones", text: "Повторить: фонематический слух", tab: 3 }]
   }
 ];
 
@@ -54,6 +38,7 @@ const HW_CALENDAR = [
   const hwBackToDiary = document.getElementById("hwBackToDiary");
   const progressLabel = document.getElementById("progressLabel");
   const progressFill = document.getElementById("progressFill");
+  const headProgress = document.querySelector(".pupil-head__progress");
   const doneButtons = [1, 2, 3, 4, 5, 6, 7].map(function (n) { return document.getElementById("hwDone" + n); });
   const tabButtons = Array.prototype.slice.call(document.querySelectorAll("#hwNav .hw-tab"));
   const panels = [1, 2, 3, 4, 5, 6, 7].map(function (n) { return document.getElementById("hwPanel" + n); });
@@ -379,6 +364,7 @@ const HW_CALENDAR = [
     setShown(hwBackToDiary, false);
     setShown(hwNav, false);
     setShown(hwContent, false);
+    setShown(headProgress, false);
   }
 
   function showTasks() {
@@ -387,6 +373,7 @@ const HW_CALENDAR = [
     setShown(hwBackToDiary, true);
     setShown(hwNav, true);
     setShown(hwContent, true);
+    setShown(headProgress, true);
   }
 
   if (hwBackToDiary) {
@@ -416,6 +403,7 @@ const HW_CALENDAR = [
       setShown(hwBackToDiary, false);
       setShown(hwNav, false);
       setShown(hwContent, false);
+      setShown(headProgress, false);
     }
   }
 

@@ -323,7 +323,7 @@ body.hw-has-cabinet .sp-mini { display: none; }
 .hw-tab.is-done::after { content: "\2713"; font-weight: 700; color: #2f7a33; }
 .hw-tab.is-active.is-done::after { color: #d9ecc6; }
 .hw-panel[hidden] { display: none; }
-#hwDiary[hidden], #hwBackToDiary[hidden], #hwNav[hidden], #hwContent[hidden] { display: none !important; }
+#hwDiary[hidden], #hwBackToDiary[hidden], #hwNav[hidden], #hwContent[hidden], .pupil-head__progress[hidden] { display: none !important; }
 .hw-panel__nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; }
 .hw-done { border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft); font-size: 0.88rem; font-weight: 600; border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; transition: background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s; }
 .hw-done:hover { border-color: var(--olive); color: var(--olive-dark); }
@@ -603,3 +603,8 @@ body.finger-exiting::before { opacity: 0; }
   .attn-actions .attn-mini, .attn-actions .attn-next { flex: 1; }
   .attn-stage { min-height: 352px; }
 }
+
+/* Приспособленный футер: тёмная полоска всегда прижата к низу окна, даже когда контента мало */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1 0 auto; }
+.footer { flex-shrink: 0; }
