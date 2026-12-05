@@ -112,6 +112,9 @@ const HW_CALENDAR = [
   }
 
   const BLOCK_SHORT_NAMES = ["Выдох", "Пальчиковая", "Слух", "Когнитивка", "Артикуляция", "Звук", "Лексика"];
+  // Порядок чипов прогресса = порядок верхних вкладок: Выдох, Пальчиковая, Слух,
+  // Артикуляция, Звук, Лексика, Когнитивка (индексы блоков 1,2,3,5,6,7,4).
+  const BLOCK_DIARY_ORDER = [0, 1, 2, 4, 5, 6, 3];
 
   function assignmentStatus(done) {
     if (done <= 0) return "Задание выдано";
@@ -500,10 +503,10 @@ const HW_CALENDAR = [
         prog.appendChild(line);
         const blocks = document.createElement("div");
         blocks.className = "hw-diary__blocks";
-        BLOCK_SHORT_NAMES.forEach(function (name, i) {
+        BLOCK_DIARY_ORDER.forEach(function (i) {
           const chip = document.createElement("span");
           chip.className = "hw-diary__chip" + (cur.state[i] ? " is-done" : "");
-          chip.textContent = (cur.state[i] ? "✓ " : "") + name;
+          chip.textContent = (cur.state[i] ? "✓ " : "") + BLOCK_SHORT_NAMES[i];
           blocks.appendChild(chip);
         });
         prog.appendChild(blocks);
