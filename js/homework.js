@@ -10,7 +10,7 @@ const PUPILS = window.PUPILS_HW || {};
 
 const HW_CALENDAR = [
   {
-    date: "2026-12-02",
+    date: "2026-12-05",
     title: "Текущее задание",
     current: true,
     summary: "Речевой выдох «Плавный ветерок» (игра «Звёздная дорожка»), пальчиковая гимнастика, фонематический слух [С/З/Ш], когнитивные игры, артикуляционная гимнастика, автоматизация [С] (игра «Насос-шарик» + Занятие 9 с отметками) и [З] (Занятие 4 с отметками + лист № 2), лексическая тема «Зимующие птицы»."
@@ -24,7 +24,7 @@ const HW_CALENDAR = [
   const ADMIN_CODE = "ELENA2026";
   const ADMIN_PUPIL = {
     name: "Елена (логопед)",
-    goal: "Тестовый режим: вкладка \u00ABПоймай звук\u00BB разблокирована",
+    goal: "Тестовый режим",
     photoUrl: "",
     avatarIcon: "star",
     hwDate: "2026-12-05",
@@ -55,9 +55,11 @@ const HW_CALENDAR = [
   const doneButtons = [1, 2, 3, 4, 5, 6, 7].map(function (n) { return document.getElementById("hwDone" + n); });
   const tabButtons = Array.prototype.slice.call(document.querySelectorAll("#hwNav .hw-tab"));
   const panels = [1, 2, 3, 4, 5, 6, 7].map(function (n) { return document.getElementById("hwPanel" + n); });
+  const REST_BLOCKS = panels.map(function (panel) { return !!(panel && panel.querySelector(".hw-break")); });
   let activeTab = 1;
 
   let currentCode = "";
+  let currentPupil = null;
 
   function normalize(code) {
     return String(code).trim().replace(/\s+/g, " ").toUpperCase();
@@ -73,70 +75,88 @@ const HW_CALENDAR = [
     return null;
   }
 
-  function phonAdmin() {
-    return ADMIN_PARAM || normalize(currentCode) === ADMIN_CODE;
+  function assignmentId(pupil) {
+    const id = String((pupil && (pupil.hwId || pupil.hwDate)) || "").trim();
+    return id || "no-date";
   }
 
-  function applyPhonLock() {
-    const phonTab = document.querySelector("#hwPanel3 .hw-subtab[data-zone=\"phon\"]");
-    if (!phonTab) return;
-    const locked = !phonAdmin();
-    phonTab.classList.toggle("is-locked", locked);
-    phonTab.setAttribute("aria-disabled", locked ? "true" : "false");
-    if (locked) {
-      const attnTab = document.querySelector("#hwPanel3 .hw-subtab[data-zone=\"attn\"]");
-      const attnZone = document.getElementById("attnZone");
-      const phonZone = document.getElementById("phonZone");
-      if (attnZone && phonZone && !phonZone.hidden) {
-        phonZone.hidden = true;
-        attnZone.hidden = false;
-        if (attnTab) {
-          attnTab.classList.add("is-active");
-          attnTab.setAttribute("aria-selected", "true");
-        }
-        phonTab.classList.remove("is-active");
-        phonTab.setAttribute("aria-selected", "false");
-      }
-    }
+  function currentAssignmentId() {
+    return assignmentId(currentPupil || findPupil(currentCode));
   }
 
   function progressKey() {
-    return "florko_hw_progress_v2_" + currentCode;
+    if (!currentCode) return "";
+    return "florko_hw_progress_v2_" + currentCode + "_" + currentAssignmentId();
   }
 
   function loadProgress() {
+    const key = progressKey();
+    if (!key) return doneButtons.map(function () { return false; });
     let saved = [];
-    try { saved = JSON.parse(localStorage.getItem(progressKey()) || "[]"); } catch (e) {}
+    try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
     if (!Array.isArray(saved)) saved = [];
     return doneButtons.map(function (_, i) { return saved[i] === true; });
   }
 
   function saveProgress(state) {
-    try { localStorage.setItem(progressKey(), JSON.stringify(state)); } catch (e) {}
+    const key = progressKey();
+    if (!key) return;
+    try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {}
   }
 
   function updateProgressUI() {
     const done = doneButtons.filter(function (btn) { return btn && btn.getAttribute("aria-pressed") === "true"; }).length;
-    const label = "Выполнено: " + done + " из " + BLOCK_COUNT + " блоков";
-    const pct = Math.round((done / BLOCK_COUNT) * 100) + "%";
-    if (progressLabel) progressLabel.textContent = label;
-    if (progressFill) progressFill.style.width = pct;
+    const pct = Math.round((done / BLOCK_COUNT) * 100);
+    if (progressLabel) progressLabel.textContent = "Выполнено: " + done + " из " + BLOCK_COUNT + " блоков · " + pct + "%";
+    if (progressFill) progressFill.style.width = pct + "%";
   }
 
   const BLOCK_SHORT_NAMES = ["Выдох", "Пальчиковая", "Слух", "Когнитивка", "Артикуляция", "Звук", "Лексика"];
 
+  function assignmentStatus(done) {
+    if (done <= 0) return "Задание выдано";
+    if (done < BLOCK_COUNT) return "Начато";
+    return "Выполнено учеником";
+  }
+
+  function diaryAssignmentInfo() {
+    if (!currentPupil || !currentPupil.hwGiven) return null;
+    const id = assignmentId(currentPupil);
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(id) ? id : currentPupil.hwDate || "";
+    const state = doneButtons.map(function (b) { return !!b && b.getAttribute("aria-pressed") === "true"; });
+    const done = state.filter(Boolean).length;
+    const pct = Math.round((done / BLOCK_COUNT) * 100);
+    return {
+      date: date,
+      assignmentId: id,
+      title: "Текущее задание",
+      status: assignmentStatus(done),
+      done: done,
+      percent: pct,
+      state: state,
+      summary: "Текущее задание на неделю: речевой выдох, пальчиковая гимнастика, слух, когнитивка, артикуляция, автоматизация звуков и лексическая тема."
+    };
+  }
+
   // Отправка прогресса в облако (трекер сам пропустит, если это мой заход)
   function sendProgressEvent() {
     if (!window.SITE_ANALYTICS || typeof window.SITE_ANALYTICS.trackProgress !== "function") return;
-    const pupil = findPupil(currentCode);
+    const pupil = currentPupil || findPupil(currentCode);
     if (!pupil) return;
     const state = doneButtons.map(function (b) { return !!b && b.getAttribute("aria-pressed") === "true"; });
+    const done = state.filter(Boolean).length;
+    const pct = Math.round((done / BLOCK_COUNT) * 100);
     const names = [];
     state.forEach(function (v, i) { if (v) names.push(BLOCK_SHORT_NAMES[i]); });
     window.SITE_ANALYTICS.trackProgress({
+      code: currentCode,
       student: pupil.name || currentCode,
       hwDate: pupil.hwDate || "",
-      count: state.filter(Boolean).length + " / " + BLOCK_COUNT,
+      assignmentId: assignmentId(pupil),
+      done: done,
+      total: BLOCK_COUNT,
+      count: done + " / " + BLOCK_COUNT,
+      percent: pct + "%",
       blocks: names.join(", ")
     });
   }
@@ -160,6 +180,13 @@ const HW_CALENDAR = [
     const state = loadProgress();
     doneButtons.forEach(function (btn, i) {
       if (!btn) return;
+      if (REST_BLOCKS[i]) {
+        btn.hidden = true;
+        btn.setAttribute("aria-pressed", "true");
+        btn.classList.add("is-done");
+        setDoneLabel(btn, true);
+        return;
+      }
       btn.setAttribute("aria-pressed", state[i] ? "true" : "false");
       btn.classList.toggle("is-done", !!state[i]);
       setDoneLabel(btn, !!state[i]);
@@ -212,6 +239,7 @@ const HW_CALENDAR = [
   function showTab(n) {
     activeTab = Math.min(BLOCK_COUNT, Math.max(1, n));
     panels.forEach(function (panel, i) { if (panel) panel.hidden = (i + 1) !== activeTab; });
+    window.dispatchEvent(new Event("resize"));
     tabButtons.forEach(function (tab) {
       if (!tab) return;
       const isActive = Number(tab.getAttribute("data-tab")) === activeTab;
@@ -291,7 +319,7 @@ const HW_CALENDAR = [
   function formatDate(iso) {
     const parts = String(iso).split("-");
     if (parts.length !== 3) return iso;
-    return parseInt(parts[2], 10) + " " + MONTHS[(parseInt(parts[1], 10) - 1) % 12];
+    return parts[2] + " " + MONTHS[(parseInt(parts[1], 10) - 1) % 12] + " " + parts[0];
   }
 
   function topicList(container, summary) {
@@ -323,9 +351,123 @@ const HW_CALENDAR = [
     try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
   }
 
+  const TEACHER_PHONE = "79267214261"; // +7 (926) 721-42-61 — номер логопеда с сайта
+
+  function buildReportText() {
+    const pupil = currentPupil || findPupil(currentCode) || {};
+    const cur = diaryAssignmentInfo();
+    const state = cur ? cur.state : doneButtons.map(function (b) { return !!b && b.getAttribute("aria-pressed") === "true"; });
+    const done = state.filter(Boolean).length;
+    const lines = [];
+    lines.push("Отчёт логопеду — домашнее задание");
+    lines.push("Ученик: " + (pupil.name || currentCode));
+    lines.push("Дата задания: " + (cur && cur.date ? formatDate(cur.date) : ""));
+    lines.push("Выполнено блоков: " + done + " из " + BLOCK_COUNT);
+    const doneNames = [];
+    const openNames = [];
+    state.forEach(function (v, i) { (v ? doneNames : openNames).push(BLOCK_SHORT_NAMES[i]); });
+    if (doneNames.length) lines.push("Выполнено: " + doneNames.join(", "));
+    if (openNames.length) lines.push("Не выполнено: " + openNames.join(", "));
+    let z = null;
+    if (window.HW_GAMES && typeof window.HW_GAMES.zSummary === "function") {
+      try { z = window.HW_GAMES.zSummary(currentCode); } catch (e) {}
+    }
+    if (z && (z.ok || z.try)) {
+      lines.push("Звук: \u00abУдалось!\u00bb — " + z.ok + ", \u00abТренируемся\u00bb — " + z.try);
+    } else {
+      lines.push("Звук: отметок пока нет");
+    }
+    return lines.join("\n");
+  }
+
+  let reportOverlay = null;
+
+  function closeReportModal() {
+    if (!reportOverlay) return;
+    reportOverlay.remove();
+    reportOverlay = null;
+    document.removeEventListener("keydown", onReportKey);
+  }
+
+  function onReportKey(e) {
+    if (e.key === "Escape") closeReportModal();
+  }
+
+  function fallbackCopy(t) {
+    const ta = document.createElement("textarea");
+    ta.value = t;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    ta.remove();
+  }
+
+  function openReportModal() {
+    closeReportModal();
+    const text = buildReportText();
+    reportOverlay = document.createElement("div");
+    reportOverlay.className = "hw-report";
+    const box = document.createElement("div");
+    box.className = "hw-report__box";
+    const title = document.createElement("h4");
+    title.className = "hw-report__title";
+    title.textContent = "Отчёт логопеду";
+    const pre = document.createElement("p");
+    pre.className = "hw-report__text";
+    pre.textContent = text;
+    const btns = document.createElement("div");
+    btns.className = "hw-report__btns";
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.className = "hw-report__btn hw-report__btn--copy";
+    copy.textContent = "Скопировать отчёт";
+    copy.addEventListener("click", function () {
+      function done() {
+        copy.textContent = "\u2713 Скопировано";
+        setTimeout(function () { copy.textContent = "Скопировать отчёт"; }, 1500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    });
+    const wa = document.createElement("a");
+    wa.className = "hw-report__btn hw-report__btn--wa";
+    wa.href = "https://wa.me/" + TEACHER_PHONE + "?text=" + encodeURIComponent(text);
+    wa.target = "_blank";
+    wa.rel = "noopener";
+    wa.textContent = "Отправить в WhatsApp";
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "hw-report__btn hw-report__btn--close";
+    close.textContent = "Закрыть";
+    close.addEventListener("click", closeReportModal);
+    btns.appendChild(copy);
+    btns.appendChild(wa);
+    btns.appendChild(close);
+    box.appendChild(title);
+    box.appendChild(pre);
+    box.appendChild(btns);
+    reportOverlay.appendChild(box);
+    reportOverlay.addEventListener("click", function (e) {
+      if (e.target === reportOverlay) closeReportModal();
+    });
+    document.addEventListener("keydown", onReportKey);
+    document.body.appendChild(reportOverlay);
+  }
+
   function renderDiary() {
     hwDiaryList.textContent = "";
-    (window.HW_CALENDAR || HW_CALENDAR).forEach(function (entry) {
+    const raw = Array.isArray(window.HW_CALENDAR) ? window.HW_CALENDAR : HW_CALENDAR;
+    const info = diaryAssignmentInfo();
+    const entries = raw.filter(function (entry) { return !entry.current; });
+    if (info) entries.unshift({ date: info.date, title: info.title, current: true, info: info, summary: info.summary });
+    entries.forEach(function (entry) {
       const isCurrent = !!entry.current;
       const card = document.createElement("article");
       card.className = "hw-diary__entry" + (isCurrent ? " is-current" : "");
@@ -343,13 +485,30 @@ const HW_CALENDAR = [
       card.appendChild(top);
 
       if (isCurrent) {
+        const cur = entry.info || diaryAssignmentInfo();
+        if (!cur) return;
+        const status = document.createElement("div");
+        status.className = "hw-diary__status";
+        status.textContent = cur.status + " · " + cur.done + " из " + BLOCK_COUNT + " · " + cur.percent + "%";
+        card.appendChild(status);
+
         const prog = document.createElement("div");
         prog.className = "hw-diary__progress";
-        const label = document.createElement("span");
-        label.className = "hw-diary__status";
-        label.textContent = "В процессе · выполнено " + doneCount() + " из " + BLOCK_COUNT;
-        prog.appendChild(label);
+        const line = document.createElement("div");
+        line.className = "hw-diary__progress-line";
+        line.textContent = "Прогресс: " + cur.done + " из " + BLOCK_COUNT + " блоков";
+        prog.appendChild(line);
+        const blocks = document.createElement("div");
+        blocks.className = "hw-diary__blocks";
+        BLOCK_SHORT_NAMES.forEach(function (name, i) {
+          const chip = document.createElement("span");
+          chip.className = "hw-diary__chip" + (cur.state[i] ? " is-done" : "");
+          chip.textContent = (cur.state[i] ? "✓ " : "") + name;
+          blocks.appendChild(chip);
+        });
+        prog.appendChild(blocks);
         card.appendChild(prog);
+
         const open = document.createElement("button");
         open.type = "button";
         open.className = "hw-diary__open";
@@ -359,7 +518,16 @@ const HW_CALENDAR = [
           showTab(loadTab());
           try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
         });
-        card.appendChild(open);
+        const actions = document.createElement("div");
+        actions.className = "hw-diary__actions";
+        actions.appendChild(open);
+        const sendReport = document.createElement("button");
+        sendReport.type = "button";
+        sendReport.className = "hw-diary__open hw-diary__open--report";
+        sendReport.textContent = "Отправить отчёт логопеду";
+        sendReport.addEventListener("click", openReportModal);
+        actions.appendChild(sendReport);
+        card.appendChild(actions);
         hwDiaryList.appendChild(card);
         return;
       }
@@ -447,11 +615,31 @@ const HW_CALENDAR = [
     });
   }
 
+  function setPupilInfoRow(rowId, valId, value) {
+    var row = document.getElementById(rowId);
+    var val = document.getElementById(valId);
+    if (!row || !val) return;
+    val.textContent = value || "";
+    row.hidden = !value;
+  }
+
   function renderCabinet(pupil, restoreView) {
     renderAvatar(pupil);
     document.getElementById("pupilName").textContent = pupil.name;
-    document.getElementById("pupilGoal").textContent = "· " + pupil.goal;
-    if (pupil.hwDate) document.getElementById("hwBadgeDate").textContent = formatDate(pupil.hwDate);
+    setPupilInfoRow("rowBirth", "pupilBirth", pupil.birth);
+    setPupilInfoRow("rowMom", "pupilMom", pupil.mom);
+    setPupilInfoRow("rowSchedule", "pupilSchedule", pupil.schedule);
+    var goalEl = document.getElementById("pupilGoal");
+    if (goalEl) goalEl.textContent = pupil.goal;
+    var photoImg = document.getElementById("pupilPhotoImg");
+    var photoPh = document.getElementById("pupilPhotoPh");
+    if (photoImg && photoPh) {
+      if (pupil.framePhoto) { photoImg.src = pupil.framePhoto; photoImg.alt = pupil.name; }
+      photoImg.hidden = !pupil.framePhoto;
+      photoPh.hidden = !!pupil.framePhoto;
+      var photoBox = document.querySelector(".pupil-photo");
+      if (photoBox) photoBox.classList.toggle("pupil-photo--filled", !!pupil.framePhoto);
+    }
 
     hwEmpty.hidden = pupil.hwGiven;
 
@@ -477,7 +665,7 @@ const HW_CALENDAR = [
     const pupil = findPupil(code);
     if (!pupil) return false;
     currentCode = normalize(code);
-    applyPhonLock();
+    currentPupil = pupil;
     renderCabinet(pupil, !!restoreView);
     gateView.hidden = true;
     cabinetView.hidden = false;
@@ -511,7 +699,7 @@ const HW_CALENDAR = [
     loginError.hidden = true;
     codeInput.value = "";
     currentCode = "";
-    applyPhonLock();
+    currentPupil = null;
     if (navPupilLink) {
       navPupilLink.classList.remove("is-active");
       navPupilLink.removeAttribute("aria-current");
@@ -529,7 +717,6 @@ const HW_CALENDAR = [
 
   logoutBtn.addEventListener("click", closeCabinet);
 
-  applyPhonLock();
   if (ADMIN_PARAM) {
     openCabinet(ADMIN_CODE, false);
   } else {

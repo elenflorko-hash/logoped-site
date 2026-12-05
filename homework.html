@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="css/style.css?v=13">
   <link rel="stylesheet" href="css/blocks.css?v=15">
   <link rel="stylesheet" href="css/mobile.css?v=5">
-  <link rel="stylesheet" href="css/homework.css?v=110">
+  <link rel="stylesheet" href="css/homework.css?v=131">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
 <body>
@@ -69,10 +69,18 @@
               <span class="pupil-head__avatar" id="pupilAvatar" aria-hidden="true"></span>
             </div>
             <div class="pupil-head__body">
-              <span class="pupil-head__badge">Домашнее задание · от <span id="hwBadgeDate">2 декабря</span></span>
-              <div class="pupil-head__line">
-                <h2 class="pupil-head__name" id="pupilName"></h2>
-                <p class="pupil-head__goal" id="pupilGoal"></p>
+              <div class="pupil-info" id="pupilInfo">
+                <p class="pupil-info__row pupil-info__row--name"><span>Ученик:</span> <b id="pupilName"></b></p>
+                <p class="pupil-info__row" id="rowBirth" hidden><span>Дата рождения:</span> <b id="pupilBirth"></b></p>
+                <p class="pupil-info__row" id="rowMom" hidden><span>Мама:</span> <b id="pupilMom"></b></p>
+                <p class="pupil-info__row" id="rowSchedule" hidden><span>Расписание занятий:</span> <b id="pupilSchedule"></b></p>
+                <p class="pupil-info__goal" id="pupilGoal"></p>
+              </div>
+            </div>
+            <div class="pupil-head__photo">
+              <div class="pupil-photo">
+                <img class="pupil-photo__img" id="pupilPhotoImg" alt="" hidden>
+                <span class="pupil-photo__ph" id="pupilPhotoPh">фото ученика</span>
               </div>
             </div>
             <div class="pupil-head__progress" hidden>
@@ -270,15 +278,7 @@
                   </header>
                 <div class="hw-subtabs" role="tablist">
                   <button type="button" class="hw-subtab is-active" data-zone="attn" role="tab" aria-selected="true">Слуховое внимание</button>
-                  <button type="button" class="hw-subtab is-locked" data-zone="phon" role="tab" aria-selected="false" aria-disabled="true" title="Скоро откроется">
-                    <svg class="hw-subtab__lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect x="5" y="11" width="14" height="9" rx="2.2"></rect>
-                      <path d="M8.2 11V8a3.8 3.8 0 0 1 7.6 0v3"></path>
-                      <circle cx="12" cy="15.4" r="1.2" fill="currentColor" stroke="none"></circle>
-                    </svg>
-                    Поймай звук
-                    <span class="hw-subtab__soon">Скоро</span>
-                  </button>
+                  <button type="button" class="hw-subtab" data-zone="phon" role="tab" aria-selected="false">Поймай звук</button>
                 </div>
                 <div id="attnZone">
                   <p class="hw-note"><strong>Инструкция для мамы:</strong> нажми &laquo;Начать&raquo; &mdash; песочные часы сыплются 5 минут, а колонка по очереди включает случайные звуки. Ребёнок угадывает, что звучит. Кнопка &laquo;Дальше &rarr;&raquo; показывает карточку-ответ и включает следующий звук, &laquo;&#8635; Ещё раз&raquo; &mdash; послушать тот же звук заново.</p>
@@ -309,6 +309,7 @@
                     <div class="attn-reveal" id="attnReveal" hidden>
                       <div class="attn-card attn-card--answer">
                         <span class="attn-emoji" id="attnEmoji" hidden></span>
+                        <img class="attn-img" id="attnImg" alt="" hidden>
                         <span class="attn-title" id="attnTitle"></span>
                       </div>
                     </div>
@@ -320,41 +321,72 @@
                   </div>
                 </div>
                 <div id="phonZone" hidden>
-                <p class="hw-note"><strong>Инструкция для мамы:</strong> выберите, какой звук ловим (&laquo;Насос&raquo;&nbsp;[С], &laquo;Комар&raquo;&nbsp;[З] или &laquo;Змея&raquo;&nbsp;[Ш]), и уровень сложности. Игра сама включает живые записи &mdash; звуки, слоги и слова; ребёнок жмёт &laquo;Поймал!&raquo;, если услышал наш звук, и &laquo;В корзинку&raquo;, если звук другой. Играйте в тишине или в наушниках.</p>
-                <div class="hw-tabs" role="tablist" aria-label="Какой звук ловим">
-                  <button type="button" class="hw-sound-tab is-active" data-sound="s" role="tab" aria-selected="true">[С] &mdash; Насос</button>
-                  <button type="button" class="hw-sound-tab" data-sound="z" role="tab" aria-selected="false">[З] &mdash; Комар</button>
-                  <button type="button" class="hw-sound-tab" data-sound="sh" role="tab" aria-selected="false">[Ш] &mdash; Змея</button>
-                </div>
-                <div class="phz-levels" role="group" aria-label="Уровень сложности">
-                  <button type="button" class="phz-level is-active" data-level="1" aria-pressed="true" title="Целевой звук среди далёких звуков: м, к, п, т, в, р, л, н, б, д"><b>1</b> Все звуки</button>
-                  <button type="button" class="phz-level" data-level="2" aria-pressed="false" title="Среди близких свистящих и шипящих: с, з, ц, ш, ж, щ, ч"><b>2</b> Похожие звуки</button>
-                  <button type="button" class="phz-level" data-level="3" aria-pressed="false" title="Слоги со звуком среди слогов-ловушек"><b>3</b> В слогах</button>
-                  <button type="button" class="phz-level" data-level="4" aria-pressed="false" title="Слова-близнецы: миска &mdash; мишка, крыса &mdash; крыша и др."><b>4</b> Слова-близнецы</button>
-                </div>
-                <p class="phz-level-tip">Совет логопеда: переходите на следующий уровень, когда на текущем получается 9&ndash;10 верных ответов из 10.</p>
-                <div class="phz-card" id="phzCard">
-                  <span class="phz-card__icon" id="phzIcon" aria-hidden="true"></span>
-                  <span class="phz-card__letter" id="phzLetter">[С]</span>
-                  <span class="phz-card__caption" id="phzCaption">Песенка насоса: с-с-с</span>
-                  <span class="phz-card__hint" id="phzLevelHint">Уровень 1 &laquo;Все звуки&raquo;: наш звук звучит среди других звуков &mdash; лови его!</span>
-                </div>
-                <div class="phz-stage">
-                  <button type="button" class="phz-start" id="phzStart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 13 8-13 8z"/></svg> Начать игру</button>
-                  <div class="phz-play" id="phzPlay" hidden>
-                    <p class="phz-hud">Раунд: <b id="phzRound">1</b> из <b id="phzTotal">10</b> &middot; Верно: <b id="phzCorrect">0</b></p>
-                    <button type="button" class="phz-repeat" id="phzRepeat"><span class="phz-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg> Повторить звук</button>
-                    <div class="phz-answers">
-                      <button type="button" class="phz-btn phz-btn--catch" id="phzCatch">🎯 Поймал! Это <span id="phzCatchLetter">[С]</span></button>
-                      <button type="button" class="phz-btn phz-btn--trash" id="phzTrash"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2"/><path d="M6.5 7l.8 12a2 2 0 0 0 2 1.9h5.4a2 2 0 0 0 2-1.9l.8-12"/><path d="M10 11v6M14 11v6"/></svg> В корзинку <span class="phz-btn__sub">(другой звук)</span></button>
-                    </div>
-                    <p class="phz-feedback" id="phzFeedback" aria-live="polite"></p>
+                <div class="pg">
+                  <div class="pg__intro">
+                    <h4 class="pg__title">Игра &laquo;Поймай звук&raquo; &#127919;</h4>
+                    <p class="pg__sub">Тренируем фонематический слух &mdash; умение слышать и различать звуки речи</p>
                   </div>
-                  <div class="phz-end" id="phzEnd" hidden>
-                    <p class="phz-end__title">Раунд пройден! Молодец! <svg class="attn-medal" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 7 5-3 5 3-2-7"/></svg></p>
-                    <p class="phz-end__score">Верно: <b id="phzEndScore">0</b> из <b id="phzEndTotal">10</b></p>
-                    <button type="button" class="phz-start" id="phzAgain">Сыграть ещё раз</button>
-                  </div>
+
+                  <section class="pg-card pg-card--rules">
+                    <h5 class="pg-card__title">Правила игры для родителей</h5>
+                    <ol class="pg-rules">
+                      <li><b>Произносим именно ЗВУКИ, а не названия букв:</b> говорим коротко и отрывисто &mdash; не &laquo;эс&raquo;, &laquo;зэ&raquo;, &laquo;эм&raquo;, а [с], [з], [м].</li>
+                      <li><b>Не даём подсматривать на губы:</b> дети часто угадывают звук по движению губ взрослого. Прикройте рот ладонью, листом бумаги или встаньте чуть сбоку, чтобы ребёнок опирался только на слух.</li>
+                      <li><b>Держим паузу:</b> произносите звуки и слова не спеша, делая паузу в 1&ndash;2 секунды после каждого, чтобы ребёнок успел подумать и среагировать.</li>
+                      <li><b>Не выделяем голосом:</b> правильный звук или слово произносим ровным, спокойным тоном, точно так же, как и остальные.</li>
+                    </ol>
+                  </section>
+
+                  <section class="pg-card">
+                    <h5 class="pg-card__title">Уровень 1. &laquo;Охота на звук [С]&raquo;</h5>
+                    <p class="pg-task"><b>Задача:</b> услышать песенку насоса &mdash; звук [С] &mdash; среди всех остальных звуков алфавита.</p>
+                    <div class="pg-kid"><b>Инструкция для ребёнка:</b><br>&laquo;Включи свои супер-ушки! Сейчас я буду называть разные звуки. Как только услышишь звук [С], сразу хлопни в ладоши (или стукни кулачком по столу)! На все остальные звуки &mdash; тишина&raquo;.</div>
+                    <p class="pg-round"><b>Раунд 1</b> &mdash; разминка: среди гласных и простых согласных</p>
+                    <p class="pg-chain">А &ndash; У &ndash; <b class="pg-hit">[С]</b> &ndash; О &ndash; М &ndash; <b class="pg-hit">[С]</b> &ndash; П &ndash; И &ndash; К &ndash; <b class="pg-hit">[С]</b> &ndash; Т &ndash; Ы &ndash; <b class="pg-hit">[С]</b> &ndash; Э &ndash; Б &ndash; <b class="pg-hit">[С]</b></p>
+                    <p class="pg-round"><b>Раунд 2</b> &mdash; ускоряемся: среди разных согласных</p>
+                    <p class="pg-chain">В &ndash; Н &ndash; <b class="pg-hit">[С]</b> &ndash; Г &ndash; Д &ndash; <b class="pg-hit">[С]</b> &ndash; Л &ndash; Р &ndash; <b class="pg-hit">[С]</b> &ndash; Х &ndash; К &ndash; <b class="pg-hit">[С]</b> &ndash; М &ndash; П &ndash; <b class="pg-hit">[С]</b></p>
+                    <p class="pg-round"><b>Раунд 3</b> &mdash; для чемпионов: среди похожих звуков</p>
+                    <p class="pg-chain">Ш &ndash; <b class="pg-hit">[С]</b> &ndash; Ф &ndash; Ц &ndash; <b class="pg-hit">[С]</b> &ndash; Ж &ndash; Щ &ndash; <b class="pg-hit">[С]</b> &ndash; Ч &ndash; Ф &ndash; <b class="pg-hit">[С]</b> &ndash; Ш &ndash; Ц &ndash; <b class="pg-hit">[С]</b></p>
+                  </section>
+
+                  <section class="pg-card">
+                    <h5 class="pg-card__title">Уровень 2. &laquo;Два сигнала: [С] или [З]&raquo;</h5>
+                    <p class="pg-task"><b>Задача:</b> научиться различать тихий (глухой) звук [С] и звонкий звук [З] (песенку комарика).</p>
+                    <div class="pg-kid"><b>Инструкция для ребёнка:</b><br>&laquo;Теперь задача посложнее! У нас два звука: тихий насос [С] и звонкий комарик [З].<br>&bull; Услышишь [С] &mdash; хлопни в ладоши.<br>&bull; Услышишь [З] &mdash; топни ногой.<br>&bull; Услышишь любой другой звук &mdash; замри и не двигайся!&raquo;</div>
+                    <p class="pg-round"><b>Раунд 1</b> &mdash; в цепочке отдельных звуков</p>
+                    <p class="pg-chain"><b class="pg-hit">[С]</b> &ndash; <b class="pg-hit pg-hit--z">[З]</b> &ndash; А &ndash; <b class="pg-hit">[С]</b> &ndash; О &ndash; <b class="pg-hit pg-hit--z">[З]</b> &ndash; <b class="pg-hit">[С]</b> &ndash; У &ndash; <b class="pg-hit pg-hit--z">[З]</b> &ndash; М &ndash; <b class="pg-hit">[С]</b> &ndash; <b class="pg-hit pg-hit--z">[З]</b> &ndash; П &ndash; <b class="pg-hit">[С]</b></p>
+                    <p class="pg-round"><b>Раунд 2</b> &mdash; в слогах: ловим только комарика [З], на остальные слоги молчим</p>
+                    <p class="pg-chain">СА &ndash; <b class="pg-hit pg-hit--z">[ЗА]</b> &ndash; СО &ndash; СУ &ndash; <b class="pg-hit pg-hit--z">[ЗУ]</b> &ndash; СЫ &ndash; <b class="pg-hit pg-hit--z">[ЗЫ]</b> &ndash; СА &ndash; <b class="pg-hit pg-hit--z">[ЗО]</b> &ndash; <b class="pg-hit pg-hit--z">[ЗА]</b> &ndash; СУ &ndash; <b class="pg-hit pg-hit--z">[ЗЭ]</b></p>
+                    <p class="pg-round"><b>Раунд 3</b> &mdash; в слогах: ловим только насос [С], на остальные слоги молчим</p>
+                    <p class="pg-chain">ЗА &ndash; <b class="pg-hit">[СА]</b> &ndash; ЗО &ndash; <b class="pg-hit">[СО]</b> &ndash; ЗУ &ndash; ЗЫ &ndash; <b class="pg-hit">[СУ]</b> &ndash; <b class="pg-hit">[СЫ]</b> &ndash; ЗА &ndash; <b class="pg-hit">[СА]</b> &ndash; ЗО &ndash; <b class="pg-hit">[СЭ]</b></p>
+                  </section>
+
+                  <section class="pg-card">
+                    <h5 class="pg-card__title">Уровень 3. &laquo;Слова-близнецы&raquo; (квазиомонимы)</h5>
+                    <p class="pg-task"><b>Задача:</b> научиться слышать разницу в словах, которые отличаются всего одним звуком.</p>
+                    <p class="pg-subtitle">Игра А: &laquo;Поймай загаданное слово&raquo;</p>
+                    <p class="pg-desc">Взрослый загадывает одно слово, а затем произносит цепочку похожих слов. Ребёнок должен хлопнуть в ладоши только тогда, когда услышит загаданное слово.</p>
+                    <p class="pg-round"><b>Ловим слово МИШКА</b> &mdash; различаем [С] и [Ш]</p>
+                    <p class="pg-chain">Миска &ndash; <b class="pg-hit">мишка</b> &ndash; миска &ndash; миска &ndash; <b class="pg-hit">мишка</b> &ndash; ишка &ndash; <b class="pg-hit">мишка</b> &ndash; миска &ndash; <b class="pg-hit">мишка</b>.</p>
+                    <p class="pg-round"><b>Ловим слово КАШКА</b> &mdash; различаем [С] и [Ш]</p>
+                    <p class="pg-chain">Каска &ndash; каска &ndash; <b class="pg-hit">кашка</b> &ndash; каска &ndash; <b class="pg-hit">кашка</b> &ndash; ашка &ndash; каска &ndash; <b class="pg-hit">кашка</b>.</p>
+                    <p class="pg-round"><b>Ловим слово КОЗА</b> &mdash; различаем [С] и [З]</p>
+                    <p class="pg-chain">Коса &ndash; коса &ndash; <b class="pg-hit pg-hit--z">коза</b> &ndash; коса &ndash; <b class="pg-hit pg-hit--z">коза</b> &ndash; оса &ndash; <b class="pg-hit pg-hit--z">коза</b> &ndash; коса &ndash; <b class="pg-hit pg-hit--z">коза</b>.</p>
+                    <p class="pg-round"><b>Ловим слово ЗАЙКА</b> &mdash; различаем [С] и [З]</p>
+                    <p class="pg-chain">Сайка &ndash; <b class="pg-hit pg-hit--z">зайка</b> &ndash; сайка &ndash; сайка &ndash; <b class="pg-hit pg-hit--z">зайка</b> &ndash; айка &ndash; <b class="pg-hit pg-hit--z">зайка</b> &ndash; сайка.</p>
+                    <p class="pg-subtitle">Игра Б: &laquo;Исправь взрослого&raquo; (на смысл и слух)</p>
+                    <p class="pg-desc">Взрослый произносит предложение со смешной ошибкой, заменяя один звук в слове. Ребёнок должен хлопнуть, остановить взрослого и сказать правильно.</p>
+                    <ul class="pg-fixes">
+                      <li>На голову надевают тёплую миску. <span class="pg-fix">правильно: шапку</span></li>
+                      <li>Вкусную кашу положили в глубокую мишку. <span class="pg-fix">правильно: миску</span></li>
+                      <li>У папы под носом выросли густые уши. <span class="pg-fix">правильно: усы</span></li>
+                      <li>У зайчика на макушке длинные усы. <span class="pg-fix">правильно: уши</span></li>
+                      <li>На лугу травку щиплет рогатая коса. <span class="pg-fix">правильно: коза</span></li>
+                      <li>У девочки заплетена длинная коза. <span class="pg-fix">правильно: коса</span></li>
+                      <li>На обед сварили вкусный зуб. <span class="pg-fix">правильно: суп</span></li>
+                      <li>У малыша заболел молочный суп. <span class="pg-fix">правильно: зуб</span></li>
+                    </ul>
+                  </section>
                 </div>
                 </div>
                 <div class="hw-panel__nav">
@@ -371,7 +403,9 @@
                     </div>
                     <button type="button" class="hw-done" id="hwDone4" aria-pressed="false" data-track="ДЗ: отметить выполненным">Отметить выполненным</button>
                   </header>
-                  <p class="hw-placeholder">Здесь появится задание или интерактивная игра.</p>
+                  <div class="hw-break">
+                    <p class="hw-break__caption">Отдыхаем!</p>
+                  </div>
                 </div>
                 <div class="hw-panel__nav">
                   <button type="button" class="hw-prev" data-goto="3">&larr; Назад</button>
@@ -394,28 +428,28 @@
                 </div>
                 <div class="ag-list" id="agList" hidden>
                   <div class="ag-list__item">
-                    <img src="assets/homework/articulation/blinchik.jpg" alt="Блинчик" loading="lazy">
+                    <img src="assets/homework/articulation/blinchik-t.jpg" alt="Блинчик" loading="lazy">
                     <div><h5>1. &laquo;Блинчик&raquo; (&laquo;Лопаточка&raquo;)</h5><p>Улыбнуться. Широкий язык высунуть, расслабить, положить на нижнюю губу. Удерживать в таком положении 20&nbsp;сек. Следить, чтобы язык не дрожал, и держать улыбку.</p><div class="ag-list__controls"><span class="ag-list__time">20 сек</span><button type="button" class="btn btn--tiny ag-list-timer" data-time="20">Старт 20 сек</button><span class="ag-list-time"></span><button type="button" class="btn btn--tiny ag-list-done">Выполнено</button></div></div>
                   </div>
                   <div class="ag-list__item">
-                    <img src="assets/homework/articulation/yazychok.jpg" alt="Непослушный язычок" loading="lazy">
+                    <img src="assets/homework/articulation/yazychok-t.jpg" alt="Непослушный язычок" loading="lazy">
                     <div><h5>2. &laquo;Непослушный язычок&raquo;</h5><p>Расслабленный язык лежит между приоткрытыми губами. Поделать &laquo;пя-пя-пя&raquo; язычком, следя, чтобы кончик не вываливался. Выполнять 20&ndash;30&nbsp;сек.</p><div class="ag-list__controls"><span class="ag-list__time">20&ndash;30 сек</span><button type="button" class="btn btn--tiny ag-list-timer" data-time="30">Старт 30 сек</button><span class="ag-list-time"></span><button type="button" class="btn btn--tiny ag-list-done">Выполнено</button></div></div>
                   </div>
                   <div class="ag-list__item">
-                    <img src="assets/homework/articulation/gorka.jpg" alt="Горка" loading="lazy">
-                    <div><h5>3. &laquo;Горка&raquo;</h5><p>Улыбнуться. Кончик языка упирается в нижние зубки, спинка языка горкой поднимается к нёбу. Удерживать позу с открытым ртом. Сделать 3 &laquo;горки&raquo; по 10&nbsp;сек, перерыв 5&nbsp;сек. Улыбку держать.</p><div class="ag-list__controls"><span class="ag-list__time">3 раза по 10 сек, перерыв 5 сек</span><button type="button" class="btn btn--tiny ag-list-timer" data-time="10">Старт 10 сек</button><span class="ag-list-time"></span><button type="button" class="btn btn--tiny ag-list-done">Выполнено</button></div></div>
+                    <img src="assets/homework/articulation/gorka-t.jpg" alt="Горка" loading="lazy">
+                    <div><h5>3. &laquo;Горка&raquo;</h5><p>Улыбнуться. Кончик языка упирается в нижние зубки, спинка языка горкой поднимается к нёбу. Удерживать позу с открытым ртом. Сделать 3 &laquo;горки&raquo; по 10&nbsp;сек, перерыв 5&nbsp;сек. Улыбку держать.</p><div class="ag-list__stars"><span class="ag-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.35 5.05 5.5.8-3.98 3.9.94 5.5L12 16.35 7.19 19.05l.94-5.5-3.98-3.9 5.5-.8z"/></svg></span><span class="ag-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.35 5.05 5.5.8-3.98 3.9.94 5.5L12 16.35 7.19 19.05l.94-5.5-3.98-3.9 5.5-.8z"/></svg></span><span class="ag-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.35 5.05 5.5.8-3.98 3.9.94 5.5L12 16.35 7.19 19.05l.94-5.5-3.98-3.9 5.5-.8z"/></svg></span></div><div class="ag-list__controls"><span class="ag-list__time">3 раза по 10 сек, перерыв 5 сек</span><button type="button" class="btn btn--tiny ag-list-timer" data-time="10">Старт 10 сек</button><span class="ag-list-time"></span><button type="button" class="btn btn--tiny ag-list-done">Выполнено</button></div></div>
                   </div>
                   <div class="ag-list__item">
-                    <img src="assets/homework/articulation/parus.jpg" alt="Парус" loading="lazy">
-                    <div><h5>4. &laquo;Парус&raquo;</h5><p>Улыбнуться. Рот широко открыть. Узкий язык поднять вверх, коснуться бугорков (альвеол) за верхними зубами. Удерживать в таком положении 10&nbsp;сек (повторить 3&nbsp;раза, перерыв 5&nbsp;сек). Держать улыбку.</p><div class="ag-list__controls"><span class="ag-list__time">3 раза по 10 сек, перерыв 5 сек</span><button type="button" class="btn btn--tiny ag-list-timer" data-time="10">Старт 10 сек</button><span class="ag-list-time"></span><button type="button" class="btn btn--tiny ag-list-done">Выполнено</button></div></div>
+                    <img src="assets/homework/articulation/parus-t.jpg" alt="Парус" loading="lazy">
+                    <div><h5>4. &laquo;Парус&raquo;</h5><p>Улыбнуться. Рот широко открыть. Узкий язык поднять вверх, коснуться бугорков (альвеол) за верхними зубами. Удерживать в таком положении 10&nbsp;сек (повторить 3&nbsp;раза, перерыв 5&nbsp;сек). Держать улыбку.</p><div class="ag-list__stars"><span class="ag-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.35 5.05 5.5.8-3.98 3.9.94 5.5L12 16.35 7.19 19.05l.94-5.5-3.98-3.9 5.5-.8z"/></svg></span><span class="ag-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.35 5.05 5.5.8-3.98 3.9.94 5.5L12 16.35 7.19 19.05l.94-5.5-3.98-3.9 5.5-.8z"/></svg></span><span class="ag-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.35 5.05 5.5.8-3.98 3.9.94 5.5L12 16.35 7.19 19.05l.94-5.5-3.98-3.9 5.5-.8z"/></svg></span></div><div class="ag-list__controls"><span class="ag-list__time">3 раза по 10 сек, перерыв 5 сек</span><button type="button" class="btn btn--tiny ag-list-timer" data-time="10">Старт 10 сек</button><span class="ag-list-time"></span><button type="button" class="btn btn--tiny ag-list-done">Выполнено</button></div></div>
                   </div>
                   <div class="ag-list__item">
-                    <img src="assets/homework/articulation/gorka.jpg" alt="Горка и Парус" loading="lazy">
+                    <img src="assets/homework/articulation/gorka-t.jpg" alt="Горка и Парус" loading="lazy">
                     <div><h5>5. Чередование &laquo;Горка&raquo; &mdash; &laquo;Парус&raquo;</h5><p>Улыбнуться. Медленно чередовать позы: горка &rarr; парус &rarr; горка. Кончик языка держать за зубами, движения выполнять плавно. Сделать 10 чередований.</p><div class="ag-list__controls no-timer"><span class="ag-list__time">10 чередований</span><button type="button" class="btn btn--tiny ag-list-done">Выполнено</button></div></div>
                   </div>
                   <div class="ag-list__item">
-                    <img src="assets/homework/articulation/chashechka.jpg" alt="Чашечка" loading="lazy">
-                    <div><h5>6. &laquo;Чашечка&raquo;</h5><p>Улыбнуться. Рот широко открыть. Широкий язык поднять кверху и потянуть боковыми краями и кончиком к верхним зубам, не касаясь их. Сделать 3 &laquo;чашечки&raquo; по 10&nbsp;сек, перерыв 5&nbsp;сек. Улыбку держать.</p><div class="ag-list__controls"><span class="ag-list__time">3 раза по 10 сек, перерыв 5 сек</span><button type="button" class="btn btn--tiny ag-list-timer" data-time="10">Старт 10 сек</button><span class="ag-list-time"></span><button type="button" class="btn btn--tiny ag-list-done">Выполнено</button></div></div>
+                    <img src="assets/homework/articulation/chashechka-t.jpg" alt="Чашечка" loading="lazy">
+                    <div><h5>6. &laquo;Чашечка&raquo;</h5><p>Улыбнуться. Рот широко открыть. Широкий язык поднять кверху и потянуть боковыми краями и кончиком к верхним зубам, не касаясь их. Сделать 3 &laquo;чашечки&raquo; по 10&nbsp;сек, перерыв 5&nbsp;сек. Улыбку держать.</p><div class="ag-list__stars"><span class="ag-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.35 5.05 5.5.8-3.98 3.9.94 5.5L12 16.35 7.19 19.05l.94-5.5-3.98-3.9 5.5-.8z"/></svg></span><span class="ag-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.35 5.05 5.5.8-3.98 3.9.94 5.5L12 16.35 7.19 19.05l.94-5.5-3.98-3.9 5.5-.8z"/></svg></span><span class="ag-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.35 5.05 5.5.8-3.98 3.9.94 5.5L12 16.35 7.19 19.05l.94-5.5-3.98-3.9 5.5-.8z"/></svg></span></div><div class="ag-list__controls"><span class="ag-list__time">3 раза по 10 сек, перерыв 5 сек</span><button type="button" class="btn btn--tiny ag-list-timer" data-time="10">Старт 10 сек</button><span class="ag-list-time"></span><button type="button" class="btn btn--tiny ag-list-done">Выполнено</button></div></div>
                   </div>
                 </div>
                 <div class="ag-pile" id="agPile">
@@ -428,42 +462,40 @@
                   </article>
                   <article class="ag-card" data-ag="1" data-time="20">
                     <h4>Карточка 1. &laquo;Блинчик&raquo; (&laquo;Лопаточка&raquo;)</h4>
-                    <img class="ag-card__img" src="assets/homework/articulation/blinchik.jpg" alt="Картинка к упражнению &laquo;Блинчик&raquo;" loading="lazy">
+                    <img class="ag-card__img" src="assets/homework/articulation/blinchik-t.jpg" alt="Картинка к упражнению &laquo;Блинчик&raquo;" loading="lazy">
                     <p>Улыбнуться. Широкий язык высунуть, расслабить, положить на нижнюю губу. Удерживать в таком положении 20&nbsp;сек. Следить, чтобы язык не дрожал, и держать улыбку.</p>
                     <div class="ag-controls"><button type="button" class="btn btn--tiny ag-timer-btn">Старт 20 сек</button><span class="ag-timer-time"></span><button type="button" class="btn ag-done-btn">Выполнено</button></div>
                   </article>
                   <article class="ag-card" data-ag="2" data-time="30">
                     <h4>Карточка 2. &laquo;Непослушный язычок&raquo;</h4>
-                    <img class="ag-card__img" src="assets/homework/articulation/yazychok.jpg" alt="Картинка к упражнению &laquo;Непослушный язычок&raquo;" loading="lazy">
+                    <img class="ag-card__img" src="assets/homework/articulation/yazychok-t.jpg" alt="Картинка к упражнению &laquo;Непослушный язычок&raquo;" loading="lazy">
                     <p>Расслабленный язык лежит между приоткрытыми губами. Поделать &laquo;пя-пя-пя&raquo; язычком, следя, чтобы кончик не вываливался. Выполнять 20&ndash;30&nbsp;сек.</p>
                     <div class="ag-controls"><button type="button" class="btn btn--tiny ag-timer-btn">Старт 30 сек</button><span class="ag-timer-time"></span><button type="button" class="btn ag-done-btn">Выполнено</button></div>
                   </article>
                   <article class="ag-card" data-ag="3" data-time="10" data-sets="3">
                     <h4>Карточка 3. &laquo;Горка&raquo;</h4>
-                    <img class="ag-card__img" src="assets/homework/articulation/gorka.jpg" alt="Картинка к упражнению &laquo;Горка&raquo;" loading="lazy">
-                    <p>Улыбнуться. Кончик языка упирается в нижние зубки, спинка языка горкой поднимается к нёбу. Удерживать позу с открытым ртом. Сделать 3 &laquo;горки&raquo; по 10&nbsp;сек, перерыв 5&nbsp;сек. Улыбку держать.</p>
-                    <div class="ag-stars"></div>
+                    <img class="ag-card__img" src="assets/homework/articulation/gorka-t.jpg" alt="Картинка к упражнению &laquo;Горка&raquo;" loading="lazy">
+                    <div class="ag-col"><p>Улыбнуться. Кончик языка упирается в нижние зубки, спинка языка горкой поднимается к нёбу. Удерживать позу с открытым ртом. Сделать 3 &laquo;горки&raquo; по 10&nbsp;сек, перерыв 5&nbsp;сек. Улыбку держать.</p><div class="ag-stars"></div></div>
                     <div class="ag-controls"><button type="button" class="btn btn--tiny ag-timer-btn">Старт 10 сек</button><span class="ag-timer-time"></span><button type="button" class="btn ag-done-btn">Выполнено</button></div>
                   </article>
                   <article class="ag-card" data-ag="4" data-time="10" data-sets="3">
                     <h4>Карточка 4. &laquo;Парус&raquo;</h4>
-                    <img class="ag-card__img" src="assets/homework/articulation/parus.jpg" alt="Картинка к упражнению &laquo;Парус&raquo;" loading="lazy">
-                    <p>Улыбнуться. Рот широко открыть. Узкий язык поднять вверх, коснуться бугорков (альвеол) за верхними зубами. Удерживать в таком положении 10&nbsp;сек (повторить 3&nbsp;раза, перерыв 5&nbsp;сек). Держать улыбку.</p>
-                    <div class="ag-stars"></div>
+                    <img class="ag-card__img" src="assets/homework/articulation/parus-t.jpg" alt="Картинка к упражнению &laquo;Парус&raquo;" loading="lazy">
+                    <div class="ag-col"><p>Улыбнуться. Рот широко открыть. Узкий язык поднять вверх, коснуться бугорков (альвеол) за верхними зубами. Удерживать в таком положении 10&nbsp;сек (повторить 3&nbsp;раза, перерыв 5&nbsp;сек). Держать улыбку.</p><div class="ag-stars"></div></div>
                     <div class="ag-controls"><button type="button" class="btn btn--tiny ag-timer-btn">Старт 10 сек</button><span class="ag-timer-time"></span><button type="button" class="btn ag-done-btn">Выполнено</button></div>
                   </article>
                   <article class="ag-card" data-ag="5">
                     <h4>Карточка 5. Чередование &laquo;Горка&raquo; &mdash; &laquo;Парус&raquo;</h4>
                     <div class="ex-card__pics">
                       <figure class="ex-card__pic">
-                        <img class="ag-card__img" src="assets/homework/articulation/gorka.jpg" alt="Поза &laquo;Горка&raquo;" loading="lazy">
+                        <img class="ag-card__img" src="assets/homework/articulation/gorka-t.jpg" alt="Поза &laquo;Горка&raquo;" loading="lazy">
                         <figcaption>Горка</figcaption>
                       </figure>
                       <span class="ex-card__swap" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8 H20 M17 5 l3 3 -3 3"/><path d="M20 16 H4 M7 13 l-3 3 3 3"/></svg>
                       </span>
                       <figure class="ex-card__pic">
-                        <img class="ag-card__img" src="assets/homework/articulation/parus.jpg" alt="Поза &laquo;Парус&raquo;" loading="lazy">
+                        <img class="ag-card__img" src="assets/homework/articulation/parus-t.jpg" alt="Поза &laquo;Парус&raquo;" loading="lazy">
                         <figcaption>Парус</figcaption>
                       </figure>
                     </div>
@@ -472,9 +504,8 @@
                   </article>
                   <article class="ag-card" data-ag="6" data-time="10" data-sets="3">
                     <h4>Карточка 6. &laquo;Чашечка&raquo;</h4>
-                    <img class="ag-card__img" src="assets/homework/articulation/chashechka.jpg" alt="Картинка к упражнению &laquo;Чашечка&raquo;" loading="lazy">
-                    <p>Улыбнуться. Рот широко открыть. Широкий язык поднять кверху и потянуть боковыми краями и кончиком к верхним зубам, не касаясь их. Сделать 3 &laquo;чашечки&raquo; по 10&nbsp;сек, перерыв 5&nbsp;сек. Улыбку держать.</p>
-                    <div class="ag-stars"></div>
+                    <img class="ag-card__img" src="assets/homework/articulation/chashechka-t.jpg" alt="Картинка к упражнению &laquo;Чашечка&raquo;" loading="lazy">
+                    <div class="ag-col"><p>Улыбнуться. Рот широко открыть. Широкий язык поднять кверху и потянуть боковыми краями и кончиком к верхним зубам, не касаясь их. Сделать 3 &laquo;чашечки&raquo; по 10&nbsp;сек, перерыв 5&nbsp;сек. Улыбку держать.</p><div class="ag-stars"></div></div>
                     <div class="ag-controls"><button type="button" class="btn btn--tiny ag-timer-btn">Старт 10 сек</button><span class="ag-timer-time"></span><button type="button" class="btn ag-done-btn">Выполнено</button></div>
                   </article>
                 </div>
@@ -538,7 +569,6 @@
                               <p class="l8-wordline">стекло &middot; снеговик &middot; сметана &middot; слякоть &middot; свинья</p>
                               <p class="l8-wordline">стихи &middot; снегопад &middot; смятый &middot; слива &middot; свидание</p>
                             </div>
-                            <div class="l8-note"><strong>Комментарий для мамы:</strong> читаем слово вслух и хлопаем в ладоши на каждый слог: сне&mdash;го&mdash;вик = три хлопка. Хлопки помогают удержать порядок слогов в длинных словах.</div>
                           </div>
                           <div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div>
                         </li>
@@ -560,7 +590,6 @@
                               <p>Кристина объясняет Стёпе про насекомых.</p>
                               <p>Это новость для всех в селе.</p>
                             </div>
-                            <div class="l8-note"><strong>Комментарий для мамы:</strong> сначала читаем медленно по слогам, потом целиком. Просим ребёнка повторить предложение, выделяя голосом [с]. Если звук «проглатывается» в конце слова, возвращаемся к заданию 1.</div>
                           </div>
                           <div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div>
                         </li>
@@ -584,7 +613,6 @@
                                 <div>спина &mdash; ...</div>
                               </div>
                             </div>
-                            <div class="l8-note"><strong>Комментарий для мамы:</strong> первые три слова уже показаны как образец. Если ребёнок затрудняется, подскажи уменьшительные суффиксы <b>-к</b>, <b>-очк-</b>, <b>-ёк</b> &mdash; пусть подберёт сам по образцу.</div>
                           </div>
                           <div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div>
                         </li>
@@ -602,7 +630,6 @@
                               <p>Я слетаю в гости к Стёпе. &mdash; ...</p>
                               <p>Я ластиком стираю надпись. &mdash; ...</p>
                             </div>
-                            <div class="l8-note"><strong>Комментарий для мамы:</strong> меняем только местоимение, глагол подстраиваем вместе с ребёнком: &laquo;Я стелю &mdash; он стелет &mdash; мы стелем&raquo;. Следите, чтобы [с] оставался чётким во всех формах.</div>
                           </div>
                           <div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div>
                         </li>
@@ -619,7 +646,6 @@
                                 <div><b>СЛЕД</b><br><span class="l8-wordline">СЛЕДок &middot; СЛЕДователь &middot; поСЛЕДний &middot; наСЛЕДник</span></div>
                               </div>
                             </div>
-                            <div class="l8-note"><strong>Комментарий для мамы:</strong> ищем общий корень в каждой колонке (стен-, стек-, след-) &mdash; все слова в колонке родственники. Выделяем голосом [с], затем составляем по одному предложению с каждым словом.</div>
                           </div>
                           <div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div>
                         </li>
@@ -640,7 +666,6 @@
                               <p>Какого цвета васильки?</p>
                               <p>Какого цвета сирень?</p>
                             </div>
-                            <div class="l8-note"><strong>Комментарий для мамы:</strong> отвечаем полным предложением, как в образце: &laquo;В кассе работает кассир&raquo;, &laquo;Под осиной вырастает подосиновик&raquo;. Слово с [с] ставим в конец ответа, чтобы ребёнок произнёс его ярко и ясно.</div>
                           </div>
                           <div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div>
                         </li>
@@ -660,7 +685,6 @@
                                 <div>апельсин &mdash; сливы</div>
                               </div>
                             </div>
-                            <div class="l8-note"><strong>Комментарий для мамы:</strong> оба слова должны встретиться в одном предложении, можно с союзом или предлогом: &laquo;У беседки растёт осина&raquo;, &laquo;Гусята идут за гусем&raquo;. Пара &laquo;бассейн &mdash; село&raquo; составляется по образцу со словами &laquo;слева от&raquo;.</div>
                           </div>
                           <div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div>
                         </li>
@@ -675,7 +699,6 @@
                               <p class="l8-poem">Все смеялись, веселились,<br>А потом плясать пустились.<br>&mdash; Е. Лось</p>
                               <p class="l8-poem">Сыпься, сыпься, снег, снег,<br>Посыпай всех, всех.<br>&mdash; В. Левин</p>
                             </div>
-                            <div class="l8-note"><strong>Комментарий для мамы:</strong> учим по одной строчке: читаю я &mdash; ребёнок повторяет, потом соединяем строчки. В этих стихах много звуков [с] и [с'] &mdash; следите, чтобы они были чистыми и в спокойном темпе.</div>
                           </div>
                           <div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div>
                         </li>
@@ -692,7 +715,6 @@
                                 <div><b>ВЕСТЬ</b><br><span class="l8-wordline">ВЕСТник &middot; изВЕСТие &middot; изВЕСТный &middot; изВЕСТность &middot; изВЕСТно &middot; неизВЕСТность &middot; изВЕСТить &middot; опоВЕСТить</span></div>
                               </div>
                             </div>
-                            <div class="l8-note"><strong>Комментарий для мамы:</strong> найдите с ребёнком общий корень в каждой колонке (маз-, связ-, вест-) &mdash; все слова в колонке родственники. Сначала читаем вслух, подчёркивая голосом [с] и [з], потом составляем по одному предложению с каждым словом.</div>
                           </div>
                           <div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div>
                         </li>
@@ -738,17 +760,16 @@
                           <div class="l8-task__body">
                             <div class="l8-task__head">
                               <span class="l8-task__num">1</span>
-                              <p class="l8-task__name">Повтори, прочитай цепочки слогов.</p>
+                              <p class="l8-task__name">Повтори, прочитай слоги по столбикам и строчкам.</p>
                             </div>
                             <div class="l8-speech">
-                              <div class="l8-cols">
-                                <div><b>а)</b> са&mdash;за&mdash;за &middot; зо&mdash;зо&mdash;со &middot; су&mdash;су&mdash;зу &middot; зы&mdash;сы&mdash;зы &middot; сэ&mdash;зэ&mdash;сэ</div>
-                                <div><b>б)</b> ся&mdash;ся&mdash;зя &middot; зё&mdash;сё&mdash;сё &middot; сю&mdash;зю&mdash;сю &middot; зи&mdash;зи&mdash;си &middot; зе&mdash;се&mdash;зе</div>
-                                <div><b>в)</b> зас &middot; зос &middot; зус &middot; зыс &middot; зэс<br>цепочки: зас&mdash;зус&mdash;зыс &middot; зус&mdash;зас&mdash;зос &middot; зыс&mdash;зэс&mdash;зас &middot; зэс&mdash;зос&mdash;зус &middot; зос&mdash;зыс&mdash;зэс</div>
-                                <div><b>г)</b> зясь &middot; зёсь &middot; зись &middot; зюсь &middot; зесь<br>цепочки: зясь&mdash;зёсь&mdash;зись &middot; зёсь&mdash;зись&mdash;зюсь &middot; зись&mdash;зюсь&mdash;зесь &middot; зюсь&mdash;зесь&mdash;зясь &middot; зесь&mdash;зясь&mdash;зёсь</div>
+                              <div class="l8-grid">
+                                <span>азна</span><span>азма</span><span>азва</span><span>азга</span><span>азба</span><span>азда</span><span>азла</span><span>азра</span>
+                                <span>озно</span><span>озмо</span><span>озво</span><span>озго</span><span>озбо</span><span>оздо</span><span>озло</span><span>озро</span>
+                                <span>узну</span><span>узму</span><span>узву</span><span>узгу</span><span>узбу</span><span>узду</span><span>узлу</span><span>узру</span>
+                                <span>изны</span><span>измы</span><span>извы</span><span>изги</span><span>избы</span><span>изды</span><span>излы</span><span>изры</span>
                               </div>
                             </div>
-                            <div class="l8-note"><strong>Комментарий для мамы:</strong> читайте цепочки сначала медленно, потом быстрее. Следите, чтобы звонкий [з] не превращался в глухой [с] &mdash; попросите ребёнка положить пальцы на горло: при [з] голосовые складки дрожат.</div>
                           </div>
                           <div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div>
                         </li>
@@ -758,28 +779,109 @@
                               <span class="l8-task__num">2</span>
                               <p class="l8-task__name">Повтори, прочитай слова.</p>
                             </div>
-                            <p class="l8-speech"><span class="l8-wordline">запись &middot; слеза &middot; возглас &middot; засуха &middot; сезон &middot; хозяйство &middot; зависть &middot; сазан &middot; безопасность &middot; записка &middot; селезень &middot; возраст &middot; занавеска &middot; состязание &middot; розыск &middot; заседание &middot; стрекоза &middot; бескозырка</span></p>
-                            <div class="l8-note"><strong>Комментарий для мамы:</strong> подчёркивайте в словах буквы з (с) &mdash; ребёнок проговаривает слово, выделяя звук голосом. Если слово читается с заменой звука (например, «сезон» как «сесьон»), вернитесь к цепочкам из задания 1.</div>
+                            <div class="l8-speech">
+                              <div class="l8-cols l8-cols--4">
+                                <div>лезвие</div><div>езда</div><div>изнанка</div><div>мелюзга</div>
+                                <div>извилина</div><div>гнездо</div><div>озноб</div><div>разговор</div>
+                                <div>позвонок</div><div>воздух</div><div>измена</div><div>изгородь</div>
+                                <div>изваяние</div><div>борозда</div><div>изба</div><div>брызги</div>
+                                <div>извинение</div><div>ноздри</div><div>азбука</div><div>развалина</div>
+                                <div>название</div><div>призрак</div><div>избыток</div><div>разведка</div>
+                                <div>трезвон</div><div>подозрение</div><div>размен</div><div>разворот</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div>
+                        </li>
+                        <li class="l8-task" data-l8="3">
+                          <div class="l8-task__body">
+                            <div class="l8-task__head">
+                              <span class="l8-task__num">3</span>
+                              <p class="l8-task__name">Поиграй в игру &laquo;Один &mdash; много&raquo;.</p>
+                            </div>
+                            <div class="l8-speech">
+                              <div class="l8-cols">
+                                <div>фазанье гнездо &mdash; <b>фазаньи гнёзда</b></div>
+                                <div>закрытая изба &mdash; ...</div>
+                                <div>грузовой поезд &mdash; ...</div>
+                                <div>здоровая ноздря &mdash; ...</div>
+                                <div>звонкий дрозд &mdash; ...</div>
+                                <div>забавный призрак &mdash; ...</div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div>
+                        </li>
+                        <li class="l8-task" data-l8="4">
+                          <div class="l8-task__body">
+                            <div class="l8-task__head">
+                              <span class="l8-task__num">4</span>
+                              <p class="l8-task__name">Посчитай слова от 1 до 5 и обратно.</p>
+                            </div>
+                            <div class="l8-speech">
+                              <p><b>а)</b> лезвие</p>
+                              <p><b>б)</b> знакомое название</p>
+                              <p><b>в)</b> позвонок</p>
+                              <p><b>г)</b> разворот у забора</p>
+                            </div>
+                          </div>
+                          <div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div>
+                        </li>
+                        <li class="l8-task" data-l8="5">
+                          <div class="l8-task__body">
+                            <div class="l8-task__head">
+                              <span class="l8-task__num">5</span>
+                              <p class="l8-task__name">Повтори, прочитай предложения.</p>
+                            </div>
+                            <div class="l8-speech">
+                              <p>У фазана гнездо далеко.</p>
+                              <p>У вокзала много поездов.</p>
+                              <p>Зоя надела блузу наизнанку.</p>
+                              <p>В избе разбитое окно.</p>
+                              <p>Зоя выглядывает из-за изгороди.</p>
+                              <p>Захар и Назар ползут на разведку.</p>
+                              <p>Из-под копыт летят грязные брызги.</p>
+                              <p>Лиза показывает Захару развалины замка.</p>
+                            </div>
+                          </div>
+                          <div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div>
+                        </li>
+                        <li class="l8-task" data-l8="6">
+                          <div class="l8-task__body">
+                            <div class="l8-task__head">
+                              <span class="l8-task__num">6</span>
+                              <p class="l8-task__name">Изменяй предложения.</p>
+                            </div>
+                            <div class="l8-speech">
+                              <p><b>Я позвал на занятие Лизу.</b> &mdash; Ты... Он... Она... Мы... Вы... Они...</p>
+                              <p>Я узнаю название замка. &mdash; ...</p>
+                              <p>Я вдребезги разбил вазу. &mdash; ...</p>
+                              <p>Я разговариваю на разных языках. &mdash; ...</p>
+                            </div>
+                          </div>
+                          <div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div>
+                        </li>
+                        <li class="l8-task" data-l8="7">
+                          <div class="l8-task__body">
+                            <div class="l8-task__head">
+                              <span class="l8-task__num">7</span>
+                              <p class="l8-task__name">Продолжи предложение по образцу.</p>
+                            </div>
+                            <div class="l8-speech">
+                              <p><b>Здесь одинаковые замки, а там &mdash; разные замки.</b></p>
+                              <p>Курение &mdash; вредное занятие, а плавание &mdash; ...</p>
+                              <p>Коля уснул рано, а Вова &mdash; ...</p>
+                              <p>Маша идёт вперёд, а Даша &mdash; ...</p>
+                              <p>У Тани послушная коза, а у Лизы &mdash; ...</p>
+                              <p>У Вадима чистый грузовик, а у Ромы &mdash; ...</p>
+                              <p><b>Слова:</b> полезное, поздно, назад, внизу, капризная, здоровые, грязный.</p>
+                            </div>
                           </div>
                           <div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div>
                         </li>
                       </ol>
                       <div class="hw-memo"><strong>После каждого задания нажмите &laquo;Удалось!&raquo; или &laquo;Тренируемся&raquo; &mdash; отметка сохранится, и я увижу, на что сделать упор на следующем уроке. Нажмите ещё раз, чтобы снять отметку.</strong></div>
                     </section>
-                    <ul class="hw-list">
-                      <li>Автоматизация звука [З] &mdash; лист № 2 для печати (PDF ниже).</li>
-                    </ul>
-                    <div class="hw-downloads">
-                      <a class="pdf-card" href="assets/homework/list-z-2.pdf" download>
-                        <span class="pdf-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
-                        <span class="pdf-card__body">
-                          <strong>Автоматизация звука [З] &mdash; Лист № 2</strong>
-                          <small>PDF для печати</small>
-                        </span>
-                        <span class="btn btn--tiny">Скачать PDF</span>
-                      </a>
-                    </div>
-                    <div class="hw-memo"><strong>Пожалуйста, отмечайте в листах значками &laquo;+&raquo; или &laquo;&ndash;&raquo; (получается / не получается), чтобы я видела, на что сделать упор на следующем уроке.</strong></div>
                   </div>
                 </div>
                 <div class="hw-panel__nav">
@@ -792,25 +894,12 @@
                 <div class="hw-block">
                   <header class="hw-block__head">
                     <div>
-                      <h3>Лексическая тема <span class="hw-block__sub">&middot; &laquo;Зимующие птицы&raquo;</span></h3>
+                      <h3>Лексическая тема &middot; Развитие речи</h3>
                     </div>
                     <button type="button" class="hw-done" id="hwDone7" aria-pressed="false" data-track="ДЗ: отметить выполненным">Отметить выполненным</button>
                   </header>
-                <ul class="hw-list">
-                  <li>Обсудите с Амиром названия зимующих птиц (воробей, синица, снегирь, ворона, свиристель).</li>
-                  <li>Рассмотрите внешний вид: размер, окраска, клюв, хвост.</li>
-                  <li>Поговорите, чем питаются птицы зимой и как им помогают люди.</li>
-                  <li>Составьте короткий рассказ по картинкам (3&ndash;4 предложения).</li>
-                </ul>
-                <div class="hw-downloads">
-                  <a class="pdf-card" href="assets/homework/zimuyushchie-ptitsy.pdf" download>
-                    <span class="pdf-card__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
-                    <span class="pdf-card__body">
-                      <strong>Лексическая тема: Зимующие птицы</strong>
-                      <small>PDF для печати</small>
-                    </span>
-                    <span class="btn btn--tiny">Скачать PDF</span>
-                  </a>
+                <div class="hw-break">
+                  <p class="hw-break__caption">Отдыхаем!</p>
                 </div>
                 </div>
                 <div class="hw-panel__nav">
@@ -855,12 +944,13 @@
 
   <script src="js/main.js?v=9"></script>
 <script src="js/icons.js?v=2"></script>
-  <script src="js/finger-quest.js?v=4"></script>
-  <script src="js/homework-games.js?v=50"></script>
-  <script src="js/pupils-data.js?v=1"></script>
-  <script src="js/homework.js?v=34"></script>
+  <script src="js/finger-quest.js?v=5"></script>
+  <script src="js/homework-games.js?v=60"></script>
+  <script src="js/pupils-data.js?v=2"></script>
+  <script src="js/homework.js?v=37"></script>
   <script src="js/attn-sounds.js?v=3"></script>
-  <script src="js/attention.js?v=7"></script>
+  <script src="js/attn-images.js?v=1"></script>
+  <script src="js/attention.js?v=8"></script>
   <script src="js/analytics.js?v=2"></script>
 </body>
 </html>

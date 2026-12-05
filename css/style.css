@@ -193,7 +193,7 @@ h1 svg, h2 svg, h3 svg { width: 18px; height: 18px; max-width: 18px; max-height:
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   background: var(--bg-alt);
-  filter: brightness(1.14) contrast(1.02) saturate(0.92);
+  filter: saturate(1.06) contrast(1.04);
 }
 
 .hero__photo img.is-placeholder { object-fit: contain; }

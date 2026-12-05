@@ -61,16 +61,16 @@
 /* Кабинет ученика: карточка-визитка */
 .pupil-head {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto auto minmax(0, 1fr);
   grid-template-areas:
-    "left body"
-    "progress progress";
-  column-gap: 24px;
-  row-gap: 18px;
+    "left body photo"
+    "progress progress progress";
+  column-gap: 14px;
+  row-gap: 0;
   align-items: center;
   color: #fff;
   border-radius: 20px;
-  padding: 14px 20px;
+  padding: 14px 20px 8px;
   background: #5c634d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' opacity='0.12'%3E%3Cpath d='M150 8 l4 10 10 1 -8 7 2 10 -8-5 -8 5 2-10 -8-7 10-1z'/%3E%3Cpath d='M120 42 l3.4 8 8.6 0.8 -6.5 5.7 1.9 8.5 -7.4-4.4 -7.4 4.4 1.9-8.5 -6.5-5.7 8.6-0.8z'/%3E%3Cpath d='M196 36 v24 M184 48 h24 M187 39 l18 18 M205 39 l-18 18'/%3E%3Cpath d='M96 14 v20 M86 24 h20 M89 17 l14 14 M103 17 l-14 14'/%3E%3Cpath d='M136 74 l16 22 h-32z'/%3E%3Cpath d='M136 88 l20 28 h-40z'/%3E%3Cpath d='M136 116 v10'/%3E%3Cpath d='M72 84 l14 20 h-28z'/%3E%3Cpath d='M72 96 l17 24 h-34z'/%3E%3C/g%3E%3C/svg%3E") no-repeat right 20px center / 220px auto;
   margin: 0 0 12px;
   box-shadow: 0 16px 34px rgba(44, 42, 36, 0.2);
@@ -98,7 +98,23 @@
 .pupil-head__line { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .pupil-head__name { font-size: 1.6rem; line-height: 1.15; margin: 0; }
 .pupil-head__goal { margin: 0; color: #d9dcc9; font-size: 0.95rem; line-height: 1.5; }
-.pupil-head__progress { grid-area: progress; display: flex; align-items: center; gap: 16px; border-top: 1px solid rgba(255, 255, 255, 0.16); padding-top: 16px; }
+.pupil-info { display: grid; grid-template-columns: 1fr; gap: 4px 0; padding-top: 4px; }
+.pupil-info__row { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; line-height: 1.2; }
+.pupil-info__row[hidden] { display: none; }
+.pupil-info__row span { color: #d9dcc9; font-size: 0.78rem; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.pupil-info__row b { color: #fff; font-size: 1.06rem; font-weight: 400; }
+.pupil-info__row--name { grid-column: 1 / -1; }
+.pupil-info__row--name span { font-size: 0.95rem; text-transform: none; letter-spacing: 0; }
+.pupil-info__row--name b { font-size: 1.7rem; line-height: 1.15; }
+.pupil-info__goal { position: relative; grid-column: 1 / -1; justify-self: start; max-width: 100%; margin: 10px 6px 2px; padding: 7px 14px 6px 12px; color: #4d5746; font-weight: 600; font-size: 0.95rem; line-height: 1.35; background: #fff7dc; border-radius: 2px 6px 3px 5px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28); transform: rotate(-0.8deg); }
+.pupil-info__goal::before { content: ""; position: absolute; top: -7px; left: 50%; width: 56px; height: 15px; transform: translateX(-50%) rotate(1.6deg); background: rgba(255, 255, 255, 0.45); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 2px; }
+/* рамочка под фото справа: маленький декоративный «полароид», фото без белых полей */
+.pupil-head__photo { grid-area: photo; display: flex; align-items: center; justify-content: flex-end; margin-right: 232px; }
+.pupil-photo { width: 108px; height: 136px; border: 3px solid #fff; border-radius: 12px; overflow: hidden; background: #f6f4ea; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25); transform: rotate(2deg); opacity: 0.7; }
+.pupil-photo--filled { opacity: 1; }
+.pupil-photo__ph { display: grid; place-items: center; width: 100%; height: 100%; border: 2px dashed #a9b39c; border-radius: 9px; background: #f6f4ea; color: #66705c; font-size: 0.74rem; font-weight: 800; line-height: 1.3; padding: 4px 6px; text-align: center; }
+.pupil-photo__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pupil-head__progress { grid-area: progress; display: flex; align-items: center; gap: 16px; margin-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.16); padding-top: 16px; }
 .pupil-head__progress-label { font-weight: 800; font-size: 1.02rem; white-space: nowrap; }
 .pupil-head .progress-bar { flex: 1; width: auto; height: 10px; background: rgba(255, 255, 255, 0.22); }
 .pupil-head .progress-bar__fill { background: linear-gradient(90deg, #d9e89c, #f4d35e); }
@@ -150,9 +166,11 @@
   .gate-form__row { flex-direction: column; }
   .gate-form .btn { width: 100%; text-align: center; }
   .pupil-card { padding: 22px 20px; }
-  .pupil-head { grid-template-columns: 1fr; grid-template-areas: "left" "body" "progress"; row-gap: 14px; padding: 18px 16px; }
+  .pupil-head { grid-template-columns: 1fr; grid-template-areas: "left" "body" "photo" "progress"; row-gap: 0; padding: 18px 16px; }
   .pupil-head__left { flex-direction: row; }
-  .pupil-head__progress { flex-direction: column; align-items: stretch; gap: 8px; }
+  .pupil-head__body { margin-top: 14px; }
+  .pupil-head__photo { justify-content: flex-start; margin-right: 0; margin-top: 14px; }
+  .pupil-head__progress { margin-top: 18px; flex-direction: column; align-items: stretch; gap: 8px; }
 }
 
 /* РњРµРЅСЋ СЃС‚СЂР°РЅРёС†С‹ РґРѕРјР°С€РЅРµРіРѕ Р·Р°РґР°РЅРёСЏ: РєРѕРјРїР°РєС‚РЅРѕРµ, 4 РїСѓРЅРєС‚Р° */
@@ -292,6 +310,8 @@ body.hw-has-cabinet .sp-mini { display: none; }
 .l8-speech { font-size: 16px; line-height: 1.75; color: #3c3a33; }
 .l8-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
 .l8-cols--3 { grid-template-columns: 1fr 1fr 1fr; }
+.l8-cols--4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.l8-grid { display: grid; grid-template-columns: repeat(8, auto); gap: 6px 24px; justify-content: start; }
 .l8-wordline { word-spacing: 6px; }
 .l8-wordline--hl b { color: var(--olive-dark); }
 .l8-poem { white-space: pre-line; font-style: italic; }
@@ -305,7 +325,7 @@ body.hw-has-cabinet .sp-mini { display: none; }
 .l8-mark__state.is-shown { display: inline-block; }
 .l8-mark__state--ok { background: #e8f0dc; color: var(--olive-dark); }
 .l8-mark__state--try { background: #f3ecd7; color: #8a6d1f; }
-@media (max-width: 640px) { .l8-task { flex-direction: column; padding: 16px 16px; } .l8-mark { flex-direction: row; } .l8-cols, .l8-cols--3 { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .l8-task { flex-direction: column; padding: 16px 16px; } .l8-mark { flex-direction: row; } .l8-cols, .l8-cols--3 { grid-template-columns: 1fr; } .l8-cols--4 { grid-template-columns: 1fr 1fr; } .l8-grid { grid-template-columns: repeat(4, auto); } }
 
 #hwPanel1 .hw-block { padding: 13px 18px 15px; }
 #hwPanel1 .hw-block__head { margin-bottom: 6px; }
@@ -385,11 +405,14 @@ body.hw-has-cabinet .sp-mini { display: none; }
 
 /* ---------- Игра «Догони Соника» (артикуляционная гимнастика) ---------- */
 .ag-pile { position: relative; margin-top: 14px; }
-.ag-card { position: relative; display: flex; flex-wrap: wrap; column-gap: 14px; background: #fffdf6; border: 1.5px solid #ddd5bf; border-radius: 16px; padding: 10px 14px 12px; box-shadow: 0 4px 14px rgba(90, 85, 60, 0.12); max-width: 620px; margin: 0 auto; min-height: calc(44vh + 112px); transition: transform 0.22s ease, opacity 0.22s ease; }
+.ag-card { position: relative; display: flex; flex-wrap: wrap; column-gap: 14px; background: #fffdf6; border: 1.5px solid #ddd5bf; border-radius: 16px; padding: 10px 14px 12px; box-shadow: 0 4px 14px rgba(90, 85, 60, 0.12); max-width: 620px; margin: 0 auto; transition: transform 0.22s ease, opacity 0.22s ease; }
 .ag-card h4 { flex: 0 0 100%; font-size: 0.98rem; color: var(--olive-dark); margin-bottom: 6px; }
-.ag-card__img { display: block; flex: 0 0 auto; width: auto; height: 44vh; max-width: 46%; object-fit: contain; margin: 0 auto 4px; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.ag-card__img { display: block; flex: 0 0 auto; align-self: flex-start; width: auto; height: auto; max-height: 44vh; max-width: 46%; margin: 0 auto 4px; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
 .ag-card p { flex: 1 1 200px; font-size: min(1rem, 3.1vh); color: var(--ink-soft); line-height: 1.45; margin-bottom: 8px; }
-.ag-stars { flex: 0 0 100%; position: absolute; left: 0; right: 0; bottom: 54px; }
+.ag-col { flex: 1 1 200px; display: flex; flex-direction: column; }
+.ag-col p { flex: 0 0 auto; }
+.ag-col .ag-stars { flex: 0 0 auto; }
+.ag-stars { flex: 0 0 100%; display: flex; gap: 12px; justify-content: center; margin: 4px 0 0; }
 .ag-controls { flex: 0 0 100%; }
 .ag-card .ex-card__pics { flex: 0 0 100%; display: flex; flex-direction: row; align-items: center; gap: 8px; margin-bottom: 8px; }
 .ag-card .ex-card__pic { flex: 1; max-width: none; }
@@ -399,7 +422,7 @@ body.hw-has-cabinet .sp-mini { display: none; }
 .ag-card.is-active { z-index: 30; transform: none; }
 .ag-card.is-inactive { position: absolute; left: 0; right: 0; top: 0; margin: 0 auto; pointer-events: none; }
 .ag-card.is-leaving { z-index: 40 !important; transform: translateY(48vh) rotate(8deg) !important; opacity: 0; }
-.ag-card--sonic { display: block; text-align: center; max-width: 440px; }
+.ag-card--sonic { display: block; text-align: center; max-width: 620px; }
 .ag-sonic__img { display: block; width: auto; height: 34vh; max-width: 90%; object-fit: contain; margin: 0 auto; border-radius: 12px; }
 .ag-bubble { display: inline-block; background: #eef3e2; border: 1.5px solid var(--olive); border-radius: 14px; padding: 6px 12px; color: var(--olive-dark); font-weight: 600; font-size: 0.92rem; }
 .ag-card--sonic .ag-bubble { margin-bottom: 8px; }
@@ -448,15 +471,20 @@ body.hw-has-cabinet .sp-mini { display: none; }
 @keyframes agTick { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
 .ag-stars { display: flex; gap: 10px; justify-content: center; margin: 2px 0 8px; min-height: 0; }
 .ag-card .ag-stars:empty { display: none; }
-.ag-star { display: inline-block; font-size: 1.5rem; line-height: 1; color: #d8d1bb; }
-.ag-star.is-on { color: #e0a32a; animation: agStar 0.5s ease; }
+.ag-star { display: inline-flex; width: 42px; height: 42px; }
+.ag-star svg { width: 100%; height: 100%; display: block; }
+.ag-star path { fill: #e8e1cf; stroke: #e8e1cf; stroke-width: 2; stroke-linejoin: round; transition: fill 0.2s, stroke 0.2s; }
+.ag-star.is-on { animation: agStar 0.5s ease; filter: drop-shadow(0 0 6px rgba(224, 163, 42, 0.55)); }
+.ag-star.is-on path { fill: #f2b632; stroke: #f2b632; }
 @keyframes agStar { 0% { transform: scale(0.3) rotate(-30deg); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
-.ag-pile.is-tight .ag-card { padding: 8px 12px 8px; min-height: calc(30vh + 92px); }
-.ag-pile.is-tight .ag-card__img { height: 30vh; }
-.ag-pile.is-tight .ag-card p { font-size: 0.92rem; line-height: 1.4; margin-bottom: 6px; }
+.ag-list__stars { display: flex; gap: 10px; margin: 8px 0 4px; }
+.ag-list__stars .ag-star { width: 36px; height: 36px; }
+.ag-pile.is-tight .ag-card { padding: 8px 12px 8px; }
+.ag-pile.is-tight .ag-card__img { max-height: 30vh; }.ag-pile.is-tight .ag-card p { font-size: 0.92rem; line-height: 1.4; margin-bottom: 6px; }
 .ag-pile.is-tight .ex-card__pic img { height: 16vh; }
 .ag-pile.is-tight .ag-dial { width: 54px; height: 54px; }
-.ag-pile.is-tight .ag-star { font-size: 1.2rem; }
+.ag-pile.is-tight .ag-star { width: 34px; height: 34px; }
+.ag-pile.is-tight .ag-stars { gap: 8px; margin: 2px 0 0; }
 .ag-pile.is-tight .ag-sonic__img { height: 18vh; }
 .ag-pile.is-tight .ag-card h4 { font-size: 0.9rem; margin-bottom: 4px; }
 .ex-timer { display: flex; align-items: center; gap: 12px; }
@@ -519,8 +547,26 @@ body.hw-has-cabinet .sp-mini { display: none; }
 
 .hw-diary__status { display: inline-block; font-size: 0.82rem; font-weight: 700; color: var(--olive-dark); background: #eef1e5; border-radius: 999px; padding: 5px 14px; margin-bottom: 12px; }
 .hw-diary__progress { margin-bottom: 6px; }
+.hw-diary__progress-line { font-size: 0.86rem; color: var(--ink-soft); margin-bottom: 8px; }
+.hw-diary__blocks { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 6px; }
+.hw-diary__chip { font-size: 0.78rem; font-weight: 700; color: var(--ink-soft); background: #fffdf6; border: 1px solid #dcd8cc; border-radius: 999px; padding: 5px 10px; }
+.hw-diary__chip.is-done { color: #41512d; background: #eef1e5; border-color: #b4bf9c; }
 .hw-diary__open { margin-top: 12px; border: none; border-radius: 999px; background: linear-gradient(180deg, #79805f, var(--olive-dark)); color: #fdfbf3; font-size: 1.02rem; font-weight: 700; padding: 12px 28px; cursor: pointer; box-shadow: 0 6px 16px rgba(76, 84, 60, 0.28); transition: filter 0.15s ease, transform 0.12s ease; }
 .hw-diary__open:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.hw-diary__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.hw-diary__actions .hw-diary__open { margin-top: 0; }
+.hw-diary__open--report { background: #fffdf6; color: var(--olive-dark); border: 1px solid var(--olive); box-shadow: none; font-size: 0.95rem; padding: 11px 20px; }
+
+.hw-report { position: fixed; inset: 0; z-index: 1300; display: flex; align-items: center; justify-content: center; padding: 18px; background: rgba(44, 42, 36, 0.5); }
+.hw-report__box { width: min(520px, 100%); max-height: 86vh; overflow: auto; background: #fcfbf7; border: 1px solid #dcd8cc; border-radius: 20px; padding: 22px 24px; box-shadow: 0 18px 44px rgba(44, 42, 36, 0.28); }
+.hw-report__title { margin: 0 0 12px; font-size: 1.2rem; color: var(--olive-dark); }
+.hw-report__text { margin: 0 0 16px; white-space: pre-line; font-size: 0.95rem; line-height: 1.6; color: var(--ink); background: #fffdf6; border: 1px solid #e3dfd2; border-radius: 12px; padding: 14px 16px; }
+.hw-report__btns { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hw-report__btn { border: none; border-radius: 999px; padding: 11px 20px; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: filter 0.15s ease; }
+.hw-report__btn--copy { background: #fffdf6; border: 1px solid var(--olive); color: var(--olive-dark); }
+.hw-report__btn--wa { display: inline-flex; align-items: center; background: linear-gradient(180deg, #3faa52, #2c8c40); color: #fff; text-decoration: none; box-shadow: 0 6px 16px rgba(44, 140, 64, 0.3); }
+.hw-report__btn--close { background: #f1eee3; color: var(--ink-soft); }
+.hw-report__btn:hover { filter: brightness(1.05); }
 
 .hw-diary__body { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
 .hw-diary__rating { display: inline-block; font-weight: 700; font-size: 0.86rem; color: #6a5a16; background: #f6e9bf; border: 1px solid #e4d291; border-radius: 999px; padding: 5px 14px; }
@@ -532,6 +578,8 @@ body.hw-has-cabinet .sp-mini { display: none; }
 .attn-start svg, .phz-repeat svg, .phz-start svg { width: 18px; height: 18px; flex-shrink: 0; vertical-align: middle; }
 .pdf-card__icon svg { width: 18px; height: 18px; vertical-align: middle; }
 .attn-emoji svg { width: 48px; height: 48px; flex-shrink: 0; vertical-align: middle; }
+.attn-img { max-width: min(300px, 72vw); max-height: 300px; width: auto; height: auto; border-radius: 14px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12); }
+.attn-img[hidden] { display: none; }
 .attn-medal { width: 22px; height: 22px; vertical-align: middle; }
 
 .hw-diary__report-btn { margin-top: 2px; border: none; background: transparent; color: var(--olive-dark); font-weight: 700; font-size: 0.9rem; cursor: pointer; padding: 4px 2px; text-decoration: underline; text-underline-offset: 3px; }
@@ -632,27 +680,257 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 main { flex: 1 0 auto; }
 .footer { flex-shrink: 0; }
 
-/* Пальчиковая гимнастика: список на тетрадном листе в линеечку */
-.fbook { position: relative; margin-bottom: 6px; padding: 16px 18px 18px; border: 1.5px solid var(--line); border-radius: 14px; background-color: #fffdf6; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, #d9e3ef 27px, #d9e3ef 28px); box-shadow: 0 8px 22px rgba(44, 42, 36, 0.06); overflow: hidden; }
-.fbook::before { content: ""; position: absolute; top: 0; bottom: 0; left: 40px; width: 2px; background: #e8a7a0; }
-.fbook__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-.fbook__step { font-weight: 800; color: var(--olive-dark); font-size: 1.02rem; }
-.fbook__progress { color: var(--ink-soft); font-size: 0.88rem; font-weight: 700; }
+/* Пальчиковая гимнастика: список на тетрадном листе в косую линеечку, поля справа */
+.fbook { position: relative; margin-bottom: 6px; padding: 14px 56px 14px 14px; border: 1.5px solid var(--line); border-radius: 14px; background-color: #fffdf6; background-image: repeating-linear-gradient(115deg, transparent 0, transparent 27px, #d9e3ef 27px, #d9e3ef 28px); box-shadow: 0 8px 22px rgba(44, 42, 36, 0.06); overflow: hidden; }
+.fbook::before { content: ""; position: absolute; top: 0; bottom: 0; right: 40px; width: 2px; background: #e8a7a0; }
+.fbook__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.fbook__step { font-weight: 800; color: var(--olive-dark); font-size: 1.18rem; }
+.fbook__progress { color: var(--ink-soft); font-size: 0.98rem; font-weight: 700; }
 .fbook__list { list-style: none; counter-reset: fbook; margin: 0; padding: 0; }
-.fbook__item { counter-increment: fbook; position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 4px 0 8px; }
-.fbook__item::before { content: counter(fbook); position: absolute; left: 6px; top: 8px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #eef1e5; color: var(--olive-dark); font-weight: 800; font-size: 0.82rem; }
+.fbook__item { counter-increment: fbook; position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 2px 0 5px; }
+.fbook__item::before { content: counter(fbook); position: absolute; left: 6px; top: 7px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #eef1e5; color: var(--olive-dark); font-weight: 800; font-size: 0.88rem; }
 .fbook__text { flex: 1; padding-left: 52px; }
-.fbook__name { display: block; font-weight: 800; color: var(--olive-dark); font-size: 1rem; line-height: 28px; }
-.fbook__desc { margin: 0; color: var(--ink-soft); font-size: 0.9rem; line-height: 28px; }
+.fbook__name { display: block; font-weight: 800; color: var(--olive-dark); font-size: 1.16rem; line-height: 1.4; }
+.fbook__desc { margin: 0; color: var(--ink-soft); font-size: 1.04rem; line-height: 1.35; }
 .fbook__done { flex: 0 0 auto; margin-top: 4px; border: 1.5px solid var(--olive-dark); background: #fff; color: var(--olive-dark); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 0.82rem; cursor: pointer; transition: background 0.2s, color 0.2s, transform 0.15s; }
 .fbook__done:hover { transform: translateY(-1px); }
 .fbook__item.is-done .fbook__done { background: var(--olive-dark); color: #fff; border-color: var(--olive-dark); }
 .fbook__item.is-done .fbook__name { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: rgba(138, 168, 90, 0.75); }
 .fq-conf { position: absolute; top: -12px; width: 9px; height: 9px; border-radius: 2px; pointer-events: none; animation: attnFall 1.4s ease-in forwards; }
 @media (max-width: 430px) {
-  .fbook { padding: 14px 10px 14px 10px; }
-  .fbook::before { left: 34px; }
+  .fbook { padding: 12px 46px 12px 10px; }
+  .fbook::before { right: 34px; }
   .fbook__item::before { left: 2px; }
   .fbook__text { padding-left: 44px; }
   .fbook__done { padding: 6px 10px; font-size: 0.76rem; }
+}
+
+/* ============ Памятка «Поймай звук» ============ */
+.pg { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+.pg__title { font-size: 1.35rem; color: var(--ink); }
+.pg__sub { color: var(--ink-soft); font-style: italic; margin-top: 2px; }
+.pg-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+.pg-card--rules { background: var(--bg-alt); }
+.pg-card__title { font-size: 1.06rem; color: var(--olive-dark); margin-bottom: 10px; }
+.pg-rules { margin-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.pg-task { margin-bottom: 10px; }
+.pg-kid { background: rgba(111, 125, 85, 0.09); border-left: 4px solid var(--olive); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; }
+.pg-round { font-size: 0.93rem; margin: 12px 0 4px; }
+.pg-chain { line-height: 2.15; font-size: 1.04rem; }
+.pg-hit { display: inline-block; padding: 1px 8px; border-radius: 8px; background: rgba(111, 125, 85, 0.18); color: var(--olive-dark); }
+.pg-hit--z { background: rgba(200, 157, 60, 0.26); color: #7c5c14; }
+.pg-subtitle { font-weight: 700; margin: 14px 0 4px; }
+.pg-desc { color: var(--ink-soft); margin-bottom: 6px; }
+.pg-fixes { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.pg-fixes li { padding: 8px 12px; background: var(--bg-alt); border-radius: 10px; }
+.pg-fix { display: inline-block; margin-left: 8px; font-size: 0.85em; color: var(--olive-dark); background: rgba(111, 125, 85, 0.14); padding: 1px 9px; border-radius: 999px; white-space: nowrap; }
+.pg-fix::before { content: "\2192 "; }
+
+/* ============ «Поймай звук»: фон — тетрадный лист в узкую линейку, поле справа ============ */
+#phonZone .pg {
+  padding: 20px 58px 22px 20px;
+  border: 1px solid #d5dbe6;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background-color: #fff;
+  background-image:
+    linear-gradient(90deg, transparent calc(100% - 46px), #f8a1a1 calc(100% - 46px), #f8a1a1 calc(100% - 43px), transparent calc(100% - 43px)),
+    repeating-linear-gradient(to bottom, rgba(96, 145, 200, 0.42) 0 1px, transparent 1px 16px);
+}
+#phonZone .pg-card,
+#phonZone .pg-card--rules { background: transparent; border: 0; box-shadow: none; padding: 0; }
+@media (max-width: 480px) {
+  #phonZone .pg {
+    padding: 16px 40px 18px 14px;
+    background-image:
+      linear-gradient(90deg, transparent calc(100% - 26px), #f8a1a1 calc(100% - 26px), #f8a1a1 calc(100% - 23px), transparent calc(100% - 23px)),
+      repeating-linear-gradient(to bottom, rgba(96, 145, 200, 0.42) 0 1px, transparent 1px 16px);
+  }
+}
+
+/* ============ «Пальчиковая гимнастика»: такой же тетрадный лист ============ */
+#hwPanel2 .hw-block {
+  padding: 22px 58px 22px 26px;
+  border-color: #d5dbe6;
+  background-color: #fff;
+  background-image:
+    linear-gradient(90deg, transparent calc(100% - 46px), #f8a1a1 calc(100% - 46px), #f8a1a1 calc(100% - 43px), transparent calc(100% - 43px)),
+    repeating-linear-gradient(to bottom, rgba(96, 145, 200, 0.42) 0 1px, transparent 1px 16px);
+}
+#hwPanel2 .fbook { padding: 0; border: 0; background: none; box-shadow: none; }
+#hwPanel2 .fbook::before { display: none; }
+#hwPanel2 .fbook__name { line-height: 1.3; }
+#hwPanel2 .fbook__desc { line-height: 1.45; }
+
+/* текст не прорезается фоновыми линейками тетради */
+#hwPanel2 .fbook__text, #hwPanel2 .fbook__step, #hwPanel2 .fbook__progress { text-shadow: 0 0 4px #fff, 0 0 4px #fff, 0 0 8px #fff; }
+
+/* ============ «Лексика» и «Когнитивка»: тетрадный лист на весь экран ============ */
+#hwPanel4 .hw-block, #hwPanel7 .hw-block {
+  padding: 22px 58px 22px 26px;
+  border-color: #d5dbe6;
+  background-color: #fff;
+  background-image:
+    linear-gradient(90deg, transparent calc(100% - 46px), #f8a1a1 calc(100% - 46px), #f8a1a1 calc(100% - 43px), transparent calc(100% - 43px)),
+    repeating-linear-gradient(to bottom, rgba(96, 145, 200, 0.42) 0 1px, transparent 1px 16px);
+  display: flex; flex-direction: column;
+  min-height: max(420px, calc(100vh - 290px));
+  min-height: max(420px, calc(100svh - 290px));
+}
+.hw-break { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; flex: 1; padding: 26px 0 18px; }
+.hw-break__caption { margin: 0; font-weight: 900; font-size: 1.45rem; color: var(--olive-dark); background: linear-gradient(100deg, rgba(255, 214, 102, 0) 0 6px, rgba(255, 214, 102, 0.72) 7px, rgba(255, 214, 102, 0.6) calc(100% - 8px), rgba(255, 214, 102, 0) calc(100% - 3px)); padding: 3px 14px; border-radius: 4px 6px 5px 3px; transform: rotate(-0.6deg); }
+@media (max-width: 480px) {
+  #hwPanel4 .hw-block, #hwPanel7 .hw-block {
+    padding: 16px 36px 18px 14px;
+    background-image:
+      linear-gradient(90deg, transparent calc(100% - 26px), #f8a1a1 calc(100% - 26px), #f8a1a1 calc(100% - 23px), transparent calc(100% - 23px)),
+      repeating-linear-gradient(to bottom, rgba(96, 145, 200, 0.42) 0 1px, transparent 1px 16px);
+    min-height: max(340px, calc(100vh - 420px));
+    min-height: max(340px, calc(100svh - 420px));
+  }
+}
+
+/* ============ «Поймай звук»: разделение заданий (маркеры, обведённые звуки, стикеры, разделители) ============ */
+#phonZone .pg { gap: 0; }
+#phonZone .pg-card { padding: 0 0 24px; margin-bottom: 24px; border-bottom: 2px dashed #c9d2e2; }
+#phonZone .pg-card:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+#phonZone .pg__intro { margin-bottom: 22px; }
+
+/* заголовки уровней — выделены маркером, у каждого уровня свой «цвет ручки» */
+#phonZone .pg-card__title {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 3px 12px;
+  border-radius: 4px 6px 5px 3px;
+  transform: rotate(-0.6deg);
+}
+#phonZone section.pg-card:nth-of-type(1) .pg-card__title { color: #7a5a12; background: linear-gradient(100deg, rgba(244, 187, 66, 0) 0 4px, rgba(244, 187, 66, 0.5) 5px, rgba(244, 187, 66, 0.42) calc(100% - 7px), rgba(244, 187, 66, 0) calc(100% - 2px)); }
+#phonZone section.pg-card:nth-of-type(2) .pg-card__title { color: #1f4fa3; background: linear-gradient(100deg, rgba(255, 214, 102, 0) 0 4px, rgba(255, 214, 102, 0.75) 5px, rgba(255, 214, 102, 0.62) calc(100% - 7px), rgba(255, 214, 102, 0) calc(100% - 2px)); }
+#phonZone section.pg-card:nth-of-type(3) .pg-card__title { color: #1f7a4d; background: linear-gradient(100deg, rgba(141, 214, 121, 0) 0 4px, rgba(141, 214, 121, 0.65) 5px, rgba(141, 214, 121, 0.5) calc(100% - 7px), rgba(141, 214, 121, 0) calc(100% - 2px)); }
+#phonZone section.pg-card:nth-of-type(4) .pg-card__title { color: #a3348f; background: linear-gradient(100deg, rgba(244, 143, 202, 0) 0 4px, rgba(244, 143, 202, 0.6) 5px, rgba(244, 143, 202, 0.45) calc(100% - 7px), rgba(244, 143, 202, 0) calc(100% - 2px)); }
+
+/* цепочки звуков: [С] обведён синей ручкой, [З] — красной */
+#phonZone .pg-hit {
+  background: none;
+  color: #24519c;
+  border: 1.6px solid rgba(43, 95, 184, 0.75);
+  border-radius: 52% 46% 55% 48% / 62% 52% 58% 46%;
+  padding: 0 7px;
+  transform: rotate(-1.4deg);
+}
+#phonZone .pg-hit--z {
+  background: none;
+  color: #b3362f;
+  border-color: rgba(200, 71, 60, 0.75);
+  transform: rotate(1.2deg);
+}
+
+/* инструкция для ребёнка — жёлтый стикер поверх листа */
+#phonZone .pg-kid {
+  background: #fff7c2;
+  border: 0;
+  border-radius: 4px;
+  padding: 12px 16px;
+  box-shadow: 3px 5px 12px rgba(60, 55, 40, 0.2);
+  transform: rotate(-0.7deg);
+}
+
+/* правила для родителей — один голубой стикер, прикреплён кнопкой */
+#phonZone .pg-card--rules {
+  position: relative;
+  align-self: center;
+  width: min(100%, 600px);
+  padding: 18px 20px 16px;
+  border-bottom: 0;
+  margin: 4px auto 30px;
+  background: #d9ecff;
+  border-radius: 3px;
+  box-shadow: 4px 7px 16px rgba(60, 55, 40, 0.22);
+  transform: rotate(0.6deg);
+}
+#phonZone .pg-card--rules::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff9d8f, #e0492f 60%, #a52818);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.32);
+}
+#phonZone .pg-card--rules .pg-rules { margin-left: 4px; }
+
+/* ============ «Автоматизация звуков»: тот же тетрадный лист и принципы оформления ============ */
+#hwPanel6 .hw-block {
+  padding: 22px 58px 22px 26px;
+  border-color: #d5dbe6;
+  background-color: #fff;
+  background-image:
+    linear-gradient(90deg, transparent calc(100% - 46px), #f8a1a1 calc(100% - 46px), #f8a1a1 calc(100% - 43px), transparent calc(100% - 43px)),
+    repeating-linear-gradient(to bottom, rgba(96, 145, 200, 0.42) 0 1px, transparent 1px 16px);
+}
+@media (max-width: 480px) {
+  #hwPanel6 .hw-block {
+    padding: 16px 36px 18px 14px;
+    background-image:
+      linear-gradient(90deg, transparent calc(100% - 26px), #f8a1a1 calc(100% - 26px), #f8a1a1 calc(100% - 23px), transparent calc(100% - 23px)),
+      repeating-linear-gradient(to bottom, rgba(96, 145, 200, 0.42) 0 1px, transparent 1px 16px);
+  }
+}
+
+/* задания — без карточек, разделены пунктиром «линии отрыва» */
+#hwPanel6 .l8-task { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 0 0 18px; margin-bottom: 18px; border-bottom: 2px dashed #c9d2e2; }
+#hwPanel6 .l8-task:last-child { border-bottom: 0; margin-bottom: 4px; padding-bottom: 0; }
+#hwPanel6 .l8-task.is-marked-ok, #hwPanel6 .l8-task.is-marked-try { border-radius: 8px; }
+
+#hwPanel6 .l8__title { font-size: 1.45rem; }
+
+/* заголовки занятий — выделены маркером, у [С] и [З] свои цвета «ручки» */
+#hwPanel6 .l8__title {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 4px 6px 5px 3px;
+  transform: rotate(-0.6deg);
+}
+#hwPanel6 #zBlockC .l8__title { color: #1f4fa3; background: linear-gradient(100deg, rgba(255, 214, 102, 0) 0 4px, rgba(255, 214, 102, 0.75) 5px, rgba(255, 214, 102, 0.62) calc(100% - 7px), rgba(255, 214, 102, 0) calc(100% - 2px)); }
+#hwPanel6 #zBlockZ .l8__title { color: #b3362f; background: linear-gradient(100deg, rgba(244, 143, 202, 0) 0 4px, rgba(244, 143, 202, 0.6) 5px, rgba(244, 143, 202, 0.45) calc(100% - 7px), rgba(244, 143, 202, 0) calc(100% - 2px)); }
+#hwPanel6 #zBlockC .l8-speech, #hwPanel6 #zBlockZ .l8-speech { line-height: 1.5; }
+#hwPanel6 #zBlockC .l8-task__body p, #hwPanel6 #zBlockZ .l8-task__body p { margin-bottom: 4px; }
+#hwPanel6 #zBlockC .l8-grid, #hwPanel6 #zBlockZ .l8-grid { gap: 3px 24px; }
+#hwPanel6 .z-block .l8-grid, #hwPanel6 .z-block .l8-cols { font-size: 16px; line-height: 1.5; }
+
+/* текст не прорезается фоновыми линейками тетради */
+#hwPanel6 .z-block .l8-task__body, #hwPanel6 .z-block .l8__count { text-shadow: 0 0 4px #fff, 0 0 4px #fff, 0 0 8px #fff; }
+
+/* комментарий для мамы — жёлтый стикер */
+#hwPanel6 .l8-note {
+  background: #fff7c2;
+  border: 0;
+  border-radius: 4px;
+  padding: 12px 16px;
+  color: #4c4636;
+  box-shadow: 3px 5px 12px rgba(60, 55, 40, 0.2);
+  transform: rotate(-0.5deg);
+}
+
+/* напоминание — голубой стикер, как правила в «Поймай звук» */
+#hwPanel6 .hw-memo {
+  background: #d9ecff;
+  border: 0;
+  border-radius: 3px;
+  padding: 14px 18px;
+  box-shadow: 4px 7px 16px rgba(31, 79, 163, 0.22);
+  transform: rotate(0.4deg);
+}
+
+/* карточка PDF — бумажная наклейка на листе */
+#hwPanel6 .pdf-card { background: #fff; border-color: #d5dbe6; border-radius: 10px; }
+@media (max-width: 480px) {
+  #hwPanel2 .hw-block {
+    padding: 16px 36px 18px 14px;
+    background-image:
+      linear-gradient(90deg, transparent calc(100% - 26px), #f8a1a1 calc(100% - 26px), #f8a1a1 calc(100% - 23px), transparent calc(100% - 23px)),
+      repeating-linear-gradient(to bottom, rgba(96, 145, 200, 0.42) 0 1px, transparent 1px 16px);
+  }
 }

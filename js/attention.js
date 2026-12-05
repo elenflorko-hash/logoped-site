@@ -19,6 +19,8 @@
   var nextBtn = document.getElementById("attnNext");
   var againBtn = document.getElementById("attnAgain");
   var emojiEl = document.getElementById("attnEmoji");
+  var imgEl = document.getElementById("attnImg");
+  var IMG = window.ATTN_IMG || {};
   var titleEl = document.getElementById("attnTitle");
   var countEl = document.getElementById("attnCount");
   var stopBtn = document.getElementById("attnStop");
@@ -55,6 +57,10 @@
     if (!order.length) return;
     if (idx >= order.length) idx = 0;
     audio.src = "assets/sounds/attn/" + order[idx].f;
+    if (imgEl) {
+      imgEl.hidden = true;
+      imgEl.removeAttribute("src");
+    }
     playBox.classList.remove("is-paused");
     safePlay();
   }
@@ -135,8 +141,17 @@
     revealed = true;
     count++;
     var it = order[idx];
-    emojiEl.textContent = it.e || "";
-    emojiEl.hidden = false;
+    var img = imgEl && IMG[it.f];
+    if (imgEl) imgEl.hidden = !img;
+    if (img) {
+      imgEl.src = img;
+      emojiEl.hidden = true;
+      var nx = order[(idx + 1) % order.length];
+      if (nx && IMG[nx.f]) (new Image()).src = IMG[nx.f];
+    } else {
+      emojiEl.textContent = it.e || "";
+      emojiEl.hidden = false;
+    }
     titleEl.textContent = it.t;
     if (heardEl) heardEl.textContent = String(count);
     audio.pause();

@@ -125,6 +125,7 @@ window.HW_GAMES = (function () {
   }
 
   if (starBlowBtn) {
+    starBlowBtn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     starBlowBtn.addEventListener("pointerdown", function (e) {
       e.preventDefault();
       starBlowBtn.setPointerCapture(e.pointerId);
@@ -132,6 +133,7 @@ window.HW_GAMES = (function () {
     });
     starBlowBtn.addEventListener("pointerup", function () { setHold(false); });
     starBlowBtn.addEventListener("pointercancel", function () { setHold(false); });
+    starBlowBtn.addEventListener("lostpointercapture", function () { setHold(false); });
   }
 
   if (starResetBtn) {
@@ -205,360 +207,6 @@ window.HW_GAMES = (function () {
 
   render();
   requestAnimationFrame(loop);
-
-  /* ---------------- Игра «Поймай звук» (аудио-тренажёр) ---------------- */
-  (function () {
-    var zone = document.getElementById("phonZone");
-    if (!zone) return;
-    var card = document.getElementById("phzCard");
-    var iconEl = document.getElementById("phzIcon");
-    var letterEl = document.getElementById("phzLetter");
-    var captionEl = document.getElementById("phzCaption");
-    var startBtn = document.getElementById("phzStart");
-    var playEl = document.getElementById("phzPlay");
-    var endEl = document.getElementById("phzEnd");
-    var endScoreEl = document.getElementById("phzEndScore");
-    var againBtn = document.getElementById("phzAgain");
-    var repeatBtn = document.getElementById("phzRepeat");
-    var catchBtn = document.getElementById("phzCatch");
-    var catchLetter = document.getElementById("phzCatchLetter");
-    var trashBtn = document.getElementById("phzTrash");
-    var roundEl = document.getElementById("phzRound");
-    var correctEl = document.getElementById("phzCorrect");
-    var feedbackEl = document.getElementById("phzFeedback");
-    var waveEl = zone.querySelector(".phz-wave");
-    var soundTabs = Array.prototype.slice.call(zone.querySelectorAll(".hw-sound-tab"));
-    var levelBtns = Array.prototype.slice.call(zone.querySelectorAll(".phz-level"));
-    var hintEl = document.getElementById("phzLevelHint");
-    var totalEl = document.getElementById("phzTotal");
-    var endTotalEl = document.getElementById("phzEndTotal");
-    var SOUNDS = {
-      s: { ch: "с", name: "С", caption: "Песенка насоса: с-с-с",
-        icon: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="19" y="15" width="10" height="18" rx="3"/><path d="M24 15V7M18 7h12"/><path d="M19 29h10l2 7H17z"/><path d="M29 21c6 1 9 4 9 9v4"/><path d="M38 34v4M35 38h6"/></svg>' },
-      z: { ch: "з", name: "З", caption: "Песенка комарика: з-з-з",
-        icon: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="20" cy="28" rx="8" ry="5" transform="rotate(-15 20 28)"/><circle cx="30" cy="22" r="3.5"/><path d="M33 20l9-8"/><path d="M17 23c3-5 9-7 14-6"/><path d="M15 32c-3 3-6 5-9 5M22 33c-1 4-3 6-6 7"/><path d="M41 8a7 7 0 0 1 1 6M44 6a11 11 0 0 1 2 9"/></svg>' },
-      sh: { ch: "ш", name: "Ш", caption: "Песенка змейки: ш-ш-ш",
-        icon: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 39c10 0 10-11 20-11 4 0 6-2 8-6"/><circle cx="39" cy="17" r="4"/><circle cx="40.5" cy="16" r="0.9" fill="currentColor" stroke="none"/><path d="M43 17l4-1.5M43 17l4 1.5"/></svg>' }
-    };
-    var AUDIO_BASE = "assets/homework/audio_phonetics/";
-    var CONS = [
-      { key: "s", text: "с", fam: "s", grp: "sim" },
-      { key: "z", text: "з", fam: "z", grp: "sim" },
-      { key: "sh", text: "ш", fam: "sh", grp: "sim" },
-      { key: "sch", text: "щ", fam: "x", grp: "sim" },
-      { key: "zh", text: "ж", fam: "x", grp: "sim" },
-      { key: "ts", text: "ц", fam: "x", grp: "sim" },
-      { key: "ch", text: "ч", fam: "x", grp: "sim" },
-      { key: "k", text: "к", fam: "x", grp: "far" },
-      { key: "p", text: "п", fam: "x", grp: "far" },
-      { key: "t", text: "т", fam: "x", grp: "far" },
-      { key: "b", text: "б", fam: "x", grp: "far" },
-      { key: "d", text: "д", fam: "x", grp: "far" },
-      { key: "m", text: "м", fam: "x", grp: "far" },
-      { key: "n", text: "н", fam: "x", grp: "far" },
-      { key: "v", text: "в", fam: "x", grp: "far" },
-      { key: "r", text: "р", fam: "x", grp: "far" },
-      { key: "l", text: "л", fam: "x", grp: "far" }
-    ];
-    var SYLS = [
-      { key: "sa", text: "са", fam: "s" }, { key: "so", text: "со", fam: "s" },
-      { key: "su", text: "су", fam: "s" }, { key: "sy", text: "сы", fam: "s" },
-      { key: "as", text: "ас", fam: "s" }, { key: "os", text: "ос", fam: "s" },
-      { key: "sha", text: "ша", fam: "sh" }, { key: "sho", text: "шо", fam: "sh" },
-      { key: "shu", text: "шу", fam: "sh" }, { key: "shy", text: "шы", fam: "sh" },
-      { key: "ash", text: "аш", fam: "sh" }, { key: "osh", text: "ош", fam: "sh" },
-      { key: "shi", text: "ши", fam: "sh" },
-      { key: "za", text: "за", fam: "z" }, { key: "zo", text: "зо", fam: "z" },
-      { key: "zu", text: "зу", fam: "z" }, { key: "zy", text: "зы", fam: "z" },
-      { key: "az", text: "аз", fam: "z" }, { key: "oz", text: "оз", fam: "z" },
-      { key: "cu", text: "цу", fam: "x" }, { key: "shchi", text: "щи", fam: "x" },
-      { key: "zha", text: "жа", fam: "x" }
-    ];
-    var WRDS = [
-      { key: "miska", text: "миска", fam: "s" }, { key: "krisa", text: "крыса", fam: "s" },
-      { key: "kaska", text: "каска", fam: "s" }, { key: "maska", text: "маска", fam: "s" },
-      { key: "usy", text: "усы", fam: "s" }, { key: "basnya", text: "басня", fam: "s" },
-      { key: "kosa", text: "коса", fam: "s" }, { key: "rosa", text: "роса", fam: "s" },
-      { key: "sup", text: "суп", fam: "s" }, { key: "saika", text: "сайка", fam: "s" },
-      { key: "mishka", text: "мишка", fam: "sh" }, { key: "krysha", text: "крыша", fam: "sh" },
-      { key: "kashka", text: "кашка", fam: "sh" }, { key: "mashka", text: "Машка", fam: "sh" },
-      { key: "ushi", text: "уши", fam: "sh" }, { key: "bashnya", text: "башня", fam: "sh" },
-      { key: "koza", text: "коза", fam: "z" }, { key: "roza", text: "роза", fam: "z" },
-      { key: "zub", text: "зуб", fam: "z" }, { key: "zaika", text: "зайка", fam: "z" }
-    ];
-    var LEVELS = [
-      { name: "Все звуки", total: 10, kind: "far" },
-      { name: "Похожие звуки", total: 10, kind: "sim" },
-      { name: "В слогах", total: 10, kind: "syl" },
-      { name: "Слова-близнецы", total: 10, kind: "wrd" }
-    ];
-    var level = 1;
-    var target = "s";
-    var round = 0;
-    var correct = 0;
-    var current = null;
-    var locked = false;
-    var playing = false;
-    var prevKey = "";
-    var curAudio = null;
-    var audioCache = {};
-    function synth() { return window.speechSynthesis || null; }
-    function levelDef() { return LEVELS[level - 1]; }
-    function totalRounds() { return levelDef().total; }
-
-    function audioFor(key) {
-      var a = audioCache[key];
-      if (!a) {
-        a = new Audio(AUDIO_BASE + key + ".mp3");
-        a.preload = "auto";
-        audioCache[key] = a;
-      }
-      return a;
-    }
-    function stopAudio() {
-      if (curAudio) {
-        try { curAudio.pause(); curAudio.currentTime = 0; } catch (e) {}
-        curAudio = null;
-      }
-      var s = synth();
-      if (s) s.cancel();
-      setSpeaking(false);
-    }
-    function playItem(item) {
-      stopAudio();
-      var a = null;
-      try { a = audioFor(item.key); } catch (e) { a = null; }
-      if (!a) { speak(item.text); return; }
-      curAudio = a;
-      setSpeaking(true);
-      a.onended = function () { if (curAudio === a) { curAudio = null; setSpeaking(false); } };
-      a.onerror = function () { if (curAudio === a) { curAudio = null; setSpeaking(false); speak(item.text); } };
-      try { a.currentTime = 0; } catch (e) {}
-      var p = a.play();
-      if (p && p.catch) p.catch(function () { if (curAudio === a) { curAudio = null; setSpeaking(false); speak(item.text); } });
-    }
-    function itemKind(item) {
-      if (CONS.indexOf(item) >= 0) return "c";
-      return SYLS.indexOf(item) >= 0 ? "y" : "w";
-    }
-    function poolFor() {
-      var def = levelDef();
-      if (def.kind === "far") {
-        return CONS.filter(function (i) { return i.grp === "far" || i.fam === target; });
-      }
-      if (def.kind === "sim") {
-        return CONS.filter(function (i) { return i.grp === "sim"; });
-      }
-      if (def.kind === "syl") return SYLS.slice();
-      return WRDS.slice();
-    }
-
-    function setSpeaking(on) { if (waveEl) waveEl.classList.toggle("is-speaking", on); }
-
-    function speak(ch) {
-      var s = synth();
-      if (!s) { setFeedback("Голос недоступен в этом браузере — открой страницу в Chrome или Edge.", true); return; }
-      s.cancel();
-      setSpeaking(false);
-      var u = new SpeechSynthesisUtterance(ch);
-      u.lang = "ru-RU";
-      u.rate = 1.15;
-      var voices = s.getVoices() || [];
-      for (var i = 0; i < voices.length; i++) {
-        if ((voices[i].lang || "").toLowerCase().indexOf("ru") === 0) { u.voice = voices[i]; break; }
-      }
-      u.onstart = function () { setSpeaking(true); };
-      u.onend = function () { setSpeaking(false); };
-      u.onerror = function () { setSpeaking(false); };
-      s.speak(u);
-    }
-    function buzzWrong() {
-      if (!sctx) return;
-      try {
-        var t = sctx.currentTime;
-        var o = sctx.createOscillator();
-        var g = sctx.createGain();
-        o.type = "sine";
-        o.frequency.setValueAtTime(392, t);
-        o.frequency.exponentialRampToValueAtTime(247, t + 0.35);
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(0.16, t + 0.03);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
-        o.connect(g);
-        g.connect(sctx.destination);
-        o.start(t);
-        o.stop(t + 0.5);
-      } catch (e) {}
-    }
-
-    function setFeedback(text, isErr) {
-      if (!feedbackEl) return;
-      feedbackEl.textContent = text;
-      feedbackEl.classList.toggle("is-ok", !!text && !isErr);
-      feedbackEl.classList.toggle("is-err", !!text && isErr);
-    }
-
-    function updateHud() {
-      if (roundEl) roundEl.textContent = String(Math.min(round, totalRounds()));
-      if (correctEl) correctEl.textContent = String(correct);
-      if (totalEl) totalEl.textContent = String(totalRounds());
-    }
-
-    function levelHint() {
-      var info = SOUNDS[target];
-      if (level === 1) return "Уровень 1 · «Все звуки»: наш [" + info.name + "] звучит среди далёких звуков — жми «Поймал!»";
-      if (level === 2) return "Уровень 2 · «Похожие звуки»: рядом свистящие и шипящие — будь внимателен!";
-      if (level === 3) return "Уровень 3 · «В слогах»: лови слоги со звуком [" + info.name + "] среди слогов-ловушек";
-      return "Уровень 4 · «Слова-близнецы»: различай на слух слова-двойняшки — будь внимателен!";
-    }
-    function updateCard() {
-      var info = SOUNDS[target];
-      if (iconEl) iconEl.innerHTML = info.icon;
-      if (letterEl) letterEl.textContent = "[" + info.name + "]";
-      if (captionEl) captionEl.textContent = info.caption;
-      if (catchLetter) catchLetter.textContent = "[" + info.name + "]";
-      if (hintEl) hintEl.textContent = levelHint();
-      if (endTotalEl) endTotalEl.textContent = String(totalRounds());
-    }
-    function resetToStart() {
-      playing = false;
-      locked = false;
-      current = null;
-      round = 0;
-      correct = 0;
-      prevKey = "";
-      stopAudio();
-      if (playEl) playEl.hidden = true;
-      if (endEl) endEl.hidden = true;
-      if (startBtn) startBtn.hidden = false;
-      setFeedback("", false);
-      updateHud();
-    }
-
-    function newRound() {
-      ensureAudio();
-      playing = true;
-      round = 0;
-      correct = 0;
-      prevKey = "";
-      setFeedback("", false);
-      if (startBtn) startBtn.hidden = true;
-      if (endEl) endEl.hidden = true;
-      if (playEl) playEl.hidden = false;
-      updateHud();
-      nextItem();
-    }
-
-    function nextItem() {
-      if (!playing) return;
-      round += 1;
-      updateHud();
-      var isTarget = Math.random() < 0.45;
-      var pool = poolFor();
-      var cand = pool.filter(function (i) { return (i.fam === target) === isTarget && i.key !== prevKey; });
-      if (!cand.length) cand = pool.filter(function (i) { return (i.fam === target) === isTarget; });
-      if (!cand.length) cand = pool;
-      var item = cand[Math.floor(Math.random() * cand.length)];
-      prevKey = item.key;
-      current = { item: item, kind: itemKind(item), isTarget: item.fam === target };
-      locked = false;
-      setFeedback("", false);
-      playItem(item);
-    }
-    function rightMsg(kind, item, name) {
-      if (kind === "c") return "Верно! Это [" + name + "]!";
-      if (kind === "y") return "Верно! В слоге «" + item.text + "» слышится [" + name + "]!";
-      return "Верно! В слове «" + item.text + "» слышится [" + name + "]!";
-    }
-    function missedMsg(kind, item, name) {
-      if (kind === "c") return "Это был наш звук [" + name + "] — его нужно было ловить!";
-      if (kind === "y") return "В слоге «" + item.text + "» прятался наш [" + name + "] — его нужно было ловить!";
-      return "В слове «" + item.text + "» прятался наш [" + name + "] — его нужно было ловить!";
-    }
-    function wrongMsg(kind, item) {
-      if (kind === "c") return "Это был звук [" + item.text.toUpperCase() + "] — не наш!";
-      if (kind === "y") return "В слоге «" + item.text + "» нашего звука нет — в корзинку!";
-      return "В слове «" + item.text + "» нашего звука нет — в корзинку!";
-    }
-    function answer(wasCatch) {
-      if (!playing || locked || !current) return;
-      locked = true;
-      stopAudio();
-      ensureAudio();
-      var item = current.item;
-      var kind = current.kind;
-      var name = SOUNDS[target].name;
-      var wasRight = (wasCatch === current.isTarget);
-      if (wasRight) {
-        correct += 1;
-        chime();
-        if (card) { card.classList.remove("is-hit"); void card.offsetWidth; card.classList.add("is-hit"); }
-        setFeedback(rightMsg(kind, item, name), false);
-      } else if (current.isTarget) {
-        buzzWrong();
-        setFeedback(missedMsg(kind, item, name), true);
-      } else {
-        buzzWrong();
-        setFeedback(wrongMsg(kind, item), true);
-      }
-      updateHud();
-      setTimeout(function () {
-        if (!playing) return;
-        if (round >= totalRounds()) finishRound(); else nextItem();
-      }, 1600);
-    }
-
-    function finishRound() {
-      playing = false;
-      stopAudio();
-      if (playEl) playEl.hidden = true;
-      if (endScoreEl) endScoreEl.textContent = String(correct);
-      if (endTotalEl) endTotalEl.textContent = String(totalRounds());
-      if (endEl) endEl.hidden = false;
-      if (correct >= Math.round(totalRounds() * 0.7)) chime();
-    }
-    soundTabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        soundTabs.forEach(function (t) {
-          t.classList.toggle("is-active", t === tab);
-          t.setAttribute("aria-selected", t === tab ? "true" : "false");
-        });
-        target = tab.getAttribute("data-sound") || "s";
-        updateCard();
-        resetToStart();
-      });
-    });
-
-    levelBtns.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        level = parseInt(btn.getAttribute("data-level"), 10) || 1;
-        levelBtns.forEach(function (b) {
-          b.classList.toggle("is-active", b === btn);
-          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-        });
-        updateCard();
-        resetToStart();
-      });
-    });
-
-    if (startBtn) startBtn.addEventListener("click", newRound);
-    if (againBtn) againBtn.addEventListener("click", newRound);
-    if (repeatBtn) repeatBtn.addEventListener("click", function () {
-      ensureAudio();
-      if (playing && current) playItem(current.item);
-    });
-    if (catchBtn) catchBtn.addEventListener("click", function () { answer(true); });
-    if (trashBtn) trashBtn.addEventListener("click", function () { answer(false); });
-
-    Array.prototype.slice.call(document.querySelectorAll(".hw-subtab")).forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        setTimeout(function () { if (zone.hidden) resetToStart(); }, 0);
-      });
-    });
-
-    phzStop = resetToStart;
-    updateCard();
-  })();
 
   /* ---------------- Таймеры упражнений (10 секунд) ---------------- */
   timerBlocks.forEach(function (block) {
@@ -686,7 +334,7 @@ window.HW_GAMES = (function () {
           for (let s = 0; s < card._sets; s++) {
             const sp = document.createElement("span");
             sp.className = "ag-star";
-            sp.textContent = "\u2605";
+            sp.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8l2.35 5.05 5.5.8-3.98 3.9.94 5.5L12 16.35 7.19 19.05l.94-5.5-3.98-3.9 5.5-.8z"/></svg>';
             st.appendChild(sp);
           }
         }
@@ -746,7 +394,24 @@ window.HW_GAMES = (function () {
       if (dbtn) dbtn.addEventListener("click", function () { finishCard(card); });
     });
 
-    function layout() {
+    function sizeUniform() {
+      cards.forEach(function (c) { c.style.height = ""; });
+      sonicEl.style.height = "";
+      let base = 0, max = 0;
+      for (let i = 0; i < queue.length; i++) {
+        const hh = queue[i].offsetHeight;
+        if (hh > max) max = hh;
+        if (queue[i].getAttribute("data-ag") === "1") base = hh;
+      }
+      const sh = sonicEl.offsetHeight;
+      if (sh > max) max = sh;
+      const target = Math.max(base, max);
+      queue.forEach(function (c) { c.style.height = target + "px"; });
+      sonicEl.style.height = target + "px";
+      return target;
+    }
+
+    function layout(depth) {
       cards.forEach(function (c) {
         if (queue.indexOf(c) === -1) {
           c.classList.remove("is-active", "is-inactive", "is-leaving");
@@ -760,6 +425,7 @@ window.HW_GAMES = (function () {
         sonicEl.classList.add("is-active");
         sonicEl.style.transform = "";
         sonicEl.style.zIndex = "30";
+        sonicEl.style.height = "";
         pile.style.minHeight = "";
         if (remainEl) remainEl.hidden = true;
         return;
@@ -770,36 +436,38 @@ window.HW_GAMES = (function () {
       active.style.transform = "";
       active.style.zIndex = "30";
       const step = 9;
-      const h = active.offsetHeight;
-      const y = h - 14;
+      const h = sizeUniform();
+      const peek = 16;
+      let bottom = h;
       for (let i = 1; i < queue.length; i++) {
         const c = queue[i];
         c.classList.remove("is-hidden", "is-active");
         c.classList.add("is-inactive");
-        c.style.transform = "translateY(" + (y + (i - 1) * step) + "px) rotate(var(--rot))";
+        const ty = peek + (i - 1) * step;
+        c.style.transform = "translateY(" + ty + "px) rotate(var(--rot))";
         c.style.zIndex = String(22 - i);
+        const cb = ty + c.offsetHeight;
+        if (cb > bottom) bottom = cb;
       }
       sonicEl.classList.remove("is-hidden", "is-active");
       sonicEl.classList.add("is-inactive");
-      const sy = y + (queue.length - 1) * step + 12;
+      const sy = peek + (queue.length - 1) * step + 12;
       sonicEl.style.transform = "translateY(" + sy + "px) rotate(-3.2deg)";
       sonicEl.style.zIndex = "1";
-      pile.style.minHeight = (sy + Math.round(sonicEl.offsetHeight * 0.4)) + "px";
+      const sonicBottom = sy + sonicEl.offsetHeight;
+      if (sonicBottom > bottom) bottom = sonicBottom;
+      pile.style.minHeight = (bottom + 14) + "px";
       if (remainEl) { remainEl.hidden = false; remainEl.textContent = "До Соника осталось карточек: " + queue.length; }
-      fit();
+      if (!depth) fit();
     }
 
-    let fitting = false;
     function fit() {
-      if (fitting || !queue.length) return;
-      fitting = true;
-      const top = pile.getBoundingClientRect().top;
-      const avail = window.innerHeight - top - 14;
-      if (pile.offsetHeight > avail) {
-        pile.classList.add("is-tight");
-        layout();
-      }
-      fitting = false;
+      if (pile.hidden) return;
+      const was = pile.classList.contains("is-tight");
+      const over = pile.getBoundingClientRect().bottom > window.innerHeight - 8;
+      if (over === was) return;
+      pile.classList.toggle("is-tight", over);
+      if (queue.length) layout(1);
     }
 
     function finishCard(card) {
@@ -844,7 +512,7 @@ window.HW_GAMES = (function () {
         modeGameBtn.classList.toggle("is-on", !showList);
         modeListBtn.classList.toggle("is-on", showList);
       }
-      modeGameBtn.addEventListener("click", function () { setAgMode(false); });
+      modeGameBtn.addEventListener("click", function () { setAgMode(false); layout(); });
       modeListBtn.addEventListener("click", function () { setAgMode(true); });
     }
 
@@ -936,6 +604,11 @@ window.HW_GAMES = (function () {
         dbtn.addEventListener("click", function () {
           const on = dbtn.classList.toggle("is-on");
           dbtn.textContent = on ? "Выполнено ✓" : "Выполнено";
+          const lst = item.querySelector(".ag-list__stars");
+          if (lst) {
+            const lstars = lst.querySelectorAll(".ag-star");
+            for (let z = 0; z < lstars.length; z++) lstars[z].classList.toggle("is-on", on);
+          }
         });
       }
     });
@@ -1028,6 +701,7 @@ window.HW_GAMES = (function () {
         celebrating: false, flyT: 0, lx: 0, ly: 0, x: 0, y: 0, done: 0, code: "",
         gain: null, resetTimer: null
       };
+      btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
       btn.addEventListener("pointerdown", function (e) {
         e.preventDefault();
         try { btn.setPointerCapture(e.pointerId); } catch (err) {}
@@ -1395,6 +1069,23 @@ window.HW_GAMES = (function () {
       if (pgCtl) pgCtl.onClose();
       if (lesson9CCtl) lesson9CCtl.onClose();
       if (lesson4ZCtl) lesson4ZCtl.onClose();
+    },
+    zSummary: function (code) {
+      var c = code || starCode;
+      function counts(prefix) {
+        var s = {};
+        try { s = JSON.parse(localStorage.getItem(prefix + c) || "{}"); } catch (e) { return { ok: 0, try: 0 }; }
+        if (!s || typeof s !== "object" || Array.isArray(s)) return { ok: 0, try: 0 };
+        var ok = 0, tr = 0;
+        Object.keys(s).forEach(function (k) {
+          if (s[k] === "ok") ok++;
+          else if (s[k] === "try") tr++;
+        });
+        return { ok: ok, try: tr };
+      }
+      var a = counts("florko_hw_lesson9_");
+      var b = counts("florko_hw_lesson4z_");
+      return { ok: a.ok + b.ok, try: a.try + b.try };
     }
   };
 })();

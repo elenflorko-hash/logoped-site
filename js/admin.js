@@ -128,28 +128,41 @@ const MASTER_PASSWORD = "ELENA2026";
     });
   }
 
-  function loadPupilProgress(code) {
+  function assignmentId(pupil) {
+    return String((pupil && (pupil.hwId || pupil.hwDate)) || "").trim();
+  }
+
+  function assignmentStatus(done, total, given) {
+    if (!given) return "не выдано";
+    if (done <= 0) return "выдано";
+    if (done < total) return "начато";
+    return "выполнено учеником";
+  }
+
+  function loadPupilProgress(code, id) {
+    const key = code && id ? "florko_hw_progress_v2_" + code + "_" + id : "";
     let saved = [];
-    try { saved = JSON.parse(localStorage.getItem("florko_hw_progress_v2_" + code) || "[]"); } catch (e) {}
+    if (key) {
+      try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e) {}
+    }
     if (!Array.isArray(saved)) saved = [];
     const state = [];
     for (let i = 0; i < 7; i++) state.push(saved[i] === true);
     return state;
   }
 
-  // Последние события прогресса (type:'progress') по имени ученика
+  // Последние события прогресса (type:'progress') по коду ученика + ID задания
   function progressFromEvents(events) {
     const map = {};
-    events.forEach(function (ev) {
-      if (ev.type !== "progress") return;
-      const key = String(ev.student || "").trim().toUpperCase();
-      if (!key) return;
-      const ts = Date.parse(ev.t || "0") || 0;
-      const prev = map[key];
-      if (prev && prev.ts >= ts) return;
-      let done = 0;
+
+    function parseDone(ev) {
+      if (typeof ev.done === "number") return ev.done;
       const m = /(\d+)\s*\/\s*(\d+)/.exec(ev.count || "");
-      if (m) done = parseInt(m[1], 10) || 0;
+      if (m) return parseInt(m[1], 10) || 0;
+      return 0;
+    }
+
+    function makeState(ev, done) {
       const blocks = String(ev.blocks || "").toLowerCase();
       const state = [];
       let matched = 0;
@@ -161,7 +174,38 @@ const MASTER_PASSWORD = "ELENA2026";
       if (!matched && done > 0) {
         for (let i = 0; i < Math.min(done, 7); i++) state[i] = true;
       }
-      map[key] = { ts: ts, done: done, state: state, hwDate: ev.hwDate || "", count: ev.count || (done + " / 7") };
+      return state;
+    }
+
+    function setEvent(key, ev) {
+      if (!key) return;
+      const ts = Date.parse(ev.t || "0") || 0;
+      const prev = map[key];
+      if (prev && prev.ts >= ts) return;
+      const done = parseDone(ev);
+      const state = makeState(ev, done);
+      map[key] = {
+        ts: ts,
+        code: String(ev.code || "").trim().toUpperCase(),
+        student: ev.student || "",
+        done: done,
+        state: state,
+        hwDate: ev.hwDate || "",
+        assignmentId: ev.assignmentId || ev.hwDate || "",
+        percent: ev.percent || "",
+        count: ev.count || (done + " / 7")
+      };
+    }
+
+    events.forEach(function (ev) {
+      if (ev.type !== "progress") return;
+      const code = String(ev.code || "").trim().toUpperCase();
+      const name = String(ev.student || "").trim().toUpperCase();
+      const asg = String(ev.assignmentId || ev.hwDate || "").trim();
+      if (code && asg) setEvent(code + "|" + asg, ev);
+      if (name && asg) setEvent(name + "|" + asg, ev);
+      if (code && !asg) setEvent(code, ev);
+      if (name && !asg) setEvent(name, ev);
     });
     return map;
   }
@@ -174,10 +218,14 @@ const MASTER_PASSWORD = "ELENA2026";
     Object.keys(data).forEach(function (code) {
       if (code === "ДЕМО") return;
       const pupil = data[code];
-      const ev = cloud[String(pupil.name || code).trim().toUpperCase()] || cloud[code] || null;
-      const state = ev ? ev.state : loadPupilProgress(code);
-      const done = ev ? ev.done : state.filter(Boolean).length;
-      const pct = Math.round((done / 7) * 100);
+      const nameKey = String(pupil.name || code).trim().toUpperCase();
+      const asg = assignmentId(pupil);
+      const ev = asg ? (cloud[code + "|" + asg] || cloud[nameKey + "|" + asg] || null) : (cloud[code] || cloud[nameKey] || null);
+      const showCurrent = !!pupil.hwGiven;
+      const state = showCurrent ? (ev ? ev.state : loadPupilProgress(code, asg)) : [];
+      const done = showCurrent ? (ev ? ev.done : state.filter(Boolean).length) : 0;
+      const pct = showCurrent ? Math.round((done / 7) * 100) : 0;
+      const status = assignmentStatus(done, 7, showCurrent);
 
       const tr = document.createElement("tr");
 
@@ -187,8 +235,7 @@ const MASTER_PASSWORD = "ELENA2026";
       tr.appendChild(tdName);
 
       const tdDate = document.createElement("td");
-      const hwDate = (ev && ev.hwDate) || (pupil.hwGiven ? pupil.hwDate : "");
-      tdDate.textContent = hwDate ? fmtDate(hwDate) : "не выдано";
+      tdDate.innerHTML = (showCurrent && asg ? fmtDate(asg) : "—") + "<br><small>" + status + "</small>";
       tr.appendChild(tdDate);
 
       const tdProgress = document.createElement("td");
@@ -207,7 +254,7 @@ const MASTER_PASSWORD = "ELENA2026";
       tr.appendChild(tdBlocks);
 
       const tdActivity = document.createElement("td");
-      tdActivity.textContent = (ev && ev.ts) ? fmtDateTime(new Date(ev.ts).toISOString()) : "нет данных";
+      tdActivity.textContent = (showCurrent && ev && ev.ts) ? fmtDateTime(new Date(ev.ts).toISOString()) : "нет данных";
       tr.appendChild(tdActivity);
 
       body.appendChild(tr);
