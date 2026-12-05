@@ -934,3 +934,29 @@ main { flex: 1 0 auto; }
       repeating-linear-gradient(to bottom, rgba(96, 145, 200, 0.42) 0 1px, transparent 1px 16px);
   }
 }
+
+/* ============ Мобильная доводка кабинета ученика (≤ 480px) ============ */
+@media (max-width: 480px) {
+  /* шапка: фиксированный левый отступ и перенос строки, чтобы логотип не залезал за край экрана */
+  .header .container { padding-left: 16px; padding-right: 16px; }
+  .header__inner { flex-wrap: wrap; gap: 8px 14px; }
+  .header .nav { gap: 8px; }
+
+  /* оливковая карточка ученика: пустой слот штампа компактный, карточка не растягивается по высоте */
+  .pupil-head__photo { margin-top: 10px; }
+  .pupil-photo { width: 64px; height: 80px; }
+  .pupil-photo__ph { font-size: 0.6rem; padding: 2px 3px; }
+
+  /* «2. Пальчиковая гимнастика»: кнопка «Выполнено» переносится на новую строку под текст */
+  #hwPanel2 .fbook__item { flex-wrap: wrap; }
+  #hwPanel2 .fbook__text { flex: 1 1 100%; }
+  #hwPanel2 .fbook__done { margin: 6px 0 0 52px; }
+
+  /* «5. Звук» (Автоматизация): крупные кнопки отметки на всю ширину карточки */
+  #hwPanel6 .l8-mark { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
+  #hwPanel6 .l8-mark__state { grid-column: 1 / -1; }
+  #hwPanel6 .l8-mark__btn { width: 100%; padding: 10px 12px; font-size: 0.92rem; }
+}
+@media (max-width: 430px) {
+  #hwPanel2 .fbook__done { margin: 6px 0 0 44px; }
+}
