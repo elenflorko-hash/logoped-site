@@ -46,10 +46,6 @@
   .hero { padding: 48px 0 64px; }
   .section__head { margin-bottom: 36px; }
 
-  .marquee__sleigh { width: 92px; }
-  .marquee__unit { font-size: 0.88rem; gap: 14px; }
-
-
   .services__grid { grid-template-columns: 1fr; }
   .prices__grid { grid-template-columns: 1fr; max-width: none; }
   .footer__inner { flex-direction: column; }

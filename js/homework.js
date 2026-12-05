@@ -13,13 +13,25 @@ const HW_CALENDAR = [
     date: "2026-12-02",
     title: "Текущее задание",
     current: true,
-    summary: "Речевой выдох «Плавный ветерок» (игра «Звёздная дорожка»), пальчиковая гимнастика, фонематический слух [С/З/Ш], когнитивные игры, артикуляционная гимнастика, автоматизация [С]/[З] (лист № 2), лексическая тема «Зимующие птицы»."
+    summary: "Речевой выдох «Плавный ветерок» (игра «Звёздная дорожка»), пальчиковая гимнастика, фонематический слух [С/З/Ш], когнитивные игры, артикуляционная гимнастика, автоматизация [С] (игра «Насос-шарик» + Занятие 9 с отметками) и [З] (Занятие 4 с отметками + лист № 2), лексическая тема «Зимующие птицы»."
   }
 ];
 
 (function () {
   const STORAGE_KEY = "florko_pupil_code";
   const BLOCK_COUNT = 7;
+
+  const ADMIN_CODE = "ELENA2026";
+  const ADMIN_PUPIL = {
+    name: "Елена (логопед)",
+    goal: "Тестовый режим: вкладка \u00ABПоймай звук\u00BB разблокирована",
+    photoUrl: "",
+    avatarIcon: "star",
+    hwDate: "2026-12-05",
+    hwGiven: true
+  };
+  let ADMIN_PARAM = false;
+  try { ADMIN_PARAM = new URLSearchParams(window.location.search).get("admin") === "1"; } catch (e) {}
 
   const gateView = document.getElementById("gateView");
   const cabinetView = document.getElementById("cabinetView");
@@ -39,6 +51,7 @@ const HW_CALENDAR = [
   const progressLabel = document.getElementById("progressLabel");
   const progressFill = document.getElementById("progressFill");
   const headProgress = document.querySelector(".pupil-head__progress");
+  const pupilHead = document.querySelector(".pupil-head");
   const doneButtons = [1, 2, 3, 4, 5, 6, 7].map(function (n) { return document.getElementById("hwDone" + n); });
   const tabButtons = Array.prototype.slice.call(document.querySelectorAll("#hwNav .hw-tab"));
   const panels = [1, 2, 3, 4, 5, 6, 7].map(function (n) { return document.getElementById("hwPanel" + n); });
@@ -53,10 +66,38 @@ const HW_CALENDAR = [
   function findPupil(code) {
     const key = normalize(code);
     if (!key) return null;
+    if (key === ADMIN_CODE) return ADMIN_PUPIL;
     for (const saved in PUPILS) {
       if (normalize(saved) === key) return PUPILS[saved];
     }
     return null;
+  }
+
+  function phonAdmin() {
+    return ADMIN_PARAM || normalize(currentCode) === ADMIN_CODE;
+  }
+
+  function applyPhonLock() {
+    const phonTab = document.querySelector("#hwPanel3 .hw-subtab[data-zone=\"phon\"]");
+    if (!phonTab) return;
+    const locked = !phonAdmin();
+    phonTab.classList.toggle("is-locked", locked);
+    phonTab.setAttribute("aria-disabled", locked ? "true" : "false");
+    if (locked) {
+      const attnTab = document.querySelector("#hwPanel3 .hw-subtab[data-zone=\"attn\"]");
+      const attnZone = document.getElementById("attnZone");
+      const phonZone = document.getElementById("phonZone");
+      if (attnZone && phonZone && !phonZone.hidden) {
+        phonZone.hidden = true;
+        attnZone.hidden = false;
+        if (attnTab) {
+          attnTab.classList.add("is-active");
+          attnTab.setAttribute("aria-selected", "true");
+        }
+        phonTab.classList.remove("is-active");
+        phonTab.setAttribute("aria-selected", "false");
+      }
+    }
   }
 
   function progressKey() {
@@ -76,8 +117,10 @@ const HW_CALENDAR = [
 
   function updateProgressUI() {
     const done = doneButtons.filter(function (btn) { return btn && btn.getAttribute("aria-pressed") === "true"; }).length;
-    progressLabel.textContent = "Выполнено: " + done + " из " + BLOCK_COUNT + " блоков";
-    progressFill.style.width = Math.round((done / BLOCK_COUNT) * 100) + "%";
+    const label = "Выполнено: " + done + " из " + BLOCK_COUNT + " блоков";
+    const pct = Math.round((done / BLOCK_COUNT) * 100) + "%";
+    if (progressLabel) progressLabel.textContent = label;
+    if (progressFill) progressFill.style.width = pct;
   }
 
   const BLOCK_SHORT_NAMES = ["Выдох", "Пальчиковая", "Слух", "Когнитивка", "Артикуляция", "Звук", "Лексика"];
@@ -186,6 +229,24 @@ const HW_CALENDAR = [
   Array.prototype.slice.call(document.querySelectorAll("[data-goto]")).forEach(function (btn) {
     btn.addEventListener("click", function () { showTab(Number(btn.getAttribute("data-goto"))); });
   });
+
+  const zTabs = Array.prototype.slice.call(document.querySelectorAll("[data-ztab]"));
+  if (zTabs.length) {
+    zTabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        const key = tab.getAttribute("data-ztab");
+        zTabs.forEach(function (t) {
+          const on = t === tab;
+          t.classList.toggle("is-active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        const blockC = document.getElementById("zBlockC");
+        const blockZ = document.getElementById("zBlockZ");
+        if (blockC) blockC.hidden = key !== "c";
+        if (blockZ) blockZ.hidden = key !== "z";
+      });
+    });
+  }
 
   const ROCKET_SVG = '<svg viewBox="0 0 96 96" aria-hidden="true">' +
     '<defs>' +
@@ -360,6 +421,8 @@ const HW_CALENDAR = [
 
   function showDiary() {
     saveView("diary");
+    setShown(navPupilLink, false);
+    setShown(pupilHead, true);
     setShown(hwDiary, true);
     setShown(hwBackToDiary, false);
     setShown(hwNav, false);
@@ -369,11 +432,12 @@ const HW_CALENDAR = [
 
   function showTasks() {
     saveView("tasks");
+    setShown(navPupilLink, false);
+    setShown(pupilHead, false);
     setShown(hwDiary, false);
     setShown(hwBackToDiary, true);
     setShown(hwNav, true);
     setShown(hwContent, true);
-    setShown(headProgress, true);
   }
 
   if (hwBackToDiary) {
@@ -399,43 +463,55 @@ const HW_CALENDAR = [
       if (window.HW_GAMES) window.HW_GAMES.onOpen(currentCode);
       if (window.FINGERS_HW) window.FINGERS_HW.onOpen(currentCode);
     } else {
+      setShown(navPupilLink, false);
+      setShown(pupilHead, false);
       setShown(hwDiary, false);
       setShown(hwBackToDiary, false);
       setShown(hwNav, false);
       setShown(hwContent, false);
       setShown(headProgress, false);
-    }
+      }
   }
 
   function openCabinet(code, restoreView) {
     const pupil = findPupil(code);
     if (!pupil) return false;
     currentCode = normalize(code);
+    applyPhonLock();
     renderCabinet(pupil, !!restoreView);
     gateView.hidden = true;
     cabinetView.hidden = false;
+    setShown(logoutBtn, true);
     if (homeworkSection) homeworkSection.classList.add("hw-has-cabinet");
     document.body.classList.add("hw-has-cabinet");
     if (navPupilLink) {
       navPupilLink.classList.add("is-active");
       navPupilLink.setAttribute("aria-current", "page");
     }
-    try { localStorage.setItem(STORAGE_KEY, currentCode); } catch (e) {}
+    if (!ADMIN_PARAM) {
+      try { localStorage.setItem(STORAGE_KEY, currentCode); } catch (e) {}
+    }
     return true;
   }
 
   function closeCabinet() {
-    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    try {
+      if (localStorage.getItem(STORAGE_KEY) === currentCode) localStorage.removeItem(STORAGE_KEY);
+    } catch (e) {}
     try { sessionStorage.removeItem(viewKey()); sessionStorage.removeItem(tabKey()); } catch (e) {}
     if (window.HW_GAMES) window.HW_GAMES.onClose();
     if (window.FINGERS_HW) window.FINGERS_HW.onClose();
     cabinetView.hidden = true;
     gateView.hidden = false;
+    setShown(logoutBtn, false);
+    setShown(hwBackToDiary, false);
+    setShown(navPupilLink, true);
     if (homeworkSection) homeworkSection.classList.remove("hw-has-cabinet");
     document.body.classList.remove("hw-has-cabinet");
     loginError.hidden = true;
     codeInput.value = "";
     currentCode = "";
+    applyPhonLock();
     if (navPupilLink) {
       navPupilLink.classList.remove("is-active");
       navPupilLink.removeAttribute("aria-current");
@@ -453,7 +529,12 @@ const HW_CALENDAR = [
 
   logoutBtn.addEventListener("click", closeCabinet);
 
-  let saved = "";
-  try { saved = localStorage.getItem(STORAGE_KEY) || ""; } catch (e) {}
-  if (saved) openCabinet(saved, true);
+  applyPhonLock();
+  if (ADMIN_PARAM) {
+    openCabinet(ADMIN_CODE, false);
+  } else {
+    let saved = "";
+    try { saved = localStorage.getItem(STORAGE_KEY) || ""; } catch (e) {}
+    if (saved) openCabinet(saved, true);
+  }
 })();

@@ -19,14 +19,17 @@
   var nextBtn = document.getElementById("attnNext");
   var againBtn = document.getElementById("attnAgain");
   var emojiEl = document.getElementById("attnEmoji");
-  var imgEl = document.getElementById("attnImg");
   var titleEl = document.getElementById("attnTitle");
   var countEl = document.getElementById("attnCount");
-  var IMG = window.ATTN_IMG || {};
+  var stopBtn = document.getElementById("attnStop");
+  var hud = document.getElementById("attnHud");
+  var heardEl = document.getElementById("attnHeard");
+  var dial = document.getElementById("attnDial");
 
   var DURATION = 300;
   var audio = new Audio();
   audio.preload = "auto";
+  audio.addEventListener("ended", function () { playBox.classList.add("is-paused"); });
 
   var order = [], idx = 0, count = 0, left = DURATION;
   var timerId = null, running = false, revealed = false, revealTimer = null;
@@ -52,9 +55,7 @@
     if (!order.length) return;
     if (idx >= order.length) idx = 0;
     audio.src = "assets/sounds/attn/" + order[idx].f;
-    if (imgEl) imgEl.removeAttribute("src");
-    var nxt = IMG[order[(idx + 1) % order.length].f];
-    if (nxt) { var pre = new Image(); pre.src = nxt; }
+    playBox.classList.remove("is-paused");
     safePlay();
   }
 
@@ -85,7 +86,7 @@
     endBox.hidden = true;
     revealBox.hidden = true;
     playBox.hidden = false;
-    timerBox.hidden = false;
+    if (hud) hud.hidden = false;
   }
 
   function startGame() {
@@ -93,6 +94,7 @@
     if (!S.length) return;
     order = shuffle(S.slice());
     idx = 0; count = 0; left = DURATION; running = true; revealed = false;
+    if (heardEl) heardEl.textContent = "0";
     if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
     resetToPlay();
     renderTime();
@@ -122,7 +124,7 @@
     audio.pause();
     playBox.hidden = true;
     revealBox.hidden = true;
-    timerBox.hidden = true;
+    if (hud) hud.hidden = true;
     countEl.textContent = String(count);
     endBox.hidden = false;
     burst();
@@ -133,18 +135,10 @@
     revealed = true;
     count++;
     var it = order[idx];
-    var src = IMG[it.f];
-    if (imgEl && src) {
-      imgEl.src = src;
-      imgEl.alt = it.t;
-      imgEl.hidden = false;
-      emojiEl.hidden = true;
-    } else {
-      emojiEl.innerHTML = window.ICON ? window.ICON.get("volume", { color: "#5c634d" }) : "";
-      emojiEl.hidden = false;
-      if (imgEl) imgEl.hidden = true;
-    }
+    emojiEl.textContent = it.e || "";
+    emojiEl.hidden = false;
     titleEl.textContent = it.t;
+    if (heardEl) heardEl.textContent = String(count);
     audio.pause();
     playBox.hidden = true;
     revealBox.hidden = false;
@@ -161,11 +155,21 @@
 
   function onReplay() {
     if (!running || revealed) return;
-    if (audio.src) { audio.currentTime = 0; safePlay(); }
+    if (audio.src) {
+      playBox.classList.remove("is-paused");
+      audio.currentTime = 0;
+      safePlay();
+    }
+  }
+
+  function onStop() {
+    if (!audio.paused) audio.pause();
+    playBox.classList.add("is-paused");
   }
 
   subtabs.forEach(function (btn) {
     btn.addEventListener("click", function () {
+      if (btn.classList.contains("is-locked")) return;
       var zone = btn.getAttribute("data-zone");
       subtabs.forEach(function (b) {
         var on = b === btn;
@@ -177,6 +181,7 @@
       if (attnZone.hidden) {
         if (running && !audio.paused) audio.pause();
       } else if (running && audio.paused && !revealed) {
+        playBox.classList.remove("is-paused");
         safePlay();
       }
     });
@@ -186,6 +191,8 @@
   againBtn.addEventListener("click", startGame);
   replayBtn.addEventListener("click", onReplay);
   nextBtn.addEventListener("click", onNext);
+  if (stopBtn) stopBtn.addEventListener("click", onStop);
+  if (dial) dial.addEventListener("click", onReplay);
 
   if (window.ATTN_SOUNDS) {
     var pre = document.createElement("link");

@@ -83,10 +83,22 @@ h1 svg, h2 svg, h3 svg { width: 18px; height: 18px; max-width: 18px; max-height:
 .nav { display: flex; align-items: center; gap: 18px; }
 .nav > a:not(.btn) { font-size: 0.9rem; font-weight: 500; color: var(--ink-soft); transition: color 0.2s ease; white-space: nowrap; }
 .nav > a:not(.btn):hover { color: var(--olive-dark); }
-.nav .nav-pill { border: 1px solid #6b705c; border-radius: 999px; padding: 6px 14px; }
+.nav .nav-pill { border: 1px solid var(--olive); border-radius: 999px; padding: 6px 14px; }
 /* Одинаковая высота всех элементов шапки: три пилюли + залитая CTA */
 .nav .nav-pill, .nav .navmenu__btn, .nav .share-btn, .nav .btn--small { line-height: 1.5; }
 .nav .btn--small { padding: 6px 18px; border-width: 1px; }
+
+/* Кабинет ученика: возврат в дневник и выход */
+.nav .nav-diary, .nav .nav-logout {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1px solid var(--olive); border-radius: 999px; padding: 6px 14px;
+  background: transparent; font-family: inherit; font-size: 0.9rem; font-weight: 500; line-height: 1.5;
+  color: var(--ink-soft); white-space: nowrap; cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.nav .nav-diary:hover { background: #fff; border-color: var(--olive); color: var(--olive-dark); }
+.nav .nav-logout:hover { border-color: #c24f37; background: #fff; color: #a4543f; }
+.nav .nav-diary[hidden], .nav .nav-logout[hidden] { display: none !important; }
 
 /* Навигация «Разделы»: кнопка с текущим разделом + выпадающий лист */
 .navmenu { position: relative; }
@@ -94,7 +106,7 @@ h1 svg, h2 svg, h3 svg { width: 18px; height: 18px; max-width: 18px; max-height:
   display: inline-flex; align-items: center; gap: 6px;
   font-family: inherit; font-size: 0.9rem; font-weight: 500;
   color: var(--ink-soft); background: transparent;
-  border: 1px solid #6b705c; border-radius: 999px;
+  border: 1px solid var(--olive); border-radius: 999px;
   cursor: pointer; padding: 6px 14px; white-space: nowrap;
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
@@ -273,47 +285,6 @@ h1 svg, h2 svg, h3 svg { width: 18px; height: 18px; max-width: 18px; max-height:
 }
 
 /* ============ Новогодний декор ============ */
-
-/* Бегущая строка: Санта с оленем + сообщение о сессии */
-.marquee {
-  background: #bf3b2e;
-  color: #efe6d2;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(44, 42, 36, 0.12);
-}
-.marquee__track {
-  display: flex;
-  width: max-content;
-  animation: marquee-run 30s linear infinite;
-}
-.marquee__unit {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 9px 36px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-}
-.marquee__sleigh {
-  width: 128px;
-  height: auto;
-  flex-shrink: 0;
-  animation: sleigh-bob 1.2s ease-in-out infinite;
-}
-@keyframes marquee-run {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
-}
-@keyframes sleigh-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee__track { animation: none; }
-  .marquee__sleigh { animation: none; }
-}
 
 .section, #hero { position: relative; overflow: hidden; }
 
