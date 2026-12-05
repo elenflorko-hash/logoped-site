@@ -133,15 +133,21 @@ const ANALYTICS_API_URL = 'https://script.google.com/macros/s/AKfycbyTt6DZgfzShD
   // Прогресс ученика (от homework.html при изменении отметок ДЗ)
   function trackProgress(data) {
     if (isAdmin || isOwner() || !data) return;
+    const done = typeof data.done === "number" ? data.done : "";
+    const total = typeof data.total === "number" ? data.total : "";
     record({
       type: "progress",
       page: "Кабинет ученика",
       source: source(),
+      code: data.code || pupilCode(),
       student: data.student || "",
       hwDate: data.hwDate || "",
+      assignmentId: data.assignmentId || data.hwDate || "",
+      done: done,
+      total: total,
       count: data.count || "",
-      blocks: data.blocks || "",
-      code: pupilCode()
+      percent: data.percent || "",
+      blocks: data.blocks || ""
     });
   }
 
@@ -162,7 +168,8 @@ const ANALYTICS_API_URL = 'https://script.google.com/macros/s/AKfycbyTt6DZgfzShD
           const merged = [];
           cloud.concat(local).forEach(function (ev) {
             const key = (ev.t || "") + "|" + (ev.vid || "") + "|" + (ev.type || "") + "|" +
-                        (ev.action || ev.label || "") + "|" + (ev.student || "") + "|" + (ev.count || "");
+                        (ev.action || ev.label || "") + "|" + (ev.code || "") + "|" + (ev.student || "") + "|" +
+                        (ev.assignmentId || ev.hwDate || "") + "|" + (ev.count || "");
             if (!seen[key]) { seen[key] = 1; merged.push(ev); }
           });
           callback(merged, "cloud+local");
