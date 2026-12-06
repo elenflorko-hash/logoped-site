@@ -83,7 +83,7 @@
   ];
 
   var LWORDS = ["наступил", "синица", "лопата", "гулять", "льдинку", "ель", "льёт", "сладкий", "любят", "читать"];
-  var QUIZ = [["_ом", "Д"], ["_очка", "Т"], ["_ачка", "Д"], ["у_очка", "Д"], ["_рава", "Т"], ["_рова", "Д"], ["пло_ы", "Д"], ["во_а", "Д"], ["ва_а", "Т"], ["дож_ь", "Д"], ["те_радь", "Т"]];
+  var QUIZ = [["холо_", "Д"], ["лес_ница", "Т"], ["_рова", "Д"], ["дру_", "Д"], ["час_ы", "Т"], ["во_а", "Д"], ["ва_а", "Т"], ["дож_ь", "Д"], ["те_радь", "Т"]];
   var TEXT1 = "У дома растёт высокая ель. На улице льёт дождь. Юра и Таня сидят дома. Они пьют сладкий чай с мёдом. У Тани есть тетрадь. Дети любят читать сказки.";
   var TEXT2 = "Наступила холодная ночь. Тихий лес укрыт пушистым снегом. В чаще спит медведь. На ветках ёлки горят снегири. У окна растёт герань. Дети лепят снежки и строят ледяную крепость.";
   /* Стихи для автоматизации звука [Л] (стр. 53): читаем выразительно, [Л] подсвечено. */
@@ -124,8 +124,8 @@
     return h + "</div>";
   }
   var LPHR = ["кислая слива", "белый лёд", "белая лента", "светлая лодка", "смелый лев", "весёлый денёк"];
-  var FILL_OE = [["щ_тка", "ё"], ["меш_к", "о"], ["девч_нка", "о"], ["ж_лудь", "ё"], ["ш_колад", "о"], ["зайч_нок", "о"], ["ч_рный", "ё"], ["св_кла", "ё"], ["кл_н", "ё"], ["пол_т", "ё"], ["уш_л", "о"], ["ещ_", "ё"], ["вар_ный", "ё"], ["ш_рстка", "ё"]];
-  var FILL_Y = [["пл_е", "ь"], ["гор_ко", "ь"], ["Соф_я", "ь"], ["Ол_га", "ь"], ["ден_ги", "ь"], ["руж_ё", "ь"], ["помощ_", "ь"], ["сентябр_", "ь"], ["печ_ка", "-"], ["яблон_ка", "-"], ["доч_ка", "-"], ["Ил_я", "-"]];
+  var FILL_OE = [["щ_тка", "ё"], ["меш_к", "о"], ["девч_нка", "о"], ["ж_лудь", "ё"], ["ш_колад", "о"], ["зайч_нок", "о"], ["ч_рный", "ё"], ["св_кла", "ё"], ["кл_н", "ё"], ["пол_т", "ё"], ["уш_л", "ё"], ["ещ_", "ё"], ["вар_ный", "ё"], ["ш_рох", "о"]];
+  var FILL_Y = [["медвед_", "ь"], ["гор_ко", "ь"], ["Соф_я", "ь"], ["Ол_га", "ь"], ["ден_ги", "ь"], ["руж_ё", "ь"], ["помощ_", "ь"], ["сентябр_", "ь"], ["печ_ка", "-"], ["яблон_ка", "-"], ["доч_ка", "-"], ["Ил_я", "ь"]];
 
 
 
@@ -459,7 +459,7 @@
       '<div class="semen-card"><h4>' + pic("soft") + ' Мягкий знак Ь</h4>' +
       '<p class="semen-note">Нажми «Ь», если он нужен в слове, или «—», если не нужен.</p>' +
       '<div class="semen-notebook semen-quiz" id="semenFillY"></div><div class="semen-acts"><button type="button" class="semen-mini" data-yreset="1">Заново</button><span class="semen-minicnt" id="semenYcnt"></span></div></div>' +
-      '<div class="semen-card"><h4>Мини-тренажёр «Вставь Д или Т»</h4><p class="semen-note">Д — гордо звенит (дз-з), Т — коротко стучит. Выбери нужную букву.</p><div class="semen-notebook semen-quiz" id="semenQuiz"></div>' +
+      '<div class="semen-card"><h4>Д-Т</h4><p class="semen-note">Д — гордо звенит (дз-з), Т — коротко стучит. Выбери нужную букву.</p><div class="semen-notebook semen-quiz" id="semenQuiz"></div>' +
       '<div class="semen-acts"><button type="button" class="semen-mini" data-quizreset="1">Заново</button><span class="semen-minicnt" id="semenQcnt"></span></div></div></section>';
 
     html += '<section class="semen-panel" data-spanel="text"' + (curStab === "text" ? "" : " hidden") + '>' + blockHead(4) +
@@ -604,7 +604,12 @@
     var h = '<div class="semen-qcols">', i;
     for (i = 0; i < QUIZ.length; i++) {
       var right = state.track["q" + i] === "right";
-      h += '<span class="semen-qitem"><span class="semen-quiz__w' + (right ? " is-right" : "") + '" data-qw="' + i + '">' + esc(QUIZ[i][0]).split("_").join('<span class="semen-blank"></span>') + "</span>" +
+      var parts = esc(QUIZ[i][0]).split("_"), w = "", j;
+      for (j = 0; j < parts.length; j++) {
+        if (j) w += right ? esc(QUIZ[i][1].toLowerCase()) : '<span class="semen-blank"></span>';
+        w += parts[j];
+      }
+      h += '<span class="semen-qitem"><span class="semen-quiz__w' + (right ? " is-right" : "") + '" data-qw="' + i + '">' + w + "</span>" +
         '<button type="button" class="semen-quiz__b" data-q="' + i + '" data-b="Д">Д</button>' +
         '<button type="button" class="semen-quiz__b" data-q="' + i + '" data-b="Т">Т</button></span>';
     }
@@ -1407,8 +1412,10 @@
         var wEl = root.querySelector('[data-qw="' + qi + '"]');
         if (letter === QUIZ[qi][1]) {
           state.track["q" + qi] = "right";
-          if (wEl) { wEl.classList.add("is-right"); wEl.classList.remove("is-wrong"); }
-        } else if (wEl) {
+          saveTrack(); renderQuiz(); updateQcnt();
+          return;
+        }
+        if (wEl) {
           wEl.classList.add("is-wrong");
           window.setTimeout(function () { wEl.classList.remove("is-wrong"); }, 600);
         }
