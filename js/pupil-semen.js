@@ -314,8 +314,8 @@
       ".semen-note--gap{margin-top:18px;padding-top:14px;border-top:1px dashed #e0d6bc}" +
       ".semen-subtabs{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}" +
       ".semen-diary{border:1.5px dashed #d8c9a3;border-radius:16px;padding:14px 16px;background:#fffdf5}" +
-      ".semen-rules{margin:10px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}" +
-      ".semen-rules li{display:flex;gap:10px;align-items:flex-start;padding:6px 2px;font-size:.95rem;color:#4a3c22;line-height:1.45}" +
+      ".semen-rules{margin:10px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}" +
+      ".semen-rules li{display:flex;gap:10px;align-items:flex-start;padding:2px 2px;font-size:.95rem;color:#4a3c22;line-height:1.3}" +
       ".semen-rules li::before{content:'';flex:none;width:9px;height:9px;margin-top:5px;border-radius:50%;background:#3f6d4e}" +
       ".semen-rules li b{color:#28513a}" +
       ".semen-grid{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0}" +
