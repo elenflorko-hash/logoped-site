@@ -789,35 +789,45 @@ window.HW_GAMES = (function () {
           var len = Math.floor(sctx.sampleRate * 2);
           var buf = sctx.createBuffer(1, len, sctx.sampleRate);
           var d = buf.getChannelData(0);
-          for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+          var b = 0;
+          for (var i = 0; i < len; i++) {
+            b = (b + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+            d[i] = b * 3.2 + (Math.random() * 2 - 1) * 0.05;
+          }
           var src = sctx.createBufferSource();
           src.buffer = buf;
           src.loop = true;
           var bp = sctx.createBiquadFilter();
           bp.type = "bandpass";
-          bp.frequency.value = 2000;
-          bp.Q.value = 0.5;
+          bp.frequency.value = 900;
+          bp.Q.value = 0.8;
+          var air = sctx.createBiquadFilter();
+          air.type = "lowpass";
+          air.frequency.value = 1700;
           src.connect(bp);
-          bp.connect(gain);
+          bp.connect(air);
+          air.connect(gain);
           src.start();
         } else {
-          var osc = sctx.createOscillator();
-          osc.type = "triangle";
-          osc.frequency.value = 300;
-          var lfo = sctx.createOscillator();
-          lfo.frequency.value = 85;
-          var lfoG = sctx.createGain();
-          lfoG.gain.value = 26;
-          lfo.connect(lfoG);
-          lfoG.connect(osc.frequency);
-          var lp = sctx.createBiquadFilter();
-          lp.type = "lowpass";
-          lp.frequency.value = 420;
-          lp.Q.value = 0.7;
-          osc.connect(lp);
-          lp.connect(gain);
-          osc.start();
-          lfo.start();
+          /* Комарик з-з-з-з: тонкий sawtooth ~570 Гц с плавным дрейфом высоты
+             полёта, пропущенный через полосовой фильтр — узнаваемое жужжание. */
+          var mosc = sctx.createOscillator();
+          mosc.type = "sawtooth";
+          mosc.frequency.value = 570;
+          var mfly = sctx.createOscillator();
+          mfly.frequency.value = 0.4;
+          var mflyG = sctx.createGain();
+          mflyG.gain.value = 25;
+          mfly.connect(mflyG);
+          mflyG.connect(mosc.frequency);
+          var mbp = sctx.createBiquadFilter();
+          mbp.type = "bandpass";
+          mbp.frequency.value = 1100;
+          mbp.Q.value = 3.5;
+          mosc.connect(mbp);
+          mbp.connect(gain);
+          mosc.start();
+          mfly.start();
         }
         g.gain = gain;
       } catch (e) {}
@@ -828,7 +838,7 @@ window.HW_GAMES = (function () {
       pgEnsureNodes(g);
       if (!g.gain || !sctx) return;
       if (sctx.state === "suspended") sctx.resume();
-      var top = g.cfg.sound === "hiss" ? 0.12 : 0.15;
+      var top = g.cfg.sound === "hiss" ? 0.12 : 0.09;
       g.gain.gain.cancelScheduledValues(sctx.currentTime);
       g.gain.gain.setTargetAtTime(top, sctx.currentTime, 0.09);
     }
@@ -1125,6 +1135,7 @@ window.HW_GAMES = (function () {
       var onScore = opts.onScore || function () {};
       function attnImg(f) { return (window.ATTN_IMG || {})[f] || ""; }
       var audio = new Audio(); audio.preload = "auto";
+      var stopGen = 0;
       var round = 0, score = 0, seq = [], tray = [], placed = [null, null, null, null], listened = false, busy = false;
 
       host.innerHTML =
@@ -1232,11 +1243,12 @@ window.HW_GAMES = (function () {
         doneBtn.hidden = !(listened && filledCount() === SLOTS);
       }
       function playOne(it, cb) {
-        var doneFlag = false;
+        var doneFlag = false, g = stopGen;
         function fin() {
           if (doneFlag) return;
           doneFlag = true;
           audio.removeEventListener("ended", fin);
+          if (g !== stopGen) return;
           cb();
         }
         audio.addEventListener("ended", fin);
@@ -1252,10 +1264,12 @@ window.HW_GAMES = (function () {
       function playSeq() {
         if (busy) return;
         busy = true;
+        var g = stopGen;
         playBtn.disabled = true;
         replayBtn.disabled = true;
         var i = 0;
         function step() {
+          if (g !== stopGen) return;
           for (var q = 0; q < SLOTS; q++) highlightSlot(q, false);
           if (i >= SLOTS) {
             busy = false;
@@ -1398,6 +1412,7 @@ window.HW_GAMES = (function () {
         }
       }
       function pause() {
+        stopGen++;
         try { audio.pause(); } catch (e) {}
         for (var q = 0; q < SLOTS; q++) highlightSlot(q, false);
         busy = false;
