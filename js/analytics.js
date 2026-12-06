@@ -20,6 +20,20 @@ const ANALYTICS_API_URL = 'https://script.google.com/macros/s/AKfycbyTt6DZgfzShD
   const CODE_KEY = "florko_pupil_code";
   const MAX_EVENTS = 3000;
 
+  // Единый код входа Семёна Заграй: старые варианты кода пишутся в облако им
+  const PUPIL_CODE_BIND = {
+    "СЕМЕН": "СЕМЕН ЗАГРАЙ",
+    "СЕМЁН": "СЕМЕН ЗАГРАЙ",
+    "СЁМЕН": "СЕМЕН ЗАГРАЙ",
+    "СЕМЁН ЗАГРАЙ": "СЕМЕН ЗАГРАЙ",
+    "СЕМЕН ЗАГРАЙ": "СЕМЕН ЗАГРАЙ"
+  };
+
+  function bindPupilCode(code) {
+    const key = String(code || "").trim().replace(/\s+/g, " ").toUpperCase();
+    return PUPIL_CODE_BIND[key] || "";
+  }
+
   function storeGet(key) {
     try { return localStorage.getItem(key) || ""; } catch (e) { return ""; }
   }
@@ -46,7 +60,8 @@ const ANALYTICS_API_URL = 'https://script.google.com/macros/s/AKfycbyTt6DZgfzShD
   }
 
   function pupilCode() {
-    return storeGet(CODE_KEY);
+    const raw = storeGet(CODE_KEY);
+    return bindPupilCode(raw) || raw;
   }
 
   function source() {
@@ -139,7 +154,7 @@ const ANALYTICS_API_URL = 'https://script.google.com/macros/s/AKfycbyTt6DZgfzShD
       type: "progress",
       page: "Кабинет ученика",
       source: source(),
-      code: data.code || pupilCode(),
+      code: bindPupilCode(data.code) || data.code || pupilCode(),
       student: data.student || "",
       hwDate: data.hwDate || "",
       assignmentId: data.assignmentId || data.hwDate || "",

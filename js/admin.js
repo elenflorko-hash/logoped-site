@@ -31,7 +31,13 @@ const MASTER_PASSWORD = "ELENA2026";
 
   const PUPIL_CFG = {
     "АМИР": { total: 7, blocks: AMIR_BLOCKS, icon: "rocket" },
-    "СЕМЕН": { total: 5, blocks: SEMEN_BLOCKS, icon: "saturn" }
+    "СЕМЕН ЗАГРАЙ": {
+      total: 5, blocks: SEMEN_BLOCKS, icon: "saturn",
+      // Старый код в общей базе (js/pupils-data.js) и прошлых облачных событиях
+      hwKey: "СЕМЕН",
+      evAliases: ["СЕМЕН", "СЕМЁН", "СЁМЕН"],
+      nameKeys: ["СЕМЁН ЗАГРАЙ", "СЕМЕН ЗАГРАЙ"]
+    }
   };
 
   const loginView = document.getElementById("loginView");
@@ -211,6 +217,24 @@ const MASTER_PASSWORD = "ELENA2026";
     return map;
   }
 
+  // Самый свежий прогресс ученика среди всех его кодов/имён (включая старые)
+  function findProgressEvent(cloud, code, cfg, asg) {
+    const codes = [code].concat(cfg.evAliases || []);
+    const names = cfg.nameKeys || [];
+    let best = null;
+
+    function tryKey(k) {
+      const hit = cloud[k];
+      if (hit && (!best || hit.ts > best.ts)) best = hit;
+    }
+
+    codes.forEach(function (c) { tryKey(asg ? c + "|" + asg : c); });
+    names.forEach(function (n) { tryKey(asg ? n + "|" + asg : n); });
+    codes.forEach(function (c) { tryKey(c); });
+    names.forEach(function (n) { tryKey(n); });
+    return best;
+  }
+
   function parseDetails(s) {
     const out = {};
     String(s || "").split(";").forEach(function (p) {
@@ -332,8 +356,9 @@ const MASTER_PASSWORD = "ELENA2026";
     cabBtn.className = "btn btn--small2 prow__cabinet";
     cabBtn.textContent = "Кабинет →";
     cabBtn.addEventListener("click", function () {
-      try { localStorage.setItem(CODE_KEY, code); } catch (e) {}
-      window.open("homework.html?pupil=" + code + "&mode=teacher", "_blank");
+      const cabCode = cfg.hwKey || code;
+      try { localStorage.setItem(CODE_KEY, cabCode); } catch (e) {}
+      window.open("homework.html?pupil=" + encodeURIComponent(cabCode) + "&mode=teacher", "_blank");
     });
     right.appendChild(cabBtn);
     main.appendChild(right);
@@ -390,11 +415,11 @@ const MASTER_PASSWORD = "ELENA2026";
     wrap.innerHTML = "";
     const cloud = progressFromEvents(events);
     Object.keys(PUPIL_CFG).forEach(function (code) {
-      const pupil = (window.PUPILS_HW && window.PUPILS_HW[code]) || null;
-      if (!pupil) return;
       const cfg = PUPIL_CFG[code];
+      const pupil = (window.PUPILS_HW && (window.PUPILS_HW[code] || window.PUPILS_HW[cfg.hwKey])) || null;
+      if (!pupil) return;
       const asg = assignmentId(pupil);
-      const ev = cloud[code + "|" + asg] || cloud[code];
+      const ev = findProgressEvent(cloud, code, cfg, asg);
       wrap.appendChild(buildCard(code, pupil, cfg, ev));
     });
   }
