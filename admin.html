@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Панель управления — Елена Николаевна Флорко</title>
+  <title>Комната логопеда · Трофеи и аналитика учеников</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=7">
-  <link rel="stylesheet" href="css/admin.css?v=2">
+  <link rel="stylesheet" href="css/admin.css?v=4">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
 <body class="admin-body">
@@ -17,7 +17,7 @@
   <!-- Вход по мастер-паролю -->
   <div class="admin-login" id="loginView">
     <form class="admin-login__card" id="loginForm" novalidate>
-      <h1>Панель управления</h1>
+      <h1>Комната логопеда</h1>
       <p>Закрытый раздел для владельца сайта. Введите мастер-пароль.</p>
       <label for="masterPass">Мастер-пароль</label>
       <input type="password" id="masterPass" autocomplete="current-password" required>
@@ -30,67 +30,53 @@
   <!-- Панель -->
   <div class="admin-wrap" id="panelView" hidden>
     <header class="admin-head">
-      <h1>Панель управления и аналитика</h1>
+      <h1>Комната логопеда · Трофеи и аналитика учеников</h1>
       <span class="admin-badge" id="modeBadge">Локальный демо-режим</span>
       <span class="admin-head__spacer"></span>
-      <button type="button" class="btn btn--ghost" id="refreshBtn">↻ Обновить данные</button>
       <a class="btn btn--ghost" id="logoutBtn" href="homework.html">&larr; Вернуться на сайт</a>
     </header>
 
-    <!-- Блок 1. Статистика посетителей -->
+    <!-- Ученики: компактные строки с трофеями и раскрытием деталей -->
     <section class="admin-section">
-      <a class="admin-metrica-link" href="https://metrika.yandex.ru/" target="_blank" rel="noopener">Открыть полную Яндекс.Метрику ↗</a>
-      <h2>Блок 1. Статистика посетителей</h2>
-      <p class="admin-note">Ваши визиты (после ввода мастер-пароля) в статистику не попадают.</p>
-      <div class="admin-cards">
-        <div class="admin-card"><span class="admin-card__value" id="statToday">0</span><span class="admin-card__label">Посетителей сегодня</span></div>
-        <div class="admin-card"><span class="admin-card__value" id="stat7">0</span><span class="admin-card__label">За 7 дней</span></div>
-        <div class="admin-card"><span class="admin-card__value" id="stat30">0</span><span class="admin-card__label">За 30 дней</span></div>
-        <div class="admin-card"><span class="admin-card__value" id="statClicks">0</span><span class="admin-card__label">Кликов по кнопкам записи</span></div>
-      </div>
-      <div class="admin-table-wrap">
-        <table class="admin-table">
-          <thead>
-            <tr><th>Дата/время</th><th>Страница</th><th>Источник</th><th>Действие</th></tr>
-          </thead>
-          <tbody id="visitsBody"></tbody>
-        </table>
-      </div>
+      <h2>Ученики</h2>
+      <div class="pupil-cards" id="pupilCards"></div>
     </section>
 
-    <!-- Блок 2. Динамика и прогресс учеников -->
-    <section class="admin-section">
-      <h2>Блок 2. Динамика и прогресс учеников</h2>
-      <div class="admin-table-wrap">
-        <table class="admin-table">
-          <thead>
-            <tr><th>Ученик</th><th>Дата ДЗ</th><th>Прогресс</th><th>Выполненные блоки</th><th>Обновлено</th></tr>
-          </thead>
-          <tbody id="pupilsBody"></tbody>
-        </table>
+    <!-- Облачная синхронизация (компактно) -->
+    <p class="admin-syncbar">
+      <span class="admin-syncbar__status" id="syncStatus">● Облачная синхронизация с Google Таблицей активна</span>
+      <span class="admin-head__spacer"></span>
+      <button type="button" class="btn btn--ghost btn--small2" id="refreshBtn">↻ Обновить данные</button>
+    </p>
+
+    <!-- Статистика посетителей (свернута) -->
+    <details class="admin-spoiler">
+      <summary>Статистика посетителей сайта</summary>
+      <div class="admin-section admin-section--nested">
+        <a class="admin-metrica-link" href="https://metrika.yandex.ru/" target="_blank" rel="noopener">Открыть полную Яндекс.Метрику ↗</a>
+        <p class="admin-note">Ваши визиты (после ввода мастер-пароля) в статистику не попадают.</p>
+        <div class="admin-cards">
+          <div class="admin-card"><span class="admin-card__value" id="statToday">0</span><span class="admin-card__label">Посетителей сегодня</span></div>
+          <div class="admin-card"><span class="admin-card__value" id="stat7">0</span><span class="admin-card__label">За 7 дней</span></div>
+          <div class="admin-card"><span class="admin-card__value" id="stat30">0</span><span class="admin-card__label">За 30 дней</span></div>
+          <div class="admin-card"><span class="admin-card__value" id="statClicks">0</span><span class="admin-card__label">Кликов по кнопкам записи</span></div>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Дата/время</th><th>Страница</th><th>Источник</th><th>Действие</th></tr>
+            </thead>
+            <tbody id="visitsBody"></tbody>
+          </table>
+        </div>
       </div>
-    </section>
-
-    <!-- Облачная синхронизация (SCRIPT_URL) -->
-    <section class="admin-section admin-sync">
-      <h2>Облачная синхронизация (Google Apps Script)</h2>
-      <p class="admin-note">
-        Панель подключена к облачному хранилищу: <code id="apiUrlDisplay">не задан</code>
-      </p>
-      <p class="admin-note">
-        Трекер на сайте отправляет визиты, клики и прогресс учеников POST-запросом на этот адрес,
-        а панель подтягивает сводку GET-запросом (кнопка «↻ Обновить данные»).
-        Если сеть недоступна, панель показывает запасные локальные данные этого браузера.
-        Чтобы сменить адрес — отредактируйте константу <code>ANALYTICS_API_URL</code>
-        в самом начале файла <code>js/analytics.js</code>.
-      </p>
-    </section>
-
-    <p class="admin-foot">Панель скрыта с сайта: ссылок на admin.html в публичном меню нет. Открывайте её напрямую: florko-logoped.ru/admin.html</p>
+    </details>
   </div>
 
-  <script src="js/pupils-data.js?v=1"></script>
-  <script src="js/analytics.js?v=2"></script>
-  <script src="js/admin.js?v=3"></script>
+  <script src="js/pupil-semen.js?v=9"></script>
+  <script src="js/pupils-data.js?v=5"></script>
+  <script src="js/analytics.js?v=3"></script>
+  <script src="js/admin.js?v=7"></script>
+  <script src="js/scroll-keep.js?v=2"></script>
 </body>
 </html>

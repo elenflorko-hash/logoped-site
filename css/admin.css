@@ -311,6 +311,265 @@
   font-size: 12.5px;
 }
 
+/* ============ Компактная строка синхронизации ============ */
+.admin-syncbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 0 0 26px;
+  padding: 12px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.admin-syncbar__status {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--olive-dark);
+}
+
+/* ============ Свёрнутая статистика посетителей ============ */
+.admin-spoiler {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 26px;
+}
+
+.admin-spoiler > summary {
+  cursor: pointer;
+  padding: 18px 24px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--olive-dark);
+  list-style: revert;
+}
+
+.admin-section--nested {
+  border: none;
+  box-shadow: none;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+/* ============ Ученики: компактные строки ============ */
+.pupil-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prow {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(60, 55, 40, 0.05);
+  overflow: hidden;
+}
+
+.prow__main {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.05fr) minmax(280px, 1.75fr) auto;
+  align-items: center;
+  gap: 14px 22px;
+  padding: 13px 18px;
+}
+
+.prow__left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+.prow__avatar {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--olive) 0%, var(--olive-dark) 100%);
+  box-shadow: 0 3px 10px rgba(70, 84, 44, 0.25);
+}
+
+.prow__id { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.prow__namerow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.prow__namerow strong { font-size: 17px; color: var(--olive-dark); }
+
+.prow__code {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.prow__goal { color: var(--ink-soft); font-size: 12.5px; font-style: italic; line-height: 1.35; }
+
+.prow__mid { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
+
+.prow__prog {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 160px;
+  min-width: 150px;
+  max-width: 280px;
+}
+
+.prow__trophies { display: inline-flex; align-items: center; gap: 8px; }
+
+.pc-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pc-chip--ok { background: #e8f1e0; border: 1px solid #bcd6a8; color: #3f6b2a; }
+.pc-chip--try { background: #f7ecd6; border: 1px solid #e3cf9f; color: #8a6a22; }
+
+.prow__right { display: flex; align-items: center; gap: 10px; }
+
+.prow__expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+  border-top: 1px solid transparent;
+}
+
+.prow.is-open .prow__expand { grid-template-rows: 1fr; border-top-color: var(--line); }
+
+.prow__expand-in { overflow: hidden; min-height: 0; }
+
+.prow__expand-pad {
+  padding: 14px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--bg-alt);
+}
+
+.pcard__scale {
+  font-weight: 700;
+  font-size: 14.5px;
+  white-space: nowrap;
+  color: var(--olive-dark);
+}
+
+.pbar {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.pbar__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--khaki);
+  transition: width 0.3s ease;
+}
+
+.pbar__fill.is-full { background: var(--olive); }
+
+.pcard__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.ptag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.ptag.is-done {
+  background: var(--olive);
+  border-color: var(--olive-dark);
+  color: #fff;
+  font-weight: 600;
+}
+
+.pcard__stars { display: inline-flex; gap: 2px; }
+
+.trophy-star { font-size: 17px; }
+.trophy-star.is-dim { opacity: 0.18; filter: grayscale(1); }
+
+.pcard__stamp {
+  margin-left: auto;
+  padding: 4px 10px;
+  border: 2px solid var(--olive);
+  border-radius: 8px;
+  color: var(--olive-dark);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transform: rotate(-4deg);
+}
+
+.pcard__minis { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+
+.mini-trophy {
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: #faf3df;
+  border: 1px solid var(--khaki);
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b5624;
+}
+
+.pcard__plates { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.plate {
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.plate h5 { margin: 0 0 8px; font-size: 13.5px; }
+
+.plate ul { margin: 0; padding: 0; list-style: none; }
+.plate li { font-size: 12.5px; line-height: 1.5; }
+.plate li::before { content: "• "; }
+
+.plate__none { margin: 0; font-size: 12.5px; color: var(--ink-soft); font-style: italic; }
+
+.plate--ok {
+  background: #e8f1e0;
+  border: 1px solid #bcd6a8;
+}
+.plate--ok h5 { color: #3f6b2a; }
+
+.plate--try {
+  background: #f7ecd6;
+  border: 1px solid #e3cf9f;
+}
+.plate--try h5 { color: #8a6a22; }
+
+.pcard__updated { color: var(--ink-soft); font-size: 12px; }
+
+@media (max-width: 768px) {
+  .prow__main { grid-template-columns: 1fr; gap: 12px; padding: 14px 16px; }
+  .prow__prog { max-width: none; }
+  .prow__right { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .prow__right .btn { width: 100%; text-align: center; }
+  .prow__goal { font-size: 12px; }
+}
+
 @media (max-width: 640px) {
   .admin-metrica-link {
     position: static;
@@ -320,4 +579,5 @@
 
   .admin-section { padding: 16px; }
   .admin-card__value { font-size: 28px; }
+  .pcard__plates { grid-template-columns: 1fr; }
 }

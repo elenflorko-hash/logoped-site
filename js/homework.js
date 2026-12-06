@@ -32,6 +32,10 @@ const HW_CALENDAR = [
   };
   let ADMIN_PARAM = false;
   try { ADMIN_PARAM = new URLSearchParams(window.location.search).get("admin") === "1"; } catch (e) {}
+  let TEACHER_MODE = false;
+  try { TEACHER_MODE = new URLSearchParams(window.location.search).get("mode") === "teacher"; } catch (e) {}
+  let PUPIL_PARAM = "";
+  try { PUPIL_PARAM = (new URLSearchParams(window.location.search).get("pupil") || "").trim(); } catch (e) {}
 
   const gateView = document.getElementById("gateView");
   const cabinetView = document.getElementById("cabinetView");
@@ -84,9 +88,14 @@ const HW_CALENDAR = [
     return assignmentId(currentPupil || findPupil(currentCode));
   }
 
+  function isTestView() {
+    return TEACHER_MODE || currentCode === ADMIN_CODE;
+  }
+
   function progressKey() {
     if (!currentCode) return "";
-    return "florko_hw_progress_v2_" + currentCode + "_" + currentAssignmentId();
+    const base = "florko_hw_progress_v2_" + currentCode + "_" + currentAssignmentId();
+    return isTestView() ? "florko_test_" + base : base;
   }
 
   function loadProgress() {
@@ -105,39 +114,51 @@ const HW_CALENDAR = [
   }
 
   function updateProgressUI() {
-    const done = doneButtons.filter(function (btn) { return btn && btn.getAttribute("aria-pressed") === "true"; }).length;
-    const pct = Math.round((done / BLOCK_COUNT) * 100);
-    if (progressLabel) progressLabel.textContent = "Выполнено: " + done + " из " + BLOCK_COUNT + " блоков · " + pct + "%";
+    let done = 0;
+    doneButtons.forEach(function (btn, i) {
+      if (REST_BLOCKS[i]) return;
+      if (btn && btn.getAttribute("aria-pressed") === "true") done += 1;
+    });
+    const pct = ACTIVE_COUNT ? Math.round((done / ACTIVE_COUNT) * 100) : 0;
+    if (progressLabel) progressLabel.textContent = "Выполнено: " + done + " из " + ACTIVE_COUNT + " блоков · " + pct + "%";
     if (progressFill) progressFill.style.width = pct + "%";
   }
 
   const BLOCK_SHORT_NAMES = ["Выдох", "Пальчиковая", "Слух", "Когнитивка", "Артикуляция", "Звук", "Лексика"];
   // Порядок чипов прогресса = порядок верхних вкладок: Выдох, Пальчиковая, Слух,
   // Артикуляция, Звук, Лексика, Когнитивка (индексы блоков 1,2,3,5,6,7,4).
-  const BLOCK_DIARY_ORDER = [0, 1, 2, 4, 5, 6, 3];
+  // Блоки «Отдыхаем!» не участвуют в дневнике, прогрессе и отчётах.
+  const BLOCK_DIARY_ORDER = [0, 1, 2, 4, 5, 6, 3].filter(function (i) { return !REST_BLOCKS[i]; });
+  const ACTIVE_COUNT = BLOCK_DIARY_ORDER.length;
 
   function assignmentStatus(done) {
     if (done <= 0) return "Задание выдано";
-    if (done < BLOCK_COUNT) return "Начато";
+    if (done < ACTIVE_COUNT) return "Начато";
     return "Выполнено учеником";
   }
 
   function diaryAssignmentInfo() {
     if (!currentPupil || !currentPupil.hwGiven) return null;
+    if (ACTIVE_COUNT === 0) return null;
     const id = assignmentId(currentPupil);
     const date = /^\d{4}-\d{2}-\d{2}$/.test(id) ? id : currentPupil.hwDate || "";
-    const state = doneButtons.map(function (b) { return !!b && b.getAttribute("aria-pressed") === "true"; });
+    const state = BLOCK_DIARY_ORDER.map(function (i) {
+      const b = doneButtons[i];
+      return !!b && b.getAttribute("aria-pressed") === "true";
+    });
     const done = state.filter(Boolean).length;
-    const pct = Math.round((done / BLOCK_COUNT) * 100);
+    const pct = Math.round((done / ACTIVE_COUNT) * 100);
+    const summary = "Текущее задание на неделю: " + BLOCK_DIARY_ORDER.map(function (i) { return BLOCK_SHORT_NAMES[i].toLowerCase(); }).join(", ") + ".";
     return {
       date: date,
       assignmentId: id,
       title: "Текущее задание",
       status: assignmentStatus(done),
       done: done,
+      total: ACTIVE_COUNT,
       percent: pct,
       state: state,
-      summary: "Текущее задание на неделю: речевой выдох, пальчиковая гимнастика, слух, когнитивка, артикуляция, автоматизация звуков и лексическая тема."
+      summary: summary
     };
   }
 
@@ -145,29 +166,45 @@ const HW_CALENDAR = [
   function sendProgressEvent() {
     if (!window.SITE_ANALYTICS || typeof window.SITE_ANALYTICS.trackProgress !== "function") return;
     const pupil = currentPupil || findPupil(currentCode);
-    if (!pupil) return;
-    const state = doneButtons.map(function (b) { return !!b && b.getAttribute("aria-pressed") === "true"; });
+    if (!pupil || ACTIVE_COUNT === 0) return;
+    const state = BLOCK_DIARY_ORDER.map(function (i) {
+      const b = doneButtons[i];
+      return !!b && b.getAttribute("aria-pressed") === "true";
+    });
     const done = state.filter(Boolean).length;
-    const pct = Math.round((done / BLOCK_COUNT) * 100);
+    const pct = Math.round((done / ACTIVE_COUNT) * 100);
     const names = [];
-    state.forEach(function (v, i) { if (v) names.push(BLOCK_SHORT_NAMES[i]); });
+    state.forEach(function (v, pos) { if (v) names.push(BLOCK_SHORT_NAMES[BLOCK_DIARY_ORDER[pos]]); });
     window.SITE_ANALYTICS.trackProgress({
       code: currentCode,
       student: pupil.name || currentCode,
       hwDate: pupil.hwDate || "",
       assignmentId: assignmentId(pupil),
       done: done,
-      total: BLOCK_COUNT,
-      count: done + " / " + BLOCK_COUNT,
+      total: ACTIVE_COUNT,
+      count: done + " / " + ACTIVE_COUNT,
       percent: pct + "%",
-      blocks: names.join(", ")
+      blocks: names.join(", "),
+      details: memDetails()
     });
+  }
+
+  function memDetails() {
+    var mem = null;
+    if (window.HW_GAMES && typeof window.HW_GAMES.memSummary === "function") {
+      try { mem = window.HW_GAMES.memSummary(currentCode); } catch (e) {}
+    }
+    return mem === null ? "" : "mem:" + mem + "/10";
   }
 
   function syncTabDone() {
     tabButtons.forEach(function (tab) {
       if (!tab) return;
       const idx = Number(tab.getAttribute("data-tab")) - 1;
+      if (REST_BLOCKS[idx]) {
+        tab.classList.remove("is-done");
+        return;
+      }
       const btn = doneButtons[idx];
       const done = !!btn && btn.getAttribute("aria-pressed") === "true";
       tab.classList.toggle("is-done", done);
@@ -185,9 +222,10 @@ const HW_CALENDAR = [
       if (!btn) return;
       if (REST_BLOCKS[i]) {
         btn.hidden = true;
-        btn.setAttribute("aria-pressed", "true");
-        btn.classList.add("is-done");
-        setDoneLabel(btn, true);
+        btn.dataset.rest = "1";
+        btn.setAttribute("aria-pressed", "false");
+        btn.classList.remove("is-done");
+        setDoneLabel(btn, false);
         return;
       }
       btn.setAttribute("aria-pressed", state[i] ? "true" : "false");
@@ -201,6 +239,7 @@ const HW_CALENDAR = [
   doneButtons.forEach(function (btn) {
     if (!btn) return;
     btn.addEventListener("click", function () {
+      if (btn.dataset.rest) return;
       const pressed = btn.getAttribute("aria-pressed") === "true";
       btn.setAttribute("aria-pressed", pressed ? "false" : "true");
       btn.classList.toggle("is-done", !pressed);
@@ -212,9 +251,9 @@ const HW_CALENDAR = [
     });
   });
 
-  function tabKey() { return "florko_hw_tab_" + currentCode; }
+  function tabKey() { return (isTestView() ? "florko_test_florko_hw_tab_" : "florko_hw_tab_") + currentCode; }
 
-  function viewKey() { return "florko_hw_view_" + currentCode; }
+  function viewKey() { return (isTestView() ? "florko_test_florko_hw_view_" : "florko_hw_view_") + currentCode; }
 
   function saveView(view) {
     if (!currentCode) return;
@@ -359,27 +398,36 @@ const HW_CALENDAR = [
   function buildReportText() {
     const pupil = currentPupil || findPupil(currentCode) || {};
     const cur = diaryAssignmentInfo();
-    const state = cur ? cur.state : doneButtons.map(function (b) { return !!b && b.getAttribute("aria-pressed") === "true"; });
-    const done = state.filter(Boolean).length;
     const lines = [];
     lines.push("Отчёт логопеду — домашнее задание");
     lines.push("Ученик: " + (pupil.name || currentCode));
     lines.push("Дата задания: " + (cur && cur.date ? formatDate(cur.date) : ""));
-    lines.push("Выполнено блоков: " + done + " из " + BLOCK_COUNT);
-    const doneNames = [];
-    const openNames = [];
-    state.forEach(function (v, i) { (v ? doneNames : openNames).push(BLOCK_SHORT_NAMES[i]); });
-    if (doneNames.length) lines.push("Выполнено: " + doneNames.join(", "));
-    if (openNames.length) lines.push("Не выполнено: " + openNames.join(", "));
+    if (cur) {
+      lines.push("Выполнено блоков: " + cur.done + " из " + cur.total);
+      const doneNames = [];
+      const openNames = [];
+      cur.state.forEach(function (v, pos) { (v ? doneNames : openNames).push(BLOCK_SHORT_NAMES[BLOCK_DIARY_ORDER[pos]]); });
+      if (doneNames.length) lines.push("Выполнено: " + doneNames.join(", "));
+      if (openNames.length) lines.push("Не выполнено: " + openNames.join(", "));
+    }
+    const restNames = BLOCK_SHORT_NAMES.filter(function (_, i) { return REST_BLOCKS[i]; });
+    if (restNames.length) lines.push("Отдыхаем: " + restNames.join(", "));
     let z = null;
     if (window.HW_GAMES && typeof window.HW_GAMES.zSummary === "function") {
       try { z = window.HW_GAMES.zSummary(currentCode); } catch (e) {}
     }
-    if (z && (z.ok || z.try)) {
-      lines.push("Звук: \u00abУдалось!\u00bb — " + z.ok + ", \u00abТренируемся\u00bb — " + z.try);
-    } else {
-      lines.push("Звук: отметок пока нет");
+    if (!REST_BLOCKS[5]) {
+      if (z && (z.ok || z.try)) {
+        lines.push("Звук: \u00abУдалось!\u00bb — " + z.ok + ", \u00abТренируемся\u00bb — " + z.try);
+      } else {
+        lines.push("Звук: отметок пока нет");
+      }
     }
+    var mem = null;
+    if (window.HW_GAMES && typeof window.HW_GAMES.memSummary === "function") {
+      try { mem = window.HW_GAMES.memSummary(currentCode); } catch (e) {}
+    }
+    if (mem !== null) lines.push("\u0421\u043b\u0443\u0445\u043e\u0440\u0435\u0447\u0435\u0432\u0430\u044f \u043f\u0430\u043c\u044f\u0442\u044c: " + mem + "/10");
     return lines.join("\n");
   }
 
@@ -485,32 +533,16 @@ const HW_CALENDAR = [
       title.textContent = entry.title;
       top.appendChild(date);
       top.appendChild(title);
-      card.appendChild(top);
 
       if (isCurrent) {
         const cur = entry.info || diaryAssignmentInfo();
         if (!cur) return;
-        const status = document.createElement("div");
-        status.className = "hw-diary__status";
-        status.textContent = cur.status + " · " + cur.done + " из " + BLOCK_COUNT + " · " + cur.percent + "%";
-        card.appendChild(status);
+        const spread = document.createElement("div");
+        spread.className = "hw-diary__spread";
 
-        const prog = document.createElement("div");
-        prog.className = "hw-diary__progress";
-        const line = document.createElement("div");
-        line.className = "hw-diary__progress-line";
-        line.textContent = "Прогресс: " + cur.done + " из " + BLOCK_COUNT + " блоков";
-        prog.appendChild(line);
-        const blocks = document.createElement("div");
-        blocks.className = "hw-diary__blocks";
-        BLOCK_DIARY_ORDER.forEach(function (i) {
-          const chip = document.createElement("span");
-          chip.className = "hw-diary__chip" + (cur.state[i] ? " is-done" : "");
-          chip.textContent = (cur.state[i] ? "✓ " : "") + BLOCK_SHORT_NAMES[i];
-          blocks.appendChild(chip);
-        });
-        prog.appendChild(blocks);
-        card.appendChild(prog);
+        const left = document.createElement("div");
+        left.className = "hw-diary__left";
+        left.appendChild(top);
 
         const open = document.createElement("button");
         open.type = "button";
@@ -521,6 +553,21 @@ const HW_CALENDAR = [
           showTab(loadTab());
           try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
         });
+        const prog = document.createElement("div");
+        prog.className = "hw-diary__prog";
+        const progText = document.createElement("span");
+        progText.className = "hw-diary__prog-text";
+        progText.textContent = cur.status + " · " + cur.done + " из " + cur.total + " · " + cur.percent + "%";
+        const bar = document.createElement("span");
+        bar.className = "hw-diary__bar";
+        const fill = document.createElement("i");
+        fill.className = "hw-diary__bar-fill";
+        fill.style.width = cur.percent + "%";
+        bar.appendChild(fill);
+        prog.appendChild(progText);
+        prog.appendChild(bar);
+        left.appendChild(prog);
+
         const actions = document.createElement("div");
         actions.className = "hw-diary__actions";
         actions.appendChild(open);
@@ -530,11 +577,44 @@ const HW_CALENDAR = [
         sendReport.textContent = "Отправить отчёт логопеду";
         sendReport.addEventListener("click", openReportModal);
         actions.appendChild(sendReport);
-        card.appendChild(actions);
+        left.appendChild(actions);
+
+        const right = document.createElement("div");
+        right.className = "hw-diary__marks";
+        const half = Math.ceil(BLOCK_DIARY_ORDER.length / 2);
+        [[0, half], [half, BLOCK_DIARY_ORDER.length]].forEach(function (range) {
+          const slice = BLOCK_DIARY_ORDER.slice(range[0], range[1]);
+          if (!slice.length) return;
+          const col = document.createElement("div");
+          col.className = "hw-diary__markcol";
+          slice.forEach(function (i, pos) {
+            const globalPos = range[0] + pos;
+            const isDone = !!cur.state[globalPos];
+            const row = document.createElement("button");
+            row.type = "button";
+            row.className = "hw-diary__mrow" + (isDone ? " is-done" : "");
+            const name = document.createElement("span");
+            name.className = "hw-diary__mlesson";
+            name.textContent = BLOCK_SHORT_NAMES[i];
+            const grade = document.createElement("span");
+            grade.className = "hw-diary__mgrade";
+            grade.textContent = isDone ? "✓" : "—";
+            row.appendChild(name);
+            row.appendChild(grade);
+            row.addEventListener("click", function () { jumpToTab(i + 1); });
+            col.appendChild(row);
+          });
+          right.appendChild(col);
+        });
+
+        spread.appendChild(left);
+        spread.appendChild(right);
+        card.appendChild(spread);
         hwDiaryList.appendChild(card);
         return;
       }
 
+      card.appendChild(top);
       const body = document.createElement("div");
       body.className = "hw-diary__body";
       if (entry.rating) {
@@ -664,6 +744,47 @@ const HW_CALENDAR = [
       }
   }
 
+  function ensureTestBadge() {
+    if (document.getElementById("testBadge")) return;
+    const nav = document.getElementById("nav");
+    if (!nav) return;
+    const st = document.createElement("style");
+    st.id = "testBadgeCss";
+    st.textContent =
+      "#testBadge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#f6d262,#eebc43);" +
+      "color:#4a3208;border:1.5px solid #c9971f;border-radius:999px;padding:6px 13px;font-weight:800;" +
+      "font-size:.85rem;letter-spacing:.02em;white-space:nowrap;" +
+      "box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 2px 8px rgba(160,110,10,.28)}" +
+      "#testBadge::before{content:'';width:8px;height:8px;border-radius:50%;background:#a9761a;box-shadow:0 0 0 2px rgba(255,255,255,.5)}" +
+      "#testResetBtn{border:1px solid #c9971f;background:#fff7e4;color:#7a5410;border-radius:999px;" +
+      "padding:6px 11px;font-weight:700;font-size:.78rem;cursor:pointer;white-space:nowrap}" +
+      "#testResetBtn:hover{background:#f8e6bd}#testResetBtn:active{transform:translateY(1px)}";
+    (document.head).appendChild(st);
+    const badge = document.createElement("span");
+    badge.id = "testBadge";
+    badge.setAttribute("role", "status");
+    badge.textContent = "Тест логопеда";
+    const resetBtn = document.createElement("button");
+    resetBtn.type = "button";
+    resetBtn.id = "testResetBtn";
+    resetBtn.title = "Очистить только тестовые данные (florko_test_...)";
+    resetBtn.textContent = "Сбросить тест";
+    resetBtn.addEventListener("click", function () {
+      if (!window.confirm("Сбросить только тестовые данные ученика? Основные прогресс и дневник не пострадают.")) return;
+      try {
+        const keys = [];
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.indexOf("florko_test_") === 0) keys.push(k);
+        }
+        keys.forEach(function (k) { localStorage.removeItem(k); });
+      } catch (e) {}
+      window.location.reload();
+    });
+    nav.insertBefore(badge, nav.firstChild || null);
+    badge.insertAdjacentElement("afterend", resetBtn);
+  }
+
   function openCabinet(code, restoreView) {
     const pupil = findPupil(code);
     if (!pupil) return false;
@@ -673,13 +794,14 @@ const HW_CALENDAR = [
     gateView.hidden = true;
     cabinetView.hidden = false;
     setShown(logoutBtn, true);
+    if (TEACHER_MODE || currentCode === ADMIN_CODE) ensureTestBadge();
     if (homeworkSection) homeworkSection.classList.add("hw-has-cabinet");
     document.body.classList.add("hw-has-cabinet");
     if (navPupilLink) {
       navPupilLink.classList.add("is-active");
       navPupilLink.setAttribute("aria-current", "page");
     }
-    if (!ADMIN_PARAM) {
+    if (!ADMIN_PARAM && !TEACHER_MODE) {
       try { localStorage.setItem(STORAGE_KEY, currentCode); } catch (e) {}
     }
     return true;
@@ -695,6 +817,10 @@ const HW_CALENDAR = [
     cabinetView.hidden = true;
     gateView.hidden = false;
     setShown(logoutBtn, false);
+    ["testBadge", "testResetBtn"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    });
     setShown(hwBackToDiary, false);
     setShown(navPupilLink, true);
     if (homeworkSection) homeworkSection.classList.remove("hw-has-cabinet");
@@ -722,6 +848,8 @@ const HW_CALENDAR = [
 
   if (ADMIN_PARAM) {
     openCabinet(ADMIN_CODE, false);
+  } else if (PUPIL_PARAM && findPupil(PUPIL_PARAM)) {
+    openCabinet(PUPIL_PARAM, !TEACHER_MODE);
   } else {
     let saved = "";
     try { saved = localStorage.getItem(STORAGE_KEY) || ""; } catch (e) {}
