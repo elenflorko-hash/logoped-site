@@ -516,6 +516,11 @@ body.hw-has-cabinet .sp-mini { display: none; }
 .hw-nav { display: flex; justify-content: space-between; gap: 2px; padding: 6px; background: #f1eee3; border-radius: 999px; margin: 0 0 12px; box-shadow: inset 0 1px 3px rgba(44, 42, 36, 0.05); }
 .hw-tab { flex: 0 1 auto; min-width: 0; display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border: none; background: rgba(255, 255, 255, 0.65); color: #454b3b; font-weight: 500; font-size: 14.5px; line-height: 1; border-radius: 10px; white-space: nowrap; cursor: pointer; transition: background 0.2s, color 0.2s, box-shadow 0.2s; }
 .hw-tab:hover { background: #fff; color: #2f3527; }
+/* Вкладки режима отдыха («Отдыхаем!»): мягкий приглушённый стиль, вкладки остаются кликабельными */
+.hw-tab.is-rest { background: #f0eee9; color: #767a68; opacity: 0.72; }
+.hw-tab.is-rest .hw-tab__rest { margin-left: 2px; font-size: 0.72em; font-weight: 600; color: #8b8e7c; }
+.hw-tab.is-rest:hover:not(.is-active) { background: #e9e6dd; color: #5d6150; opacity: 1; }
+.hw-tab.is-rest.is-active { opacity: 1; }
 .hw-tab.is-active { background: var(--olive-dark); color: #fff; box-shadow: 0 4px 12px rgba(88, 100, 63, 0.26); }
 .hw-nav { flex-wrap: nowrap; }
 @media (max-width: 800px) {
