@@ -147,7 +147,8 @@ const ANALYTICS_API_URL = 'https://script.google.com/macros/s/AKfycbyTt6DZgfzShD
       total: total,
       count: data.count || "",
       percent: data.percent || "",
-      blocks: data.blocks || ""
+      blocks: data.blocks || "",
+      details: data.details || ""
     });
   }
 
@@ -169,7 +170,7 @@ const ANALYTICS_API_URL = 'https://script.google.com/macros/s/AKfycbyTt6DZgfzShD
           cloud.concat(local).forEach(function (ev) {
             const key = (ev.t || "") + "|" + (ev.vid || "") + "|" + (ev.type || "") + "|" +
                         (ev.action || ev.label || "") + "|" + (ev.code || "") + "|" + (ev.student || "") + "|" +
-                        (ev.assignmentId || ev.hwDate || "") + "|" + (ev.count || "");
+                        (ev.assignmentId || ev.hwDate || "") + "|" + (ev.count || "") + "|" + (ev.details || "");
             if (!seen[key]) { seen[key] = 1; merged.push(ev); }
           });
           callback(merged, "cloud+local");

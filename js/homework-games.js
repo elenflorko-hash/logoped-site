@@ -3,6 +3,10 @@ window.HW_GAMES = (function () {
   const timerBlocks = Array.prototype.slice.call(document.querySelectorAll(".ex-timer"));
   var phzStop = function () {};
 
+  var TEST_MODE = false;
+  try { TEST_MODE = new URLSearchParams(window.location.search).get("mode") === "teacher"; } catch (e) {}
+  function tKey(k) { return TEST_MODE ? "florko_test_" + k : k; }
+
   /* ---------------- «Звёздная дорожка» (HTML + SVG) ---------------- */
   const GOAL = 7;
   const TARGET = 3;
@@ -36,7 +40,8 @@ window.HW_GAMES = (function () {
   function ensureAudio() {
     if (sctx) { if (sctx.state === "suspended") sctx.resume(); return; }
     try {
-      sctx = new (window.AudioContext || window.webkitAudioContext)();
+      sctx = window.HW_SND ? window.HW_SND.ctx() : new (window.AudioContext || window.webkitAudioContext)();
+      if (!sctx) return;
       const len = Math.floor(sctx.sampleRate * 2);
       const buf = sctx.createBuffer(1, len, sctx.sampleRate);
       const data = buf.getChannelData(0);
@@ -57,7 +62,7 @@ window.HW_GAMES = (function () {
       windGain.gain.value = 0.0001;
       windSrc.connect(bp);
       bp.connect(windGain);
-      windGain.connect(sctx.destination);
+      windGain.connect(window.HW_SND ? window.HW_SND.bus() : sctx.destination);
       windSrc.start();
     } catch (e) { sctx = null; }
   }
@@ -87,7 +92,7 @@ window.HW_GAMES = (function () {
     return sec.toFixed(1).replace(".", ",");
   }
 
-  function attemptsKey() { return "florko_hw_star_done_" + starCode; }
+  function attemptsKey() { return tKey("florko_hw_star_done_" + starCode); }
 
   function loadAttempts() {
     let v = 0;
@@ -98,7 +103,7 @@ window.HW_GAMES = (function () {
 
   function autoMarkBlockDone() {
     const btn = document.getElementById("hwDone1");
-    if (!btn) return;
+    if (!btn || btn.dataset.rest) return;
     if (attempts >= TARGET && btn.getAttribute("aria-pressed") !== "true") btn.click();
   }
 
@@ -108,7 +113,6 @@ window.HW_GAMES = (function () {
     if (starCountDone) starCountDone.hidden = shown < TARGET;
     if (starResetBtn) starResetBtn.hidden = shown < TARGET;
     if (starBlowBtn) starBlowBtn.classList.remove("is-pressing");
-    autoMarkBlockDone();
   }
 
   function render() {
@@ -169,6 +173,7 @@ window.HW_GAMES = (function () {
     attempts = Math.min(TARGET, attempts + 1);
     try { localStorage.setItem(attemptsKey(), String(attempts)); } catch (e) {}
     updateCountUI();
+    autoMarkBlockDone();
     render();
     if (starMsg) starMsg.hidden = false;
     spawnSparks();
@@ -481,7 +486,7 @@ window.HW_GAMES = (function () {
           msgEl.textContent = "Поздравляю! Ты меня догнал!";
           startBtn.textContent = "Ещё раз";
           sonicEl.classList.add("is-won");
-          if (done5Btn && done5Btn.getAttribute("aria-pressed") !== "true") done5Btn.click();
+          if (done5Btn && !done5Btn.dataset.rest && done5Btn.getAttribute("aria-pressed") !== "true") done5Btn.click();
         }
         layout();
       }, 260);
@@ -685,8 +690,13 @@ window.HW_GAMES = (function () {
   var pgCtl = (function () {
     var GOAL = 6, TARGET = 3, RETURN_SPEED = 0.4;
     var doneBtn = document.getElementById("hwDone6");
+    var pgActed = false;
     var games = [];
     var pgLast = 0;
+    var pgSoundOn = true;
+    try { pgSoundOn = localStorage.getItem("florko_hw_pg_sound") !== "0"; } catch (e) {}
+    var pgMaster = null;
+    var soundToggle = document.getElementById("pgSoundToggle");
 
     function makeGame(cfg) {
       var el = document.getElementById(cfg.root);
@@ -721,7 +731,7 @@ window.HW_GAMES = (function () {
       return g;
     }
 
-    function pgKey(g) { return g.cfg.prefix + g.code; }
+    function pgKey(g) { return tKey(g.cfg.prefix + g.code); }
 
     function pgLoad(g) {
       var v = 0;
@@ -731,7 +741,7 @@ window.HW_GAMES = (function () {
     }
 
     function pgCheckBlock() {
-      if (!doneBtn) return;
+      if (!doneBtn || doneBtn.dataset.rest || !pgActed) return;
       var ok = games.length === 2;
       games.forEach(function (g) { if (g.done < TARGET) ok = false; });
       if (ok && doneBtn.getAttribute("aria-pressed") !== "true") doneBtn.click();
@@ -749,9 +759,14 @@ window.HW_GAMES = (function () {
       ensureAudio();
       if (!sctx) return;
       try {
+        if (!pgMaster) {
+          pgMaster = sctx.createGain();
+          pgMaster.gain.value = pgSoundOn ? 1 : 0;
+          pgMaster.connect(sctx.destination);
+        }
         var gain = sctx.createGain();
         gain.gain.value = 0.0001;
-        gain.connect(sctx.destination);
+        gain.connect(pgMaster);
         if (g.cfg.sound === "hiss") {
           var len = Math.floor(sctx.sampleRate * 2);
           var buf = sctx.createBuffer(1, len, sctx.sampleRate);
@@ -760,17 +775,17 @@ window.HW_GAMES = (function () {
           var src = sctx.createBufferSource();
           src.buffer = buf;
           src.loop = true;
-          var hp = sctx.createBiquadFilter();
-          hp.type = "highpass";
-          hp.frequency.value = 5200;
-          hp.Q.value = 0.7;
-          src.connect(hp);
-          hp.connect(gain);
+          var bp = sctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.value = 2000;
+          bp.Q.value = 0.5;
+          src.connect(bp);
+          bp.connect(gain);
           src.start();
         } else {
           var osc = sctx.createOscillator();
-          osc.type = "sawtooth";
-          osc.frequency.value = 470;
+          osc.type = "triangle";
+          osc.frequency.value = 300;
           var lfo = sctx.createOscillator();
           lfo.frequency.value = 85;
           var lfoG = sctx.createGain();
@@ -779,7 +794,8 @@ window.HW_GAMES = (function () {
           lfoG.connect(osc.frequency);
           var lp = sctx.createBiquadFilter();
           lp.type = "lowpass";
-          lp.frequency.value = 2600;
+          lp.frequency.value = 420;
+          lp.Q.value = 0.7;
           osc.connect(lp);
           lp.connect(gain);
           osc.start();
@@ -790,14 +806,20 @@ window.HW_GAMES = (function () {
     }
 
     function pgStartSound(g) {
+      if (!pgSoundOn) return;
       pgEnsureNodes(g);
       if (!g.gain || !sctx) return;
       if (sctx.state === "suspended") sctx.resume();
-      g.gain.gain.setTargetAtTime(g.cfg.sound === "hiss" ? 0.045 : 0.02, sctx.currentTime, 0.05);
+      var top = g.cfg.sound === "hiss" ? 0.12 : 0.15;
+      g.gain.gain.cancelScheduledValues(sctx.currentTime);
+      g.gain.gain.setTargetAtTime(top, sctx.currentTime, 0.09);
     }
 
     function pgStopSound(g) {
-      if (g.gain && sctx) g.gain.gain.setTargetAtTime(0.0001, sctx.currentTime, 0.05);
+      if (g.gain && sctx) {
+        g.gain.gain.cancelScheduledValues(sctx.currentTime);
+        g.gain.gain.setTargetAtTime(0.0001, sctx.currentTime, 0.09);
+      }
     }
     var BALLOONS = [
       "assets/homework/pg/pg-balloon-1.png?v=3",
@@ -887,6 +909,7 @@ window.HW_GAMES = (function () {
     }
     function pgFinish(g) {
       g.celebrating = true;
+      pgActed = true;
       g.done = Math.min(TARGET, g.done + 1);
       try { localStorage.setItem(pgKey(g), String(g.done)); } catch (e) {}
       pgUi(g);
@@ -899,8 +922,10 @@ window.HW_GAMES = (function () {
       }
       if (g.msgEl) g.msgEl.hidden = false;
       pgSparks(g);
-      ensureAudio();
-      chime();
+      if (pgSoundOn) {
+        ensureAudio();
+        chime();
+      }
       g.resetTimer = setTimeout(function () {
         g.resetTimer = null;
         g.celebrating = false;
@@ -953,6 +978,25 @@ window.HW_GAMES = (function () {
     if (!games.length) return null;
     requestAnimationFrame(pgLoop);
 
+    function pgSetSound(on) {
+      pgSoundOn = !!on;
+      try { localStorage.setItem("florko_hw_pg_sound", pgSoundOn ? "1" : "0"); } catch (e) {}
+      if (soundToggle) {
+        soundToggle.setAttribute("aria-pressed", pgSoundOn ? "true" : "false");
+        soundToggle.textContent = pgSoundOn ? "\uD83D\uDD0A Звук вкл" : "\uD83D\uDD07 Звук выкл";
+      }
+      if (pgMaster && sctx) {
+        pgMaster.gain.cancelScheduledValues(sctx.currentTime);
+        pgMaster.gain.setTargetAtTime(pgSoundOn ? 1 : 0, sctx.currentTime, 0.03);
+      }
+      if (!pgSoundOn) games.forEach(pgStopSound);
+    }
+    if (soundToggle) {
+      soundToggle.setAttribute("aria-pressed", pgSoundOn ? "true" : "false");
+      soundToggle.textContent = pgSoundOn ? "\uD83D\uDD0A Звук вкл" : "\uD83D\uDD07 Звук выкл";
+      soundToggle.addEventListener("click", function () { pgSetSound(!pgSoundOn); });
+    }
+
     return {
       onOpen: function (code) {
         games.forEach(function (g) { g.code = code || ""; pgLoad(g); pgRender(g); });
@@ -986,7 +1030,7 @@ window.HW_GAMES = (function () {
     var state = {};
     var code = "";
 
-    function key() { return storagePrefix + code; }
+    function key() { return tKey(storagePrefix + code); }
 
     function load() {
       state = {};
@@ -1045,8 +1089,404 @@ window.HW_GAMES = (function () {
     var root = document.getElementById("lesson4Z");
     return root ? makeLessonCtl(root, "florko_hw_lesson4z_") : null;
   })();
+  /* ---------------- «Слухоречевая память» — общий движок (Амир и Семён) ---------------- */
+  window.HW_MEM = (function () {
+    var ROUNDS = 10, SLOTS = 4, BASE = "assets/sounds/attn/";
+    function sh(a) {
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+    function create(opts) {
+      var host = opts.host;
+      if (!host || host.__memCtl) return host.__memCtl;
+      var prefix = opts.storePrefix || "florko_hw_mem_";
+      var codeOf = opts.code || function () { return ""; };
+      var onScore = opts.onScore || function () {};
+      function attnImg(f) { return (window.ATTN_IMG || {})[f] || ""; }
+      var audio = new Audio(); audio.preload = "auto";
+      var round = 0, score = 0, seq = [], tray = [], placed = [null, null, null, null], listened = false, busy = false;
+
+      host.innerHTML =
+        '<div class="mem-wrap">' +
+        '<p class="mem-note"><strong>Инструкция для мамы:</strong> 4 карточки лежат рубашками вверх. Нажми «▶ Послушать» — колонка по очереди включит 4 звука, при этом загорается слот 1 → 2 → 3 → 4. После звуков карточки перевернутся, и ребёнок выложит их в том же порядке, затем нажмёт «Готово». Всего 10 раундов.</p>' +
+        '<div class="mem-start-wrap"><button type="button" class="attn-start mem-start">▶ Начать</button></div>' +
+        '<div class="mem-game" hidden>' +
+        '<div class="mem-head"><span class="mem-round"></span><span class="mem-pips" aria-label="Попытки"></span></div>' +
+        '<div class="mem-stage">' +
+        '<div class="mem-slots"></div>' +
+        '<div class="mem-ctrl">' +
+        '<button type="button" class="attn-next mem-play">▶ Послушать</button>' +
+        '<button type="button" class="attn-mini mem-replay" hidden>↻ Повторить</button>' +
+        '</div>' +
+        '<div class="mem-tray"></div>' +
+        '<div class="mem-actions">' +
+        '<button type="button" class="attn-next mem-done" hidden>Готово ✓</button>' +
+        '<button type="button" class="attn-next mem-next" hidden>Следующий раунд →</button>' +
+        '</div>' +
+        '</div>' +
+        '</div>' +
+        '<div class="mem-end" hidden>' +
+        '<p class="mem-end__title">Игра пройдена! 🎉</p>' +
+        '<p class="mem-end__score">Слухоречевая память: <b class="mem-end-score">0</b> из ' + ROUNDS + '</p>' +
+        '<button type="button" class="attn-next mem-again">Пройти ещё раз</button>' +
+        '</div>' +
+        '</div>';
+
+      var startWrap = host.querySelector(".mem-start-wrap");
+      var startBtn = host.querySelector(".mem-start");
+      var gameEl = host.querySelector(".mem-game");
+      var roundEl = host.querySelector(".mem-round");
+      var pipsEl = host.querySelector(".mem-pips");
+      var slotsEl = host.querySelector(".mem-slots");
+      var trayEl = host.querySelector(".mem-tray");
+      var playBtn = host.querySelector(".mem-play");
+      var replayBtn = host.querySelector(".mem-replay");
+      var doneBtn = host.querySelector(".mem-done");
+      var nextBtn = host.querySelector(".mem-next");
+      var endEl = host.querySelector(".mem-end");
+      var endScoreEl = host.querySelector(".mem-end-score");
+      var againBtn = host.querySelector(".mem-again");
+
+      function best() {
+        var v = NaN;
+        try { v = parseInt(localStorage.getItem(tKey(prefix + codeOf())) || "", 10); } catch (e) {}
+        return isNaN(v) ? -1 : v;
+      }
+      function saveBest() {
+        try { if (score > best()) localStorage.setItem(tKey(prefix + codeOf()), String(score)); } catch (e) {}
+      }
+      function renderPips() {
+        var h = "";
+        for (var i = 0; i < ROUNDS; i++) h += '<span class="mem-pip"></span>';
+        pipsEl.innerHTML = h;
+      }
+      function setPip(i, cls) {
+        var p = pipsEl.children[i];
+        if (p) p.className = "mem-pip " + cls;
+      }
+      var MEM_GLYPH = '<span class="mem-card__glyph"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor">' +
+        '<circle cx="16" cy="46" r="6"/><circle cx="38" cy="42" r="6"/>' +
+        '<rect x="20" y="14" width="3.5" height="32" rx="1.75"/><rect x="42" y="10" width="3.5" height="32" rx="1.75"/>' +
+        '<rect x="20" y="9" width="26" height="6" rx="3" transform="rotate(-9 20 12)"/>' +
+        '<path d="M50 20a14 14 0 0 1 0 20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>' +
+        '<path d="M56 14a21 21 0 0 1 0 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>' +
+        "</svg></span>";
+      function cardFront(it) {
+        var src = attnImg(it.f);
+        var media = src
+          ? '<img src="' + src + '" alt="" draggable="false">'
+          : '<span class="mem-card__emoji">' + (it.e || "🔊") + "</span>";
+        return '<span class="mem-card__front">' + media +
+          '<span class="mem-card__label">' + it.t + "</span></span>";
+      }
+      function cardHtml(it) {
+        return '<button type="button" class="mem-card">' + cardFront(it) +
+          '<span class="mem-card__back">' + MEM_GLYPH + "</span></button>";
+      }
+      function renderSlots() {
+        var h = "";
+        for (var i = 0; i < SLOTS; i++) {
+          if (placed[i]) {
+            h += '<span class="mem-slot is-filled" data-s="' + i + '"><span class="mem-slot__num">' + (i + 1) + "</span>" + cardHtml(placed[i]) + "</span>";
+          } else {
+            h += '<span class="mem-slot" data-s="' + i + '"><span class="mem-slot__num">' + (i + 1) + '</span><span class="mem-slot__ph">–</span></span>';
+          }
+        }
+        slotsEl.innerHTML = h;
+      }
+      function renderTray() {
+        var h = "";
+        for (var i = 0; i < tray.length; i++) h += cardHtml(tray[i]);
+        trayEl.innerHTML = h;
+        if (!listened) {
+          for (var q = 0; q < trayEl.children.length; q++) trayEl.children[q].classList.add("is-down");
+        }
+      }
+      function filledCount() {
+        var n = 0;
+        for (var i = 0; i < SLOTS; i++) if (placed[i]) n++;
+        return n;
+      }
+      function refreshButtons() {
+        doneBtn.hidden = !(listened && filledCount() === SLOTS);
+      }
+      function playOne(it, cb) {
+        var doneFlag = false;
+        function fin() {
+          if (doneFlag) return;
+          doneFlag = true;
+          audio.removeEventListener("ended", fin);
+          cb();
+        }
+        audio.addEventListener("ended", fin);
+        audio.src = BASE + it.f;
+        var p = audio.play();
+        if (p && p.catch) p.catch(fin);
+        setTimeout(fin, 6000);
+      }
+      function highlightSlot(i, on) {
+        var el = slotsEl.querySelector('[data-s="' + i + '"]');
+        if (el) el.classList.toggle("is-listen", on);
+      }
+      function playSeq() {
+        if (busy) return;
+        busy = true;
+        playBtn.disabled = true;
+        replayBtn.disabled = true;
+        var i = 0;
+        function step() {
+          for (var q = 0; q < SLOTS; q++) highlightSlot(q, false);
+          if (i >= SLOTS) {
+            busy = false;
+            playBtn.disabled = false;
+            replayBtn.disabled = false;
+            listened = true;
+            trayEl.hidden = false;
+            replayBtn.hidden = false;
+            var kids = trayEl.children;
+            for (var f = 0; f < kids.length; f++) {
+              (function (el, d) { setTimeout(function () { el.classList.remove("is-down"); }, d); })(kids[f], f * 140);
+            }
+            refreshButtons();
+            return;
+          }
+          highlightSlot(i, true);
+          var idx = i;
+          playOne(seq[idx], function () {
+            highlightSlot(idx, false);
+            i++;
+            step();
+          });
+        }
+        step();
+      }
+      function findEmpty() {
+        for (var i = 0; i < SLOTS; i++) if (!placed[i]) return i;
+        return -1;
+      }
+      function handleCard(el) {
+        if (!listened) return;
+        var inSlot = el.closest ? el.closest(".mem-slot.is-filled") : null;
+        if (inSlot) {
+          var s = parseInt(inSlot.getAttribute("data-s"), 10);
+          if (!placed[s]) return;
+          tray.push(placed[s]);
+          placed[s] = null;
+          renderAll();
+          return;
+        }
+        var e = findEmpty();
+        if (e < 0) return;
+        for (var i = 0; i < tray.length; i++) {
+          if (trayEl.children[i] === el) {
+            var it = tray.splice(i, 1)[0];
+            placed[e] = it;
+            renderAll();
+            return;
+          }
+        }
+      }
+      function renderAll() {
+        renderSlots();
+        renderTray();
+        refreshButtons();
+      }
+      function burst() {
+        var st = slotsEl.parentNode;
+        for (var i = 0; i < 26; i++) {
+          var sp = document.createElement("span");
+          sp.className = "mem-spark";
+          var ang = Math.random() * Math.PI * 2, dist = 60 + Math.random() * 120;
+          sp.style.setProperty("--dx", Math.cos(ang) * dist + "px");
+          sp.style.setProperty("--dy", Math.sin(ang) * dist + "px");
+          sp.style.background = ["#3f6d4e", "#c89d3c", "#e9b949", "#d97b4f", "#5b8bd0"][i % 5];
+          sp.style.left = (18 + Math.random() * 64) + "%";
+          sp.style.top = (18 + Math.random() * 50) + "%";
+          sp.style.animationDelay = (Math.random() * 0.25) + "s";
+          st.appendChild(sp);
+          (function (x) { setTimeout(function () { if (x.parentNode) x.parentNode.removeChild(x); }, 1500); })(sp);
+        }
+      }
+      function startRound() {
+        var pool = window.ATTN_SOUNDS || [];
+        seq = sh(pool.slice()).slice(0, SLOTS);
+        tray = sh(seq.slice());
+        for (var z = 0; z < seq.length; z++) {
+          var pre = attnImg(seq[z].f);
+          if (pre) (new Image()).src = pre;
+        }
+        placed = [null, null, null, null];
+        listened = false;
+        busy = false;
+        roundEl.textContent = "Раунд " + round + " из " + ROUNDS;
+        setPip(round - 1, "is-cur");
+        slotsEl.className = "mem-slots";
+        renderAll();
+        doneBtn.hidden = true;
+        nextBtn.hidden = true;
+        replayBtn.hidden = true;
+        playBtn.disabled = false;
+      }
+      function startGame() {
+        round = 0; score = 0;
+        renderPips();
+        startWrap.hidden = true;
+        endEl.hidden = true;
+        gameEl.hidden = false;
+        round = 1;
+        startRound();
+      }
+      function check() {
+        var ok = true;
+        for (var i = 0; i < SLOTS; i++) if (placed[i] !== seq[i]) ok = false;
+        doneBtn.hidden = true;
+        var slots = slotsEl.querySelectorAll(".mem-slot");
+        for (var q = 0; q < SLOTS; q++) {
+          slots[q].classList.add(placed[q] === seq[q] ? "is-ok" : "is-wrong");
+        }
+        if (ok) {
+          score++;
+          setPip(round - 1, "is-ok");
+          burst();
+        } else {
+          setPip(round - 1, "is-bad");
+          setTimeout(function () {
+            placed = seq.slice();
+            tray = [];
+            renderSlots();
+            renderTray();
+            var kids = slotsEl.querySelectorAll(".mem-slot");
+            for (var w = 0; w < SLOTS; w++) kids[w].className = "mem-slot is-filled is-ok is-fix";
+            var cards = slotsEl.querySelectorAll(".mem-card");
+            for (var c = 0; c < cards.length; c++) cards[c].classList.add("is-arrive");
+          }, 1000);
+        }
+        saveBest();
+        onScore(score);
+        nextBtn.hidden = false;
+        nextBtn.textContent = round < ROUNDS ? "Следующий раунд \u2192" : "Показать итог \u2192";
+      }
+      function next() {
+        if (round < ROUNDS) { round++; startRound(); }
+        else {
+          saveBest();
+          onScore(score);
+          endScoreEl.textContent = String(score);
+          gameEl.hidden = true;
+          endEl.hidden = false;
+        }
+      }
+      function pause() {
+        try { audio.pause(); } catch (e) {}
+        for (var q = 0; q < SLOTS; q++) highlightSlot(q, false);
+        busy = false;
+        if (playBtn) playBtn.disabled = false;
+        if (replayBtn) replayBtn.disabled = false;
+      }
+
+      startBtn.addEventListener("click", startGame);
+      againBtn.addEventListener("click", startGame);
+      playBtn.addEventListener("click", playSeq);
+      replayBtn.addEventListener("click", playSeq);
+      doneBtn.addEventListener("click", check);
+      nextBtn.addEventListener("click", next);
+      host.addEventListener("click", function (e) {
+        var el = e.target && e.target.closest ? e.target.closest(".mem-card") : null;
+        if (el) handleCard(el);
+      });
+
+      var ctl = { pause: pause, restart: startGame };
+      host.__memCtl = ctl;
+      return ctl;
+    }
+    return { create: create, ROUNDS: ROUNDS };
+  })();
+
+  var memCtl = null;
+  function memEnsure() {
+    if (memCtl) return memCtl;
+    var mhost = document.getElementById("hwMemHost");
+    if (!mhost) return null;
+    memCtl = window.HW_MEM.create({
+      host: mhost,
+      storePrefix: "florko_hw_mem_",
+      code: function () { return starCode; }
+    });
+    return memCtl;
+  }
+  (function memTabs() {
+    var zone = document.getElementById("memZone");
+    var panel3 = document.getElementById("hwPanel3");
+    if (!zone || !panel3) return;
+    var attnZone = document.getElementById("attnZone");
+    var phonZone = document.getElementById("phonZone");
+    var pageName = (location.pathname.split("/").pop() || "page");
+    var SUB_KEY = "florko_hw_subtab_" + pageName;
+    var Z_KEY = "florko_hw_ztab_" + pageName;
+    function subBtns() { return panel3.querySelectorAll(".hw-subtab"); }
+    function applySub(z) {
+      var subs = subBtns();
+      for (var q = 0; q < subs.length; q++) {
+        var on = subs[q].getAttribute("data-zone") === z;
+        subs[q].classList.toggle("is-active", on);
+        subs[q].setAttribute("aria-selected", on ? "true" : "false");
+      }
+      if (attnZone) attnZone.hidden = z !== "attn";
+      if (phonZone) phonZone.hidden = z !== "phon";
+      zone.hidden = z !== "mem";
+      if (z === "mem") memEnsure();
+    }
+    function saveSub(z) { try { sessionStorage.setItem(SUB_KEY, z); } catch (e) {} }
+    panel3.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest(".hw-subtab") : null;
+      if (!b) return;
+      var z = b.getAttribute("data-zone");
+      zone.hidden = z !== "mem";
+      if (z === "mem") memEnsure();
+      else if (memCtl) memCtl.pause();
+      saveSub(z);
+    });
+    var savedZ = "";
+    try { savedZ = sessionStorage.getItem(SUB_KEY) || ""; } catch (e) {}
+    if (savedZ === "attn" || savedZ === "mem" || savedZ === "phon") {
+      var savedBtn = panel3.querySelector('.hw-subtab[data-zone="' + savedZ + '"]');
+      if (savedBtn && !savedBtn.classList.contains("is-locked")) applySub(savedZ);
+    }
+    var zTabBtns = document.querySelectorAll("[data-ztab]");
+    if (zTabBtns.length) {
+      var zBlockC = document.getElementById("zBlockC");
+      var zBlockZ = document.getElementById("zBlockZ");
+      function applyZ(k) {
+        for (var q = 0; q < zTabBtns.length; q++) {
+          var on = zTabBtns[q].getAttribute("data-ztab") === k;
+          zTabBtns[q].classList.toggle("is-active", on);
+          zTabBtns[q].setAttribute("aria-selected", on ? "true" : "false");
+        }
+        if (zBlockC) zBlockC.hidden = k !== "c";
+        if (zBlockZ) zBlockZ.hidden = k !== "z";
+      }
+      Array.prototype.forEach.call(zTabBtns, function (t) {
+        t.addEventListener("click", function () {
+          try { sessionStorage.setItem(Z_KEY, t.getAttribute("data-ztab") === "z" ? "z" : "c"); } catch (e) {}
+        });
+      });
+      var savedK = "";
+      try { savedK = sessionStorage.getItem(Z_KEY) || ""; } catch (e) {}
+      if (savedK === "c" || savedK === "z") applyZ(savedK);
+    }
+  })();
+  function memBest(code) {
+    var v = NaN;
+    try { v = parseInt(localStorage.getItem(tKey("florko_hw_mem_" + (code || starCode) || "")) || "", 10); } catch (e) {}
+    return isNaN(v) ? null : v;
+  }
+
   /* ---------------- API для js/homework.js ---------------- */
   return {
+    memSummary: function (code) { return memBest(code); },
     onOpen: function (code) {
       starCode = code || "";
       loadAttempts();
@@ -1074,7 +1514,7 @@ window.HW_GAMES = (function () {
       var c = code || starCode;
       function counts(prefix) {
         var s = {};
-        try { s = JSON.parse(localStorage.getItem(prefix + c) || "{}"); } catch (e) { return { ok: 0, try: 0 }; }
+        try { s = JSON.parse(localStorage.getItem(tKey(prefix + c)) || "{}"); } catch (e) { return { ok: 0, try: 0 }; }
         if (!s || typeof s !== "object" || Array.isArray(s)) return { ok: 0, try: 0 };
         var ok = 0, tr = 0;
         Object.keys(s).forEach(function (k) {

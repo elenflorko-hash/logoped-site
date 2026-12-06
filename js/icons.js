@@ -16,7 +16,8 @@ window.ICON = (function () {
     play: '<path d="m7 4 13 8-13 8z"/>',
     volume: '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
     hourglass: '<path d="M5 3h14M5 29h14M6 3c0 7 4 9 6 13 2-4 6-6 6-13M6 29c0-7 4-9 6-13 2 4 6 6 6 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
-    medal: '<circle cx="12" cy="9" r="6" fill="#c89d3c" stroke="#5c634d" stroke-width="1.8"/><path d="M12 5.6l1 2.05 2.25.3-1.63 1.57.4 2.24L12 10.68l-2.02 1.08.4-2.24L8.75 7.95l2.25-.3z" fill="#fdfbf3"/><path d="M8.5 14.2 7 22l5-2.8L17 22l-1.5-7.8" stroke="#5c634d" stroke-width="1.8" fill="none"/>'
+    medal: '<circle cx="12" cy="9" r="6" fill="#c89d3c" stroke="#5c634d" stroke-width="1.8"/><path d="M12 5.6l1 2.05 2.25.3-1.63 1.57.4 2.24L12 10.68l-2.02 1.08.4-2.24L8.75 7.95l2.25-.3z" fill="#fdfbf3"/><path d="M8.5 14.2 7 22l5-2.8L17 22l-1.5-7.8" stroke="#5c634d" stroke-width="1.8" fill="none"/>',
+    saturn: '<circle cx="12" cy="12" r="6.4" fill="#f2c14e" stroke="#8a6d1f" stroke-width="1.5"/><path d="M8.4 9.2c1-1 2.2-1.5 3.6-1.5s2.7.6 3.7 1.6" stroke="#fdf3d7" stroke-width="1.3" fill="none"/><path d="M7.5 14.4c1.3 1.1 2.8 1.7 4.5 1.7s3.2-.6 4.5-1.8" stroke="#c99a2e" stroke-width="1.2" fill="none"/><ellipse cx="12" cy="12" rx="10.4" ry="3.6" transform="rotate(-22 12 12)" stroke="#8a6d1f" stroke-width="1.8" fill="none"/>'
   };
   function wrap(inner, o) {
     o = o || {};

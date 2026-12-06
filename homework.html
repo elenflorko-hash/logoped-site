@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="css/style.css?v=13">
   <link rel="stylesheet" href="css/blocks.css?v=15">
   <link rel="stylesheet" href="css/mobile.css?v=5">
-  <link rel="stylesheet" href="css/homework.css?v=131">
+  <link rel="stylesheet" href="css/homework.css?v=141">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 </head>
 <body>
@@ -55,7 +55,7 @@
           <form class="gate-form" id="loginForm">
             <label for="pupilCode"><span>Введите персональный код ученика</span></label>
             <div class="gate-form__row">
-              <input id="pupilCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Персональный код" required>
+              <input id="pupilCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Например: КОСМОС" required>
               <button type="submit" class="btn">Открыть задания</button>
             </div>
             <p class="gate-form__error" id="loginError" hidden></p>
@@ -278,7 +278,8 @@
                   </header>
                 <div class="hw-subtabs" role="tablist">
                   <button type="button" class="hw-subtab is-active" data-zone="attn" role="tab" aria-selected="true">Слуховое внимание</button>
-                  <button type="button" class="hw-subtab" data-zone="phon" role="tab" aria-selected="false">Поймай звук</button>
+                  <button type="button" class="hw-subtab" data-zone="mem" role="tab" aria-selected="false">Слухоречевая память</button>
+                  <button type="button" class="hw-subtab" data-zone="phon" role="tab" aria-selected="false">Фонематический слух</button>
                 </div>
                 <div id="attnZone">
                   <p class="hw-note"><strong>Инструкция для мамы:</strong> нажми &laquo;Начать&raquo; &mdash; песочные часы сыплются 5 минут, а колонка по очереди включает случайные звуки. Ребёнок угадывает, что звучит. Кнопка &laquo;Дальше &rarr;&raquo; показывает карточку-ответ и включает следующий звук, &laquo;&#8635; Ещё раз&raquo; &mdash; послушать тот же звук заново.</p>
@@ -388,6 +389,9 @@
                     </ul>
                   </section>
                 </div>
+                </div>
+                <div id="memZone" hidden>
+                  <div id="hwMemHost"></div>
                 </div>
                 <div class="hw-panel__nav">
                   <button type="button" class="hw-prev" data-goto="2">&larr; Назад</button>
@@ -522,7 +526,10 @@
                     <div>
                       <h3>Автоматизация звуков</h3>
                     </div>
-                    <button type="button" class="hw-done" id="hwDone6" aria-pressed="false" data-track="ДЗ: отметить выполненным">Отметить выполненным</button>
+                    <div class="hw-head__tools">
+                      <button type="button" class="pg-sound-toggle" id="pgSoundToggle" aria-pressed="true" title="Звук тренажёра вкл/выкл">&#12828A; Звук вкл</button>
+                      <button type="button" class="hw-done" id="hwDone6" aria-pressed="false" data-track="ДЗ: отметить выполненным">Отметить выполненным</button>
+                    </div>
                   </header>
                   <div class="hw-tabs" role="tablist" aria-label="Какой звук автоматизируем">
                     <button type="button" class="hw-sound-tab is-active" data-ztab="c" role="tab" aria-selected="true" aria-controls="zBlockC">Звук [С]</button>
@@ -943,14 +950,15 @@
   </button>
 
   <script src="js/main.js?v=9"></script>
-<script src="js/icons.js?v=2"></script>
+<script src="js/icons.js?v=3"></script>
   <script src="js/finger-quest.js?v=5"></script>
-  <script src="js/homework-games.js?v=60"></script>
-  <script src="js/pupils-data.js?v=2"></script>
-  <script src="js/homework.js?v=37"></script>
-  <script src="js/attn-sounds.js?v=3"></script>
-  <script src="js/attn-images.js?v=1"></script>
+  <script src="js/attn-sounds.js?v=4"></script>
+  <script src="js/attn-images.js?v=2"></script>
+  <script src="js/homework-games.js?v=64"></script>
+  <script src="js/pupils-data.js?v=4"></script>
+  <script src="js/homework.js?v=44"></script>
   <script src="js/attention.js?v=8"></script>
-  <script src="js/analytics.js?v=2"></script>
+  <script src="js/analytics.js?v=3"></script>
+  <script src="js/scroll-keep.js?v=2"></script>
 </body>
 </html>
