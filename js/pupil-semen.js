@@ -115,7 +115,7 @@
       lines = "";
       for (j = 0; j < POEMS[i].lines.length; j++) {
         if (j) lines += "<br>";
-        lines += lhl(POEMS[i].lines[j]);
+        lines += esc(POEMS[i].lines[j]);
       }
       h += '<div class="semen-poem"><p class="semen-poem__t">' + esc(POEMS[i].t) +
         '</p><p class="semen-poem__body">' + lines +
@@ -340,13 +340,12 @@
       ".semen-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}" +
       ".semen-btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;background:#3f6d4e;color:#fff}" +
       ".semen-btn--ghost{background:#efe7d2;color:#5a4a2a}" +
-      ".semen-poems{margin:12px 0 4px}" +
-      ".semen-poem{margin:0 0 20px}" +
-      ".semen-poem:last-child{margin-bottom:4px}" +
-      ".semen-poem__t{margin:0 0 6px;font-size:1.06rem;font-weight:800;color:#28513a}" +
-      ".semen-poem__body{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:1.22rem;line-height:1.62;color:#2b3a55}" +
-      ".semen-poem__body b{color:#28513a}" +
-      ".semen-poem__a{margin:6px 0 0;text-align:right;font-style:italic;font-size:.92rem;color:#6b5c3d}" +
+    ".semen-poems{margin:12px 0 4px;padding:0 14px;background:#fffdf8 repeating-linear-gradient(180deg,transparent 0,transparent 31px,#c8d7ea 31px,#c8d7ea 32px)}" +
+    ".semen-poem{padding:0 0 32px}" +
+    ".semen-poem:last-child{padding-bottom:0}" +
+    ".semen-poem__t{margin:0;line-height:32px;font-size:1.06rem;font-weight:800;color:#28513a}" +
+    ".semen-poem__body{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:1.18rem;line-height:32px;color:#2b3a55}" +
+    ".semen-poem__a{margin:0;text-align:right;font-style:italic;font-size:.92rem;line-height:32px;color:#6b5c3d}" +
       ".semen-hint{font-size:.86rem;color:#6b5c3d}";
     var st = document.createElement("style");
     st.id = "semenCss";
