@@ -141,7 +141,7 @@ const HW_CALENDAR = [
     if (!currentPupil || !currentPupil.hwGiven) return null;
     if (ACTIVE_COUNT === 0) return null;
     const id = assignmentId(currentPupil);
-    const date = /^\d{4}-\d{2}-\d{2}$/.test(id) ? id : currentPupil.hwDate || "";
+    const date = currentPupil.hwDate || (/^\d{4}-\d{2}-\d{2}$/.test(id) ? id : "");
     const state = BLOCK_DIARY_ORDER.map(function (i) {
       const b = doneButtons[i];
       return !!b && b.getAttribute("aria-pressed") === "true";
