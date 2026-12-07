@@ -3,9 +3,9 @@ window.HW_GAMES = (function () {
   const timerBlocks = Array.prototype.slice.call(document.querySelectorAll(".ex-timer"));
   var phzStop = function () {};
 
-  /* ---------- Вкладки режима отдыха: приглушённая подсветка + подпись (отдых) ---------- */
+  /* ---------- Вкладки режима отдыха: приглушённая подсветка ---------- */
   /* Универсально для любого ученика: если в панели блока есть карточка «Отдыхаем!»
-     (.hw-break), вкладка получает класс is-rest (мягкий стиль в CSS) и подпись (отдых).
+     (.hw-break), вкладка получает класс is-rest (мягкий стиль в CSS).
      Вкладка остаётся кликабельной: родитель может открыть её и увидеть карточку. */
   Array.prototype.slice.call(document.querySelectorAll("#hwNav .hw-tab")).forEach(function (tab) {
     var n = Number(tab.getAttribute("data-tab"));
@@ -13,12 +13,6 @@ window.HW_GAMES = (function () {
     if (!panel || !panel.querySelector(".hw-break")) return;
     tab.classList.add("is-rest");
     tab.title = "Режим отдыха: блок сейчас не выполняется";
-    if (!tab.querySelector(".hw-tab__rest")) {
-      var restTag = document.createElement("span");
-      restTag.className = "hw-tab__rest";
-      restTag.textContent = "(отдых)";
-      tab.appendChild(restTag);
-    }
   });
 
   var TEST_MODE = false;

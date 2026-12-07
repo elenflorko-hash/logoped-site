@@ -265,8 +265,9 @@
     var css =
       "#semenRoot{margin-top:4px}" +
       ".semen-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}" +
-      ".semen-tab{border:1px solid #d8c9a3;background:#fffdf5;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;color:#5a4a2a;cursor:pointer}" +
-      ".semen-tab.is-active{background:#3f6d4e;border-color:#3f6d4e;color:#fff}" +
+      ".semen-tab{border:0;background:rgba(255,255,255,.65);border-radius:10px;padding:10px 14px;font:inherit;font-size:14.5px;line-height:1;font-weight:500;color:#454b3b;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}" +
+      ".semen-tab:hover{background:#fff;color:#2f3527}" +
+      ".semen-tab.is-active{background:var(--olive-dark);color:#fff;box-shadow:0 4px 12px rgba(88,100,63,.26)}" +
       ".semen-card{background:#fff;border:1px solid #e6dcc2;border-radius:16px;padding:16px 18px;margin:0 0 14px;box-shadow:0 2px 10px rgba(80,60,20,.05)}" +
        ".semen-card h4{margin:0 0 8px;font-size:1.02rem}" +
        ".semen-card h4 .phx-ico,.semen-note .phx-ico{width:1.15em;height:1.15em;vertical-align:-3px;margin-right:2px}" +
@@ -302,11 +303,11 @@
       ".semen-notebook mark{background:#ffe9a8;color:inherit;border-radius:3px}" +
       ".semen-notebook--big{font-size:1.62rem;line-height:42px;padding:8px 16px 6px 52px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 41px,#cfe0ef 41px,#cfe0ef 42px)}" +
       ".semen-notebook--big::before{left:40px}" +
-      ".semen-lphr{padding:4px 16px 6px 52px;font-size:1.5rem;line-height:42px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 41px,#cfe0ef 41px,#cfe0ef 42px)}" +
-      ".semen-lphr::before{left:40px}" +
+      ".semen-lphr{padding:4px 14px;line-height:32px;background:#fffdf8;background-image:repeating-linear-gradient(180deg,transparent 0,transparent 31px,#c8d7ea 31px,#c8d7ea 32px)}" +
+      ".semen-lphr::before{display:none}" +
       ".semen-lphr::after{content:'';display:table;clear:both}" +
       ".semen-lphr__col{float:left;width:50%;box-sizing:border-box;min-width:0}" +
-      ".semen-lphr__w{display:block;box-sizing:border-box;height:42px;border:1px solid transparent;border-radius:8px;font-size:1.5rem;font-weight:600;color:#2b3a55;cursor:pointer;padding:0 10px;transition:background .15s,border-color .15s}" +
+      ".semen-lphr__w{display:block;box-sizing:border-box;height:32px;border:1px solid transparent;border-radius:8px;font-size:1.18rem;font-weight:400;color:#2b3a55;cursor:pointer;padding:0 10px;transition:background .15s,border-color .15s}" +
       ".semen-lphr__w:hover{background:#fff}" +
       ".semen-lphr__w.is-done{background:#e3f1e4;border-color:#7d9a6f;color:#28513a}" +
       ".semen-qcols{column-count:2;column-gap:18px;margin:4px 0}" +
@@ -328,7 +329,7 @@
       ".semen-diary__status{font-size:.95rem;margin:0;color:#5a4a2a}" +
       "@media(max-width:640px){.semen-diary__spread{grid-template-columns:1fr;gap:12px}}" +
       ".semen-dmarkcol{display:flex;flex-direction:column;min-width:0}" +
-      ".semen-drow{display:flex;align-items:center;height:28px;padding:0 8px;background:none;border:0;font-family:inherit;font-style:normal;font-size:13.5px;color:#4a3c22;text-align:left;cursor:pointer;border-radius:6px}" +
+      ".semen-drow{display:flex;align-items:center;min-height:28px;padding:0 8px;background:none;border:0;font-family:inherit;font-style:normal;font-size:13.5px;color:#4a3c22;text-align:left;cursor:pointer;border-radius:6px}" +
       ".semen-drow:hover{background:rgba(122,101,64,.08)}" +
       ".semen-drow__name{flex:1;min-width:0}" +
       ".semen-drow__cell{flex:none;width:56px;text-align:center;border-left:1.5px solid #cbb98e;font-weight:800;color:#b9a67a}" +
@@ -346,7 +347,8 @@
     ".semen-poem__t{margin:0;line-height:32px;font-size:1.06rem;font-weight:800;color:#28513a}" +
     ".semen-poem__body{margin:0;font-family:Georgia,'Times New Roman',serif;font-size:1.18rem;line-height:32px;color:#2b3a55}" +
     ".semen-poem__a{margin:0;text-align:right;font-style:italic;font-size:.92rem;line-height:32px;color:#6b5c3d}" +
-      ".semen-hint{font-size:.86rem;color:#6b5c3d}";
+      ".semen-hint{font-size:.86rem;color:#6b5c3d}" +
+      "[data-spanel=\"text\"] .semen-notebook--big{font-size:1.06rem;line-height:34px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,#cfe0ef 33px,#cfe0ef 34px)}";
     var st = document.createElement("style");
     st.id = "semenCss";
     st.textContent = css;

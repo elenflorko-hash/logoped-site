@@ -4,3 +4,8 @@ deploy/
 node_modules/
 .DS_Store
 Thumbs.db
+outputs/
+tmp_*.html
+.kilo/
+phon_gen_log.txt
+__pycache__/
