@@ -57,6 +57,17 @@
   </script>
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
+    (function(){
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.get('notrack') === '1') { localStorage.setItem('florko_no_metrika', '1'); }
+        if (q.get('notrack') === '0') { localStorage.removeItem('florko_no_metrika'); }
+        window.__florkoNoMetrika = localStorage.getItem('florko_no_metrika') === '1';
+      } catch (e) { window.__florkoNoMetrika = false; }
+    })();
+  </script>
+  <script type="text/javascript">
+    if (!window.__florkoNoMetrika) {
     (function(m,e,t,r,i,k,a){
       m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
       m[i].l=1*new Date();
@@ -64,6 +75,7 @@
       k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
     })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=114767307', 'ym');
     ym(114767307, 'init', { webvisor: true, clickmap: true, trackLinks: true, accurateTrackBounce: true });
+    }
   </script>
   <noscript><div><img src="https://mc.yandex.ru/watch/114767307" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
   <!-- /Yandex.Metrika counter -->
