@@ -518,7 +518,6 @@ body.hw-has-cabinet .sp-mini { display: none; }
 .hw-tab:hover { background: #fff; color: #2f3527; }
 /* Вкладки режима отдыха («Отдыхаем!»): мягкий приглушённый стиль, вкладки остаются кликабельными */
 .hw-tab.is-rest { background: #f0eee9; color: #767a68; opacity: 0.72; }
-.hw-tab.is-rest .hw-tab__rest { margin-left: 2px; font-size: 0.72em; font-weight: 600; color: #8b8e7c; }
 .hw-tab.is-rest:hover:not(.is-active) { background: #e9e6dd; color: #5d6150; opacity: 1; }
 .hw-tab.is-rest.is-active { opacity: 1; }
 .hw-tab.is-active { background: var(--olive-dark); color: #fff; box-shadow: 0 4px 12px rgba(88, 100, 63, 0.26); }
@@ -1135,4 +1134,16 @@ main { flex: 1 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   #semenRoot .phx-pick.is-shake { animation: none; }
+}
+@media (max-width: 560px) {
+  #semenDiary .semen-diary__marks { grid-template-columns: 1fr; }
+  #semenDiary .semen-drow { height: auto; min-height: 38px; }
+  #semenRoot .semen-qcols { column-count: 1; }
+  #semenRoot .semen-lphr__col { float: none; width: 100%; }
+  #semenRoot .semen-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; }
+  #semenRoot .semen-nav::-webkit-scrollbar { display: none; }
+  #semenRoot .semen-tab { flex: 0 0 auto; padding: 8px 10px; font-size: 12px; }
+  #semenRoot .semen-subtabs { gap: 6px; }
+  #semenRoot .semen-mini { min-height: 36px; padding: 8px 12px; }
+  #semenRoot .semen-word { flex-wrap: wrap; gap: 6px; }
 }
