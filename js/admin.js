@@ -12,6 +12,7 @@ const MASTER_PASSWORD = "ELENA2026";
 
   const AMIR_BLOCKS = ["Выдох", "Пальчиковая", "Слух", "Когнитивка", "Артикуляция", "Звук", "Лексика"];
   const SEMEN_BLOCKS = ["Выдох", "Слух", "Звук [Л]", "Дисграфия", "Текст"];
+  const ENDRYU_BLOCKS = ["Речевой выдох", "Слух", "Глагольный тренинг", "Когнитивка", "Артикуляция", "Информация для мамы"];
 
   const ICONS = {
     rocket: '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" aria-hidden="true">' +
@@ -26,7 +27,10 @@ const MASTER_PASSWORD = "ELENA2026";
       '<ellipse cx="12" cy="12" rx="10.2" ry="3.5" transform="rotate(-22 12 12)" stroke="#fdf3d7" stroke-width="1.7"/>' +
       '<circle cx="12" cy="12" r="6.3" fill="#f2c14e"/>' +
       '<path d="M8.5 9.3c1-1 2.2-1.5 3.5-1.5s2.6.5 3.6 1.5" stroke="#fdf3d7" stroke-width="1.2" fill="none"/>' +
-      '<path d="M7.7 14.5c1.3 1 2.7 1.5 4.3 1.5s3.1-.6 4.3-1.6" stroke="#c99a2e" stroke-width="1.1" fill="none"/></svg>'
+      '<path d="M7.7 14.5c1.3 1 2.7 1.5 4.3 1.5s3.1-.6 4.3-1.6" stroke="#c99a2e" stroke-width="1.1" fill="none"/></svg>',
+    star: '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" aria-hidden="true">' +
+      '<path d="M12 3.2l2.5 5.4 5.9.7-4.4 4 1.2 5.8L12 16.2l-5.2 2.9 1.2-5.8-4.4-4 5.9-.7L12 3.2z" fill="#f2c14e" stroke="#c99a2e" stroke-width="1.1" stroke-linejoin="round"/>' +
+      '<path d="M10.6 9.8c.8-.5 1.7-.6 2.6-.3" stroke="#fdf3d7" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg>'
   };
 
   const PUPIL_CFG = {
@@ -37,6 +41,11 @@ const MASTER_PASSWORD = "ELENA2026";
       hwKey: "СЕМЕН",
       evAliases: ["СЕМЕН", "СЕМЁН", "СЁМЕН"],
       nameKeys: ["СЕМЁН ЗАГРАЙ", "СЕМЕН ЗАГРАЙ"]
+    },
+    "ЭНДРЮ САБЕР": {
+      total: 6, blocks: ENDRYU_BLOCKS, icon: "star",
+      evAliases: ["ЭНДРЮ", "ЭНДРЮСАБЕР"],
+      nameKeys: ["ЭНДРЮ САБЕР", "ЭНДРЮСАБЕР"]
     }
   };
 

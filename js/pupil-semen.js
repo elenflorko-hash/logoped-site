@@ -67,7 +67,7 @@
     schedule: "2 класс",
     studyDays: "понедельник, пятница 15:00",
     hwId: HW_ID,
-    hwDate: HW_ID,
+    hwDate: "2026-12-07",
     avatarIcon: "saturn",
     hwGiven: true
   };
@@ -559,7 +559,7 @@
       if (i < half) rowsA += r; else rowsB += r;
     }
     diaryBtn.innerHTML = '<div class="semen-diary"><div class="semen-diary__spread">' +
-      '<div class="semen-diary__left"><p class="semen-diary__status"><b>Текущее задание · 05.12.2026.</b> ' + status +
+      '<div class="semen-diary__left"><p class="semen-diary__status"><b>Текущее задание · 07.12.2026.</b> ' + status +
       " · <b>" + n + " из 5</b> · " + (n * 20) + "%" +
       (TEST ? ' <span style="color:#8a6d3b">· тест логопеда: прогресс не уходит в облако</span>' : "") + "</p>" +
       '<div class="semen-row"><button type="button" class="semen-btn" data-sopen>Открыть задания ' + pic("arrow") + "</button>" +
@@ -661,7 +661,7 @@
   }
   function reportText() {
     var n = doneCount();
-    var lines = ["Домашнее задание · " + window.SEMEN_HW.name, "Дата: 05.12.2026", "Блоки выполнены: " + n + " из 5"];
+    var lines = ["Домашнее задание · " + window.SEMEN_HW.name, "Дата: 07.12.2026", "Блоки выполнены: " + n + " из 5"];
     for (var i = 0; i < BLOCKS.length; i++) lines.push((state.done[i] ? "✓" : "—") + " " + BLOCKS[i].short);
     var ld = (state.track.hold === "ok" ? 1 : 0) + (state.track.retell === "ok" ? 1 : 0) + (state.track.lphr === "ok" ? 1 : 0);
     var qc = 0;

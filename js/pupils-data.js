@@ -45,8 +45,27 @@ window.PUPILS_HW["СЕМЕН ЗАГРАЙ"] = window.SEMEN_HW || {
   schedule: "2 класс",
   studyDays: "понедельник, пятница 15:00",
   hwId: "2026-12-05",
-  hwDate: "2026-12-05",
+  hwDate: "2026-12-07",
   avatarIcon: "saturn",
   hwGiven: true
 };
 window.PUPILS_HW["СЕМЁН ЗАГРАЙ"] = window.PUPILS_HW["СЕМЕН ЗАГРАЙ"];
+
+/* ============ Эндрю Сабер (основной код ЭНДРЮ САБЕР) ============
+   Профиль и 6 блоков живут в js/pupil-endryu.js (window.ENDRYU_HW).
+   Здесь только регистрация кодов в общей базе. pupil-endryu.js грузится ДО этого файла.
+   Вход по коду ЭНДРЮ САБЕР (или ЭНДРЮ), в любом регистре.
+   Если модуль почему-то не загрузился — используется резервная копия профиля ниже. */
+window.PUPILS_HW["ЭНДРЮ САБЕР"] = window.ENDRYU_HW || {
+  name: "Эндрю Сабер",
+  goal: "Задержка речевого развития (ЗРР) сенсомоторного типа.",
+  birth: "2 года 10 месяцев",
+  mom: "Александра",
+  schedule: "он-лайн",
+  hwId: "2026-12-05",
+  hwDate: "2026-12-05",
+  avatarIcon: "star",
+  hwGiven: true
+};
+window.PUPILS_HW["ЭНДРЮ"] = window.PUPILS_HW["ЭНДРЮ САБЕР"];
+window.PUPILS_HW["ЭНДРЮСАБЕР"] = window.PUPILS_HW["ЭНДРЮ САБЕР"];
