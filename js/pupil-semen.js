@@ -461,7 +461,7 @@
       '<div class="semen-card"><h4>' + pic("soft") + ' Мягкий знак Ь</h4>' +
       '<p class="semen-note">Нажми «Ь», если он нужен в слове, или «—», если не нужен.</p>' +
       '<div class="semen-notebook semen-quiz" id="semenFillY"></div><div class="semen-acts"><button type="button" class="semen-mini" data-yreset="1">Заново</button><span class="semen-minicnt" id="semenYcnt"></span></div></div>' +
-      '<div class="semen-card"><h4>Д-Т</h4><p class="semen-note">Д — гордо звенит (дз-з), Т — коротко стучит. Выбери нужную букву.</p><div class="semen-notebook semen-quiz" id="semenQuiz"></div>' +
+      '<div class="semen-card"><h4>Д-Т</h4><p class="semen-note">Выбери нужную букву.</p><div class="semen-notebook semen-quiz" id="semenQuiz"></div>' +
       '<div class="semen-acts"><button type="button" class="semen-mini" data-quizreset="1">Заново</button><span class="semen-minicnt" id="semenQcnt"></span></div></div></section>';
 
     html += '<section class="semen-panel" data-spanel="text"' + (curStab === "text" ? "" : " hidden") + '>' + blockHead(4) +
