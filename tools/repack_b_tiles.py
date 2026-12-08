@@ -42,8 +42,37 @@ def grow(px, w, h, box):
     return (x0, y0, x1, y1)
 
 
+def trim_edge_bands(img):
+    px = img.load()
+    w, h = img.width, img.height
+
+    def dark_row(y, x0, x1):
+        cnt = sum(1 for x in range(x0, x1) if sum(px[x, y][:3]) / 3 < 150)
+        return cnt > (x1 - x0) * 0.3
+
+    def dark_col(x, y0, y1):
+        cnt = sum(1 for y in range(y0, y1) if sum(px[x, y][:3]) / 3 < 150)
+        return cnt > (y1 - y0) * 0.3
+
+    x0, y0, x1, y1 = 0, 0, w, h
+    for _ in range(40):
+        if dark_row(y0, x0, x1):
+            y0 += 1
+        elif dark_row(y1 - 1, x0, x1):
+            y1 -= 1
+        elif dark_col(x0, y0, y1):
+            x0 += 1
+        elif dark_col(x1 - 1, y0, y1):
+            x1 -= 1
+        else:
+            break
+    if (x0, y0, x1, y1) == (0, 0, w, h):
+        return img
+    return img.crop((x0, y0, x1, y1))
+
+
 def content_box(img):
-    lb = img.convert("L").point(lambda v: 0 if v < 235 else 255)
+    lb = img.convert("L").point(lambda v: 0 if v < 200 else 255)
     bbox = lb.getbbox()
     if not bbox:
         raise AssertionError("empty edit image")
@@ -125,13 +154,16 @@ def main():
     for n in range(1, 7):
         src = os.path.join(EDIT_DIR, "b%d_edit.png" % n)
         if os.path.exists(src):
-            img = Image.open(src).convert("RGB")
-            box = content_box(img)
+            img = trim_edge_bands(Image.open(src).convert("RGB"))
+            sil = silhouette(img)
+            bbox = sil.getbbox()
+            if not bbox:
+                raise AssertionError("empty silhouette b%d" % n)
+            box = grow(img.load(), img.width, img.height, bbox)
             color = img.crop(box)
             color.thumbnail((440, 440))
             color.save(os.path.join(OUT, "b%d_c.png" % n))
 
-            sil = silhouette(img)
             gray = Image.new("RGB", sil.size, (255, 255, 255))
             gray.paste((0x7A, 0x7A, 0x7A), (0, 0, sil.size[0], sil.size[1]), sil)
             shadow = gray.crop(box)

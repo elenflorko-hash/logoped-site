@@ -38,12 +38,12 @@
     { id: "a4", name: "барашек", c: "img/shadow/a4_c.png?v=2", s: "img/shadow/a4_s.png?v=2" },
     { id: "a5", name: "корова", c: "img/shadow/a5_c.png?v=2", s: "img/shadow/a5_s.png?v=2" },
     { id: "a6", name: "лошадка", c: "img/shadow/a6_c.png?v=2", s: "img/shadow/a6_s.png?v=2" },
-    { id: "b1", name: "хамелеон", c: "img/shadow/b1_c.png?v=2", s: "img/shadow/b1_s.png?v=2" },
-    { id: "b2", name: "улитка", c: "img/shadow/b2_c.png?v=2", s: "img/shadow/b2_s.png?v=2" },
-    { id: "b3", name: "ёжик", c: "img/shadow/b3_c.png?v=2", s: "img/shadow/b3_s.png?v=2" },
-    { id: "b4", name: "лягушка", c: "img/shadow/b4_c.png?v=2", s: "img/shadow/b4_s.png?v=2" },
-    { id: "b5", name: "щенок", c: "img/shadow/b5_c.png?v=2", s: "img/shadow/b5_s.png?v=2" },
-    { id: "b6", name: "котёнок", c: "img/shadow/b6_c.png?v=2", s: "img/shadow/b6_s.png?v=2" }
+    { id: "b1", name: "хамелеон", c: "img/shadow/b1_c.png?v=3", s: "img/shadow/b1_s.png?v=3" },
+    { id: "b2", name: "улитка", c: "img/shadow/b2_c.png?v=3", s: "img/shadow/b2_s.png?v=3" },
+    { id: "b3", name: "ёжик", c: "img/shadow/b3_c.png?v=3", s: "img/shadow/b3_s.png?v=3" },
+    { id: "b4", name: "лягушка", c: "img/shadow/b4_c.png?v=3", s: "img/shadow/b4_s.png?v=3" },
+    { id: "b5", name: "щенок", c: "img/shadow/b5_c.png?v=3", s: "img/shadow/b5_s.png?v=3" },
+    { id: "b6", name: "котёнок", c: "img/shadow/b6_c.png?v=3", s: "img/shadow/b6_s.png?v=3" }
   ];
   var GAMES = [
     { id: "shadow", name: "Найди тень", sub: "Найди тень животного", ready: true,
