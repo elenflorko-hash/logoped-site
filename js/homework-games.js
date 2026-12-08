@@ -1130,6 +1130,29 @@ window.HW_GAMES = (function () {
       function attnImg(f) { return (window.ATTN_IMG || {})[f] || ""; }
       var audio = new Audio(); audio.preload = "auto";
       var stopGen = 0;
+      var timers = [];
+      function later(fn, ms) {
+        var t = setTimeout(function () {
+          var k = timers.indexOf(t);
+          if (k >= 0) timers.splice(k, 1);
+          fn();
+        }, ms);
+        timers.push(t);
+        return t;
+      }
+      function clearTimers() {
+        for (var t = 0; t < timers.length; t++) clearTimeout(timers[t]);
+        timers.length = 0;
+      }
+      function haltSound() {
+        try { audio.pause(); audio.currentTime = 0; } catch (e) {}
+        if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e2) {} }
+      }
+      function hardStop() {
+        stopGen++;
+        clearTimers();
+        haltSound();
+      }
       var round = 0, score = 0, seq = [], tray = [], placed = [null, null, null, null], listened = false, busy = false;
 
       host.innerHTML =
@@ -1249,7 +1272,7 @@ window.HW_GAMES = (function () {
         audio.src = BASE + it.f;
         var p = audio.play();
         if (p && p.catch) p.catch(fin);
-        setTimeout(fin, 6000);
+        later(fin, 6000);
       }
       function highlightSlot(i, on) {
         var el = slotsEl.querySelector('[data-s="' + i + '"]');
@@ -1257,6 +1280,7 @@ window.HW_GAMES = (function () {
       }
       function playSeq() {
         if (busy) return;
+        hardStop();
         busy = true;
         var g = stopGen;
         playBtn.disabled = true;
@@ -1274,7 +1298,7 @@ window.HW_GAMES = (function () {
             replayBtn.hidden = false;
             var kids = trayEl.children;
             for (var f = 0; f < kids.length; f++) {
-              (function (el, d) { setTimeout(function () { el.classList.remove("is-down"); }, d); })(kids[f], f * 140);
+              (function (el, d) { later(function () { el.classList.remove("is-down"); }, d); })(kids[f], f * 140);
             }
             refreshButtons();
             return;
@@ -1333,10 +1357,16 @@ window.HW_GAMES = (function () {
           sp.style.top = (18 + Math.random() * 50) + "%";
           sp.style.animationDelay = (Math.random() * 0.25) + "s";
           st.appendChild(sp);
-          (function (x) { setTimeout(function () { if (x.parentNode) x.parentNode.removeChild(x); }, 1500); })(sp);
+          (function (x) { later(function () { if (x.parentNode) x.parentNode.removeChild(x); }, 1500); })(sp);
         }
       }
       function startRound() {
+        hardStop();
+        var stage = slotsEl.parentNode;
+        if (stage) {
+          var sparks = stage.querySelectorAll(".mem-spark");
+          while (sparks.length) sparks[0].parentNode.removeChild(sparks[0]);
+        }
         var pool = window.ATTN_SOUNDS || [];
         seq = sh(pool.slice()).slice(0, SLOTS);
         tray = sh(seq.slice());
@@ -1366,6 +1396,7 @@ window.HW_GAMES = (function () {
         startRound();
       }
       function check() {
+        hardStop();
         var ok = true;
         for (var i = 0; i < SLOTS; i++) if (placed[i] !== seq[i]) ok = false;
         doneBtn.hidden = true;
@@ -1379,7 +1410,7 @@ window.HW_GAMES = (function () {
           burst();
         } else {
           setPip(round - 1, "is-bad");
-          setTimeout(function () {
+          later(function () {
             placed = seq.slice();
             tray = [];
             renderSlots();
@@ -1406,8 +1437,7 @@ window.HW_GAMES = (function () {
         }
       }
       function pause() {
-        stopGen++;
-        try { audio.pause(); } catch (e) {}
+        hardStop();
         for (var q = 0; q < SLOTS; q++) highlightSlot(q, false);
         busy = false;
         if (playBtn) playBtn.disabled = false;
@@ -1465,6 +1495,7 @@ window.HW_GAMES = (function () {
       if (phonZone) phonZone.hidden = z !== "phon";
       zone.hidden = z !== "mem";
       if (z === "mem") memEnsure();
+      else if (memCtl) memCtl.pause();
     }
     function saveSub(z) { try { sessionStorage.setItem(SUB_KEY, z); } catch (e) {} }
     panel3.addEventListener("click", function (e) {
@@ -1482,6 +1513,9 @@ window.HW_GAMES = (function () {
       var savedBtn = panel3.querySelector('.hw-subtab[data-zone="' + savedZ + '"]');
       if (savedBtn && !savedBtn.classList.contains("is-locked")) applySub(savedZ);
     }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden && memCtl) memCtl.pause();
+    });
     var zTabBtns = document.querySelectorAll("[data-ztab]");
     if (zTabBtns.length) {
       var zBlockC = document.getElementById("zBlockC");
