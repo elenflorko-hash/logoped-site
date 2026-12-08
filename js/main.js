@@ -106,7 +106,7 @@ document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = lightbox.querySelector("img");
 
-document.querySelectorAll(".doc-card img").forEach((img) => {
+document.querySelectorAll(".doc-card img, .review__photo").forEach((img) => {
   img.addEventListener("click", () => {
     lightboxImg.src = img.src;
     lightboxImg.alt = img.alt;
@@ -294,27 +294,40 @@ document.addEventListener("keydown", (e) => {
   });
 })();
 
-/* Отзывы: длинные тексты сворачиваются, кнопка «Читать полностью» — только где текст реально обрезан */
+/* Отзывы: по одному в кадре, край следующего выглядывает; стрелки листают по отзывам */
 (function () {
-  var bodies = document.querySelectorAll('.review-list .review__body');
-  if (!bodies.length) return;
-  Array.prototype.forEach.call(bodies, function (body) {
-    body.classList.add('review__body--clamped');
-    if (body.scrollHeight <= body.clientHeight) {
-      body.classList.remove('review__body--clamped');
-      return;
-    }
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'review__more';
-    btn.textContent = 'Читать полностью';
-    btn.setAttribute('aria-expanded', 'false');
-    btn.addEventListener('click', function () {
-      var clamped = body.classList.toggle('review__body--clamped');
-      btn.textContent = clamped ? 'Читать полностью' : 'Свернуть';
-      btn.setAttribute('aria-expanded', clamped ? 'false' : 'true');
-    });
-    body.parentNode.insertBefore(btn, body.parentNode.nextSibling);
+  var list = document.getElementById('reviewList');
+  if (!list) return;
+  var prev = document.querySelector('.reviews__btn--prev');
+  var next = document.querySelector('.reviews__btn--next');
+  var cards = [];
+  Array.prototype.forEach.call(list.children, function (el) {
+    if (el.classList && el.classList.contains('review')) cards.push(el);
   });
+  if (!cards.length) return;
+  function pos(card) { return card.offsetLeft - list.offsetLeft; }
+  function current() {
+    var idx = 0, best = Infinity;
+    for (var i = 0; i < cards.length; i++) {
+      var d = Math.abs(pos(cards[i]) - list.scrollLeft);
+      if (d < best) { best = d; idx = i; }
+    }
+    return idx;
+  }
+  function go(i) {
+    if (i < 0 || i > cards.length - 1) return;
+    list.scrollTo({ left: pos(cards[i]), behavior: 'smooth' });
+  }
+  function update() {
+    var i = current();
+    prev.disabled = i <= 0;
+    next.disabled = i >= cards.length - 1;
+  }
+  prev.addEventListener('click', function () { go(current() - 1); });
+  next.addEventListener('click', function () { go(current() + 1); });
+  list.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
 })();
 
