@@ -170,6 +170,39 @@ const ANALYTICS_API_URL = 'https://script.google.com/macros/s/AKfycbyTt6DZgfzShD
     });
   }
 
+  // Google Таблица хранит даты как ячейки-даты (полночь GMT+3), поэтому в JSON
+  // hwId "2026-12-05" возвращается как "2026-12-04T21:00:00.000Z" — возвращаем дату как есть.
+  function normDate(v) {
+    const s = String(v || "").trim();
+    if (!/^\d{4}-\d{2}-\d{2}[T ]/.test(s)) return s;
+    const d = new Date(s);
+    if (isNaN(d)) return s;
+    return new Date(d.getTime() + 3 * 3600 * 1000).toISOString().slice(0, 10);
+  }
+
+  // doGet уже работает: {"visits":[...], "progress":[[ученик, hwDate, "4 / 5", блоки, получено]]}
+  function cloudEvents(data) {
+    if (Array.isArray(data)) return data;
+    if (data && Array.isArray(data.events)) return data.events;
+    const out = [];
+    if (data && Array.isArray(data.progress)) {
+      data.progress.forEach(function (row) {
+        if (!Array.isArray(row)) return;
+        const asg = normDate(row[1]);
+        out.push({
+          t: String(row[4] || row[1] || ""),
+          type: "progress",
+          student: String(row[0] || ""),
+          hwDate: asg,
+          assignmentId: asg,
+          count: String(row[2] || ""),
+          blocks: String(row[3] || "")
+        });
+      });
+    }
+    return out;
+  }
+
   // Общий доступ для admin.html и homework.js
   window.SITE_ANALYTICS = {
     EVENTS_KEY: EVENTS_KEY,
@@ -182,7 +215,7 @@ const ANALYTICS_API_URL = 'https://script.google.com/macros/s/AKfycbyTt6DZgfzShD
       fetch(ANALYTICS_API_URL + "?action=events")
         .then(function (r) { return r.json(); })
         .then(function (data) {
-          const cloud = Array.isArray(data) ? data : (data && Array.isArray(data.events) ? data.events : []);
+          const cloud = cloudEvents(data);
           const seen = {};
           const merged = [];
           cloud.concat(local).forEach(function (ev) {
