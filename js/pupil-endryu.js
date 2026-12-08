@@ -28,9 +28,37 @@
   ];
   var NOTES = {
     verb: "Задание подготовит логопед и пришлёт после занятия.",
-    cog: "Задание подготовит логопед и пришлёт после занятия.",
+    cog: "Начни с игры «Найди тень»: выбери животное и найди его тень.",
     art: "Задание подготовит логопед и пришлёт после занятия."
   };
+  var SHADOW = [
+    { id: "a1", name: "пёс", c: "img/shadow/a1_c.png?v=2", s: "img/shadow/a1_s.png?v=2" },
+    { id: "a2", name: "кошка", c: "img/shadow/a2_c.png?v=2", s: "img/shadow/a2_s.png?v=2" },
+    { id: "a3", name: "поросёнок", c: "img/shadow/a3_c.png?v=2", s: "img/shadow/a3_s.png?v=2" },
+    { id: "a4", name: "барашек", c: "img/shadow/a4_c.png?v=2", s: "img/shadow/a4_s.png?v=2" },
+    { id: "a5", name: "корова", c: "img/shadow/a5_c.png?v=2", s: "img/shadow/a5_s.png?v=2" },
+    { id: "a6", name: "лошадка", c: "img/shadow/a6_c.png?v=2", s: "img/shadow/a6_s.png?v=2" },
+    { id: "b1", name: "хамелеон", c: "img/shadow/b1_c.png?v=3", s: "img/shadow/b1_s.png?v=3" },
+    { id: "b2", name: "улитка", c: "img/shadow/b2_c.png?v=3", s: "img/shadow/b2_s.png?v=3" },
+    { id: "b3", name: "ёжик", c: "img/shadow/b3_c.png?v=3", s: "img/shadow/b3_s.png?v=3" },
+    { id: "b4", name: "лягушка", c: "img/shadow/b4_c.png?v=3", s: "img/shadow/b4_s.png?v=3" },
+    { id: "b5", name: "щенок", c: "img/shadow/b5_c.png?v=3", s: "img/shadow/b5_s.png?v=3" },
+    { id: "b6", name: "котёнок", c: "img/shadow/b6_c.png?v=3", s: "img/shadow/b6_s.png?v=3" }
+  ];
+  var GAMES = [
+    { id: "shadow", name: "Найди тень", sub: "Найди тень животного", ready: true,
+      icon: '<circle cx="12" cy="15.5" r="5.2"/><circle cx="5.6" cy="9.5" r="2.3"/><circle cx="10" cy="6.8" r="2.3"/><circle cx="14.6" cy="6.8" r="2.3"/><circle cx="18.6" cy="9.5" r="2.3"/>' },
+    { id: "pairs", name: "Парные картинки", sub: "Скоро", ready: false,
+      icon: '<rect x="3" y="5" width="8.4" height="12" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12.6" y="7.5" width="8.4" height="12" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/>' },
+    { id: "odd", name: "Что лишнее?", sub: "Скоро", ready: false,
+      icon: '<circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.2 9.3c0-1.7 1.2-2.9 2.8-2.9s2.8 1.1 2.8 2.7c0 1.4-.8 1.9-1.7 2.6-.7.5-.9 1-.9 1.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.15"/>' },
+    { id: "diff", name: "Найди отличия", sub: "Скоро", ready: false,
+      icon: '<circle cx="10" cy="10" r="5.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14.2 14.2 19.5 19.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M8.4 8.4h3.2M8.4 11.6h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' },
+    { id: "pattern", name: "Сложи узор", sub: "Скоро", ready: false,
+      icon: '<rect x="4" y="4" width="7" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="4" width="7" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13" width="7" height="7" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="16.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/>' },
+    { id: "maze", name: "Лабиринт", sub: "Скоро", ready: false,
+      icon: '<rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v6h6V8m2 6v4h-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' }
+  ];
   var AVATAR = '<svg viewBox="0 0 96 96" aria-hidden="true">' +
     '<circle cx="48" cy="48" r="45" fill="#f7f4e7"/>' +
     '<rect x="37" y="14" width="14" height="13" fill="#58643f"/>' +
@@ -80,7 +108,6 @@
 
   function ensureCss() {
     if ($("edxStyle")) return;
-    var FL = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236fa8dc' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M12 2.5v19M3.75 7.25l16.5 9.5M20.25 7.25l-16.5 9.5'/%3E%3Cpath d='M12 7.4 9.6 5m2.4 2.4L14.4 5M12 16.6 9.6 19m2.4-2.4L14.4 19'/%3E%3Cpath d='m7 9.3-2.8-1.4M7 9.3 5.6 12.1m10 2.6 2.8 1.4m-2.8-1.4 1.4-2.8'/%3E%3Cpath d='M7 14.7l-2.8 1.4M7 14.7 5.6 11.9m10-2.6-2.8-1.4m2.8 1.4 1.4 2.8'/%3E%3C/svg%3E\")";
     var s = document.createElement("style");
     s.id = "edxStyle";
     s.textContent =
@@ -99,13 +126,34 @@
       "#endryuRoot .hw-tab{font-weight:600}" +
       "#endryuRoot .edx-card{background:radial-gradient(circle at 94% 2%,rgba(244,187,66,.16),transparent 46%),radial-gradient(circle at 4% 98%,rgba(141,214,121,.13),transparent 42%),radial-gradient(9px at 14% 20%,rgba(111,182,221,.32) 35%,transparent 65%),radial-gradient(7px at 86% 76%,rgba(201,160,220,.32) 35%,transparent 65%),radial-gradient(5px at 68% 10%,rgba(240,144,106,.34) 35%,transparent 65%),#fffdf8;border:1.5px solid rgba(158,148,112,.45);border-radius:18px;padding:14px 18px;box-shadow:0 0 0 4px rgba(232,220,192,.30),0 6px 18px rgba(90,60,10,.08)}" +
       "#endryuRoot .attn-stage{background:radial-gradient(circle at 90% 6%,rgba(111,168,220,.12),transparent 45%),#fbfdff;border:1px solid rgba(111,168,220,.5);border-radius:16px;box-shadow:0 12px 28px rgba(35,70,120,.14)}" +
-      "#endryuRoot .star-game::before,#endryuRoot .attn-stage::before{content:\"\";position:absolute;inset:-9px;border:1.5px dashed rgba(111,168,220,.55);border-radius:24px;pointer-events:none;background:" +
-      FL + " 7px 7px/24px 24px no-repeat," +
-      FL + " right 7px top 7px/24px 24px no-repeat," +
-      FL + " left 7px bottom 7px/24px 24px no-repeat," +
-      FL + " right 7px bottom 7px/24px 24px no-repeat}" +
+      "#endryuRoot .star-game::before,#endryuRoot .attn-stage::before{content:\"\";position:absolute;inset:-9px;border:1.5px dashed rgba(111,168,220,.55);border-radius:24px;pointer-events:none}" +
       "#endryuRoot .star-game.is-fs::before{display:none}" +
       "#endryuRoot .edx-note{color:#7a6541;margin:8px 0 0}" +
+      "#endryuRoot .edx-cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}" +
+      "#endryuRoot .edx-gamecard{position:relative;background:radial-gradient(circle at 90% 4%,rgba(111,182,221,.16),transparent 46%),#fffdf8;border:1.5px solid rgba(158,148,112,.45);border-radius:16px;padding:14px 10px 12px;text-align:center;box-shadow:0 0 0 3px rgba(232,220,192,.30)}" +
+      "#endryuRoot .edx-gamecard svg{width:44px;height:44px;color:#58643f}" +
+      "#endryuRoot .edx-gamecard b{display:block;margin:6px 0 2px;color:#4a3b26}" +
+      "#endryuRoot .edx-gamecard span{font-size:.8rem;color:#8a7a5c}" +
+      "#endryuRoot .edx-gamecard--soon{opacity:.68}" +
+      "#endryuRoot .edx-soon{position:absolute;top:8px;right:8px;font-size:.68rem;background:#efe6d2;color:#8a6d3b;padding:3px 9px;border-radius:999px;font-weight:700}" +
+      "#endryuRoot .edx-play{margin-top:10px;padding:9px 18px;border-radius:999px;border:none;background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.25),transparent 45%),linear-gradient(180deg,#8dd679,#5faf4e);color:#1e3b16;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 0 0 4px rgba(141,214,121,.18),0 6px 14px rgba(60,110,40,.25)}" +
+      "#endryuRoot .edx-sg{margin-top:12px;padding:16px 14px;position:relative}" +
+      "#endryuRoot .edx-sg__bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}" +
+      "#endryuRoot .edx-sg__bar b{color:#3f6a86}" +
+      "#endryuRoot .edx-sg__q{text-align:center;font-weight:800;color:#4a3b26;font-size:1.05rem;margin:2px 0 12px}" +
+      "#endryuRoot .edx-sg__who{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}" +
+      "#endryuRoot .edx-sg__color{background:#fff;border:2px solid rgba(111,182,221,.6);border-radius:16px;padding:8px;width:150px}" +
+      "#endryuRoot .edx-sg__opts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}" +
+      "#endryuRoot .edx-sg__opt{background:#fbfdff;border:2px solid rgba(111,168,220,.5);border-radius:16px;padding:8px;cursor:pointer;width:120px;font-family:inherit;transition:transform .15s,border-color .15s,background .15s}" +
+      "#endryuRoot .edx-sg__opt img,#endryuRoot .edx-sg__color img{width:100%;height:auto;display:block}" +
+      "#endryuRoot .edx-sg__opt:hover{transform:translateY(-3px)}" +
+      "#endryuRoot .edx-sg__opt.is-correct{border-color:#5faf4e;background:rgba(141,214,121,.28);transform:scale(1.06)}" +
+      "#endryuRoot .edx-sg__opt.is-wrong{opacity:.4;cursor:default;animation:edxShake .4s}" +
+      "@keyframes edxShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}" +
+      "#endryuRoot .edx-sg__msg{min-height:26px;text-align:center;font-weight:800;color:#3c6b2e;margin-top:12px}" +
+      "#endryuRoot .edx-sg__done{text-align:center}" +
+      "#endryuRoot .edx-sg__done svg{width:74px;height:74px;color:#f4bb42}" +
+      "#endryuRoot .edx-sg__done p{font-size:1.15rem;font-weight:800;color:#4a3b26;margin:8px 0 14px}" +
       "#endryuRoot .hw-block__head{display:flex;justify-content:space-between;align-items:center;gap:10px}" +
       "#edxDiary .edx-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}" +
       "#edxDiary .edx-btn{padding:11px 18px;border-radius:999px;border:1px solid rgba(88,100,63,.55);background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.20),transparent 45%),radial-gradient(circle at 12% 88%,rgba(20,28,12,.22),transparent 50%),linear-gradient(180deg,#79805f,#58643f);color:#fdfbf3;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 0 4px rgba(121,128,95,.14),0 6px 16px rgba(76,84,60,.28)}" +
@@ -232,7 +280,8 @@
     for (var j = 2; j < 5; j++) {
       var b = BLOCKS[j];
       html += '<section class="edx-panel" data-spanel="' + b.id + '"' + (curStab === b.id ? "" : " hidden") +
-        '><div class="edx-card"><div class="hw-block__head"><h3>' + b.short + '</h3><button type="button" class="hw-done" data-edone="' + j + '" aria-pressed="false">Отметить выполненным</button></div><p class="edx-note">' + NOTES[b.id] + "</p></div></section>";
+        '><div class="edx-card"><div class="hw-block__head"><h3>' + b.short + '</h3><button type="button" class="hw-done" data-edone="' + j + '" aria-pressed="false">Отметить выполненным</button></div><p class="edx-note">' + NOTES[b.id] + "</p>" +
+        (b.id === "cog" ? '<div id="endryuCogHost"></div>' : "") + "</div></section>";
     }
     html += '<section class="edx-panel" data-spanel="mom"' + (curStab === "mom" ? "" : " hidden") +
       '><div class="edx-card"><div class="hw-block__head"><h3>Информация для мамы</h3><button type="button" class="hw-done" data-edone="5" aria-pressed="false">Отметить прочитанным</button></div><p class="edx-note">Памятку для Александры логопед добавит после занятия: что тренировать дома, как делать упражнения на выдох и слуховые игры.</p></div></section>';
@@ -245,6 +294,7 @@
     $("hwDiaryList").appendChild(diaryBtn);
 
     built = true;
+    renderCog();
     bind();
     updateDoneButtons();
   }
@@ -321,6 +371,103 @@
     window.setTimeout(scrollToTasks, 30);
   }
 
+  var COG = { mode: "menu", order: [], round: 0, opts: [], correct: "", picked: "", wrong: [], timer: 0 };
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function cogCatalog() { COG.mode = "catalog"; renderCog(); }
+  function cogStart() {
+    COG.mode = "game";
+    COG.order = shuffle(SHADOW.slice()).slice(0, 6);
+    COG.round = 0;
+    cogNewRound();
+    renderCog();
+  }
+  function cogNewRound() {
+    var pair = COG.order[COG.round];
+    var rest = shuffle(SHADOW.filter(function (p) { return p.id !== pair.id; })).slice(0, 2);
+    COG.opts = shuffle([pair].concat(rest));
+    COG.correct = pair.id;
+    COG.picked = "";
+    COG.wrong = [];
+  }
+  function cogPick(oid) {
+    if (COG.picked) return;
+    if (oid === COG.correct) {
+      COG.picked = oid;
+      renderCog();
+      COG.timer = window.setTimeout(function () {
+        COG.round++;
+        if (COG.round >= COG.order.length) {
+          COG.mode = "done";
+          if (!state.done[3]) {
+            state.done[3] = true;
+            saveDone();
+            updateDoneButtons();
+            updateHeadProgress();
+            renderDiary();
+          }
+        } else cogNewRound();
+        renderCog();
+      }, 1500);
+    } else if (COG.wrong.indexOf(oid) < 0) {
+      COG.wrong.push(oid);
+      renderCog();
+    }
+  }
+  function renderCog() {
+    var host = $("endryuCogHost");
+    if (!host) return;
+    if (COG.timer) { window.clearTimeout(COG.timer); COG.timer = 0; }
+    var h = "";
+    if (COG.mode === "menu") {
+      h = '<div style="margin-top:12px"><button type="button" class="edx-play" data-cog="catalog">' +
+        '<svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px" aria-hidden="true"><path d="M8 5.5 18.5 12 8 18.5z"/></svg> Выбрать игру</button></div>';
+    } else if (COG.mode === "catalog") {
+      var cards = "";
+      for (var g = 0; g < GAMES.length; g++) {
+        var gm = GAMES[g];
+        cards += '<div class="edx-gamecard' + (gm.ready ? "" : " edx-gamecard--soon") + '">' +
+          (gm.ready ? "" : '<span class="edx-soon">Скоро</span>') +
+          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + gm.icon + "</svg>" +
+          "<b>" + esc(gm.name) + "</b>" +
+          (gm.ready ? '<button type="button" class="edx-play" data-cog="shadow">Играть</button>' : "<span>" + esc(gm.sub) + "</span>") +
+          "</div>";
+      }
+      h = '<div class="edx-cat">' + cards + "</div>";
+    } else if (COG.mode === "game") {
+      var pair = COG.order[COG.round];
+      var opts = "";
+      for (var o = 0; o < COG.opts.length; o++) {
+        var op = COG.opts[o];
+        var cls = op.id === COG.picked ? " is-correct" : (COG.wrong.indexOf(op.id) >= 0 ? " is-wrong" : "");
+        opts += '<button type="button" class="edx-sg__opt' + cls + '" data-cog="opt" data-oid="' + op.id + '"' +
+          (COG.picked ? " disabled" : "") + '><img src="' + op.s + '" alt="тень" draggable="false"></button>';
+      }
+      var msg = COG.picked ? "Это " + pair.name + "! Молодец!" : "";
+      h = '<div class="attn-stage" style="position:relative;padding:16px 14px">' +
+        '<div class="edx-sg__bar"><b>Найди тень</b><span>Раунд ' + (COG.round + 1) + " из " + COG.order.length + "</span>" +
+        '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="catalog">К играм</button></div>' +
+        '<p class="edx-sg__q">Где тень этого животного?</p>' +
+        '<div class="edx-sg__who"><div class="edx-sg__color"><img src="' + pair.c + '" alt="' + esc(pair.name) + '" draggable="false"></div></div>' +
+        '<div class="edx-sg__opts">' + opts + "</div>" +
+        '<div class="edx-sg__msg" aria-live="polite">' + msg + "</div></div>";
+    } else if (COG.mode === "done") {
+      h = '<div class="attn-stage" style="position:relative;padding:20px 14px"><div class="edx-sg__done">' +
+        '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.5 5.4 5.9.6-4.4 4 1.2 5.8L12 15.9 6.8 18.8 8 13 3.6 9l5.9-.6z"/></svg>' +
+        "<p>Все тени найдены! Умница!</p>" +
+        '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
+        '<button type="button" class="edx-play" data-cog="again">Играть ещё</button>' +
+        '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="catalog">К играм</button>' +
+        "</div></div></div>";
+    }
+    host.innerHTML = h;
+  }
+
   function bind() {
     root.addEventListener("click", function (e) {
       var el = e.target;
@@ -347,6 +494,14 @@
         updateDoneButtons();
         updateHeadProgress();
         renderDiary();
+        return;
+      }
+      var cb = el.closest ? el.closest("[data-cog]") : null;
+      if (cb) {
+        var act = cb.getAttribute("data-cog");
+        if (act === "catalog") cogCatalog();
+        else if (act === "shadow" || act === "again") cogStart();
+        else if (act === "opt") cogPick(cb.getAttribute("data-oid"));
       }
     });
     diaryBtn.addEventListener("click", function (e) {
