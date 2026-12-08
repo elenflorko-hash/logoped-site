@@ -525,7 +525,7 @@
   display: grid;
   grid-template-columns: 1.3fr 1fr;
   gap: 18px;
-  align-items: start;
+  align-items: stretch;
   max-width: 960px;
   margin: 0 auto;
 }
@@ -648,6 +648,10 @@
 .review-form {
   max-width: none;
   margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
