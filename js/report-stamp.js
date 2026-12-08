@@ -19,7 +19,7 @@
     var b = document.createElement('div');
     b.className = 'florko-stamp';
     b.setAttribute('data-florko-stamp', p);
-    b.innerHTML = '<span class="florko-stamp__text">ОТПРАВЛЕНО ЛОГОПЕДУ · ' + getStamp(p) + '</span>';
+    b.innerHTML = '<span class="florko-stamp__text">ОТПРАВЛЕНО ЛОГОПЕДУ</span><span class="florko-stamp__date">' + getStamp(p) + '</span>';
     if (speechMode) {
       var rm = document.createElement('button');
       rm.type = 'button'; rm.className = 'florko-stamp__btn'; rm.textContent = 'Снять штамп';
