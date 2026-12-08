@@ -532,7 +532,7 @@
 .review-list {
   max-width: none;
   margin: 0;
-  height: 580px;
+  height: 500px;
   display: flex;
   align-items: stretch;
   gap: 16px;
@@ -628,12 +628,12 @@
 }
 @media (max-width: 820px) {
   .reviews__grid { grid-template-columns: 1fr; max-width: 640px; }
-  .review-list { height: 640px; }
+  .review-list { height: 480px; }
   .review__sticker--alt { position: static; transform: rotate(2deg); }
 }
 @media (max-width: 560px) {
   .reviews__grid { max-width: none; }
-  .review-list { height: 860px; }
+  .review-list { height: 640px; }
   .review-list blockquote.review { flex-basis: calc(100% - 56px); }
   .reviews__btn--prev { left: -4px; }
   .reviews__btn--next { right: -4px; }
