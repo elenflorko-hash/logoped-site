@@ -340,7 +340,9 @@
       ".semen-modal textarea{width:100%;min-height:180px;font:inherit;border:1px solid #d8c9a3;border-radius:10px;padding:10px;box-sizing:border-box}" +
       ".semen-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}" +
       ".semen-btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;background:#3f6d4e;color:#fff}" +
-      ".semen-btn--ghost{background:#efe7d2;color:#5a4a2a}" +
+       ".semen-btn--ghost{background:#efe7d2;color:#5a4a2a}" +
+       ".semen-row .hw-diary__open{margin-top:0}" +
+       ".semen-row .hw-diary__open--report{padding:9px 18px}" +
     ".semen-poems{margin:12px 0 4px;padding:0 14px;background:#fffdf8 repeating-linear-gradient(180deg,transparent 0,transparent 31px,#c8d7ea 31px,#c8d7ea 32px)}" +
     ".semen-poem{padding:0 0 32px}" +
     ".semen-poem:last-child{padding-bottom:0}" +
@@ -563,7 +565,7 @@
       " · <b>" + n + " из 5</b> · " + (n * 20) + "%" +
       (TEST ? ' <span style="color:#8a6d3b">· тест логопеда: прогресс не уходит в облако</span>' : "") + "</p>" +
       '<div class="semen-row"><button type="button" class="semen-btn" data-sopen>Открыть задания ' + pic("arrow") + "</button>" +
-      '<button type="button" class="semen-btn semen-btn--ghost" data-sreport>Отправить отчёт логопеду</button></div></div>' +
+      '<button type="button" class="hw-diary__open hw-diary__open--report" data-sreport>Отправить отчёт логопеду</button></div></div>' +
       '<div class="semen-diary__marks"><div class="semen-dmarkcol">' + rowsA + "</div><div class=\"semen-dmarkcol\">" + rowsB + "</div></div>" +
       "</div></div>";
   }

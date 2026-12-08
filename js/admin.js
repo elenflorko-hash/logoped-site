@@ -370,6 +370,21 @@ const MASTER_PASSWORD = "ELENA2026";
       window.open("homework.html?pupil=" + encodeURIComponent(cabCode) + "&mode=teacher", "_blank");
     });
     right.appendChild(cabBtn);
+    if (window.FLORKO_STAMP_ADMIN) {
+      const stampInfo = window.FLORKO_STAMP_ADMIN(cfg.hwKey || code);
+      if (stampInfo.stamp) {
+        const st = document.createElement("span");
+        st.className = "prow__stampchip";
+        st.textContent = "Отправлено логопеду · " + stampInfo.stamp;
+        right.insertBefore(st, moreBtn);
+        const unBtn = document.createElement("button");
+        unBtn.type = "button";
+        unBtn.className = "btn btn--ghost btn--small2 prow__unst";
+        unBtn.textContent = "Снять штамп";
+        unBtn.addEventListener("click", function () { stampInfo.remove(); location.reload(); });
+        right.appendChild(unBtn);
+      }
+    }
     main.appendChild(right);
     row.appendChild(main);
 
@@ -452,4 +467,9 @@ const MASTER_PASSWORD = "ELENA2026";
   } catch (e) {
     showLogin();
   }
+
+  // Автообновление карточек из облака каждые 60 с, пока панель открыта
+  setInterval(function () {
+    if (!panelView.hidden) render();
+  }, 60000);
 })();

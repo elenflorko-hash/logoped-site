@@ -581,3 +581,20 @@
   .admin-card__value { font-size: 28px; }
   .pcard__plates { grid-template-columns: 1fr; }
 }
+/* --- штамп «Отправлено логопеду» в карточке ученика --- */
+.prow__stampchip {
+  grid-column: 1 / -1;
+  order: -1;
+  display: inline-block;
+  padding: 4px 12px;
+  border: 2px double #b4472c;
+  border-radius: 999px;
+  background: rgba(255, 251, 240, .85);
+  color: #b4472c;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  text-align: center;
+}
+.prow__unst { color: #55602f; }
