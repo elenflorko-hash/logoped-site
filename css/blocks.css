@@ -287,7 +287,8 @@
 
 .docs__nav { display: flex; gap: 8px; }
 
-.docs__btn {
+.docs__btn,
+.reviews__btn {
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -300,8 +301,25 @@
   transition: background 0.2s, color 0.2s, opacity 0.2s;
 }
 
-.docs__btn:hover:not(:disabled) { background: var(--olive); border-color: var(--olive); color: #fff; }
-.docs__btn:disabled { opacity: 0.35; cursor: default; }
+.docs__btn:hover:not(:disabled),
+.reviews__btn:hover:not(:disabled) { background: var(--olive); border-color: var(--olive); color: #fff; }
+.docs__btn:disabled,
+.reviews__btn:disabled { opacity: 0.35; cursor: default; }
+
+/* Отзывы: в кадре один отзыв, край следующего выглядывает, стрелки по бокам ленты */
+.reviews__col { position: relative; }
+.reviews__nav { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.reviews__nav .reviews__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  width: 42px;
+  height: 42px;
+  box-shadow: 0 6px 16px rgba(60, 55, 40, .22);
+}
+.reviews__btn--prev { left: -14px; }
+.reviews__btn--next { right: -14px; }
 
 .docs__list {
   display: flex;
@@ -514,7 +532,17 @@
 .review-list {
   max-width: none;
   margin: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 4px 2px 14px;
+  -webkit-overflow-scrolling: touch;
 }
+.review-list::-webkit-scrollbar { display: none; }
 .review-list__empty {
   margin: 0;
   padding: 14px 18px;
@@ -525,7 +553,9 @@
   font-size: 0.92rem;
 }
 .review-list blockquote.review {
-  margin: 0 0 12px;
+  margin: 0;
+  flex: 0 0 calc(100% - 72px);
+  scroll-snap-align: start;
   padding: 14px 16px;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -537,29 +567,28 @@
 
 /* отзыв с фото-стикером */
 .review--photo { display: flex; gap: 16px; align-items: flex-start; position: relative; }
-.review__stickers { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.review__sticker { position: relative; flex-shrink: 0; display: inline-block; transform: rotate(-3deg); transition: transform 0.25s ease; }
+.review__stickers { flex-shrink: 0; display: flex; flex-direction: row; align-items: flex-start; gap: 10px; }
+.review__sticker { position: relative; flex-shrink: 0; display: inline-block; transform: rotate(-2deg); transition: transform 0.25s ease; }
 .review__sticker--alt {
-  margin-left: -34px;
-  margin-top: -14px;
-  transform: rotate(3deg);
+  transform: rotate(2deg);
 }
 .review--photo:hover .review__sticker { transform: rotate(0deg); }
 .review__photo {
   display: block;
-  width: 120px;
+  width: 84px;
   height: auto;
   border: 3px solid #fff;
   border-radius: 10px;
   box-shadow: 0 5px 14px rgba(60, 55, 40, 0.18);
+  cursor: zoom-in;
 }
-.review__sticker--alt .review__photo { width: 160px; }
+.review__sticker--alt .review__photo { width: 84px; }
 .review__tape {
   position: absolute;
-  top: -9px;
+  top: -7px;
   left: 50%;
-  width: 52px;
-  height: 15px;
+  width: 38px;
+  height: 12px;
   transform: translateX(-50%) rotate(4deg);
   background: rgba(255, 219, 130, 0.65);
   border-left: 1px dashed rgba(180, 140, 40, 0.3);
@@ -602,12 +631,15 @@
 }
 @media (max-width: 560px) {
   .reviews__grid { max-width: none; }
+  .review-list blockquote.review { flex-basis: calc(100% - 56px); }
+  .reviews__btn--prev { left: -4px; }
+  .reviews__btn--next { right: -4px; }
   .review--photo { flex-direction: column; gap: 12px; }
   .review__stickers { flex-direction: row; align-self: center; align-items: flex-end; }
   .review__sticker { transform: rotate(-2deg); }
   .review__sticker--alt { transform: rotate(2deg); margin: 0 0 0 8px; }
-  .review__photo { width: 124px; }
-  .review__sticker--alt .review__photo { width: 158px; }
+  .review__photo { width: 92px; }
+  .review__sticker--alt .review__photo { width: 92px; }
 }
 
 .review-form {

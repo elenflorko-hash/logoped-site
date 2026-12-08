@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=10">
-  <link rel="stylesheet" href="css/blocks.css?v=15">
+  <link rel="stylesheet" href="css/blocks.css?v=17">
   <link rel="stylesheet" href="css/mobile.css?v=5">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta name="yandex-verification" content="25e75c4d2dfe7c5e">
@@ -587,7 +587,12 @@
           <p class="section__lead">Мне очень важно ваше мнение. Все отзывы я читаю лично и публикую на сайте только с вашего разрешения.</p>
         </div>
         <div class="reviews__grid">
-          <div class="review-list reveal">
+          <div class="reviews__col reveal">
+            <div class="reviews__nav">
+              <button class="reviews__btn reviews__btn--prev" type="button" aria-label="Прокрутить отзывы назад">&lsaquo;</button>
+              <button class="reviews__btn reviews__btn--next" type="button" aria-label="Прокрутить отзывы вперёд">&rsaquo;</button>
+            </div>
+            <div class="review-list" id="reviewList">
             <blockquote class="review review--photo">
               <span class="review__stickers">
                 <span class="review__sticker">
@@ -608,7 +613,22 @@
                 <p class="review__reply"><span class="review__reply-label">Ответ Елены</span>Спасибо! Мне очень приятно было работать с вами! Успехов!</p>
               </div>
             </blockquote>
+            <blockquote class="review review--photo">
+              <span class="review__stickers">
+                <span class="review__sticker">
+                  <span class="review__tape" aria-hidden="true"></span>
+                  <img class="review__photo" src="assets/review-olivia.jpg?v=1" alt="Оливия занимается с логопедом" width="240" height="266" loading="lazy">
+                </span>
+              </span>
+              <div class="review__body">
+                <p class="review__author">Ольга, мама Оливии</p>
+                <p>Благодарю Елену Флорко за помощь. Я очень переживала, что дочка не выговаривает «р». Елена — мастер своего дела, провела диагностику и сразу дала рекомендации. Мы начали заниматься и всё получилось!</p>
+                <p>Не ждите, что всё само пройдёт, — проблему поможет решить специалист. Рекомендую!</p>
+                <p class="review__reply"><span class="review__reply-label">Ответ Елены</span>Спасибо большое, мне очень приятно слышать такие слова! это поддержит любого специалиста в его непростом деле!</p>
+              </div>
+            </blockquote>
             <!-- Как добавлять отзывы вручную: <blockquote class="review"><p>текст отзыва</p><footer>Ольга, мама Тимура, апрель 2026</footer></blockquote> -->
+            </div>
           </div>
           <form class="review-form reveal" id="reviewForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
             <input type="hidden" name="access_key" value="37e0dcf2-429f-4e87-a8e6-5cb69fe34e90">
@@ -672,7 +692,7 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
   </button>
 
-  <script src="js/main.js?v=11"></script>
+  <script src="js/main.js?v=13"></script>
   <script src="js/analytics.js?v=2"></script>
 </body>
 </html>
