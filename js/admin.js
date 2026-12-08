@@ -375,7 +375,7 @@ const MASTER_PASSWORD = "ELENA2026";
       if (stampInfo.stamp) {
         const st = document.createElement("span");
         st.className = "prow__stampchip";
-        st.textContent = "Отправлено логопеду · " + stampInfo.stamp;
+        st.innerHTML = '<span>Отправлено логопеду</span><span>' + esc(stampInfo.stamp) + "</span>";
         right.insertBefore(st, moreBtn);
         const unBtn = document.createElement("button");
         unBtn.type = "button";

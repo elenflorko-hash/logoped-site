@@ -584,17 +584,24 @@
 /* --- штамп «Отправлено логопеду» в карточке ученика --- */
 .prow__stampchip {
   grid-column: 1 / -1;
+  justify-self: center;
   order: -1;
-  display: inline-block;
-  padding: 4px 12px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 5px 12px;
+  line-height: 1.2;
   border: 2px double #b4472c;
-  border-radius: 999px;
+  border-radius: 10px;
   background: rgba(255, 251, 240, .85);
   color: #b4472c;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: .04em;
   text-align: center;
+  transform: rotate(-4deg);
 }
+.prow__stampchip span { display: block; white-space: nowrap; }
 .prow__unst { color: #55602f; font-size: 12px; padding: 6px 10px; white-space: nowrap; }
