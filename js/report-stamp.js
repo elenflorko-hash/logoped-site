@@ -42,10 +42,17 @@
     return document.querySelector('.hw-diary') || document.querySelector('.semen-diary') || document.querySelector('main') || document.body;
   }
 
+  function hostCard() {
+    var btn = document.querySelector('.hw-diary__open:not(.hw-diary__open--report)') || document.querySelector('[data-sopen]');
+    var card = btn && btn.closest ? btn.closest('.hw-diary__entry, .hw-diary-card, .diary-card, .hw-diary__card, .semen-drow, .semen-card') : null;
+    return card || document.querySelector('.hw-diary-card') || document.querySelector('.diary-card') || diary();
+  }
+
   function render(p) {
     if (!getStamp(p) || document.querySelector('[data-florko-stamp]')) return;
-    var host = diary();
-    host.parentNode.insertBefore(makeBanner(p), host);
+    var host = hostCard();
+    host.classList.add('florko-stamp-host');
+    host.appendChild(makeBanner(p));
   }
 
   function lockEntrance() {
