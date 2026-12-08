@@ -1152,15 +1152,16 @@ main { flex: 1 0 auto; }
 .florko-stamp {
   position: absolute;
   top: 50%;
-  right: 28px;
+  right: 140px;
   transform: translateY(-50%) rotate(-6deg);
   z-index: 5;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  min-width: 265px;
+  min-width: 295px;
   max-width: 310px;
+  white-space: nowrap;
   padding: 10px 22px;
   text-align: center;
   line-height: 1.25;
