@@ -435,7 +435,7 @@
 .pc-chip--ok { background: #e8f1e0; border: 1px solid #bcd6a8; color: #3f6b2a; }
 .pc-chip--try { background: #f7ecd6; border: 1px solid #e3cf9f; color: #8a6a22; }
 
-.prow__right { display: flex; align-items: center; gap: 10px; }
+.prow__right { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 
 .prow__expand {
   display: grid;
@@ -597,4 +597,4 @@
   letter-spacing: .04em;
   text-align: center;
 }
-.prow__unst { color: #55602f; }
+.prow__unst { color: #55602f; font-size: 12px; padding: 6px 10px; white-space: nowrap; }
