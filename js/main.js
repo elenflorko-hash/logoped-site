@@ -294,3 +294,27 @@ document.addEventListener("keydown", (e) => {
   });
 })();
 
+/* Отзывы: длинные тексты сворачиваются, кнопка «Читать полностью» — только где текст реально обрезан */
+(function () {
+  var bodies = document.querySelectorAll('.review-list .review__body');
+  if (!bodies.length) return;
+  Array.prototype.forEach.call(bodies, function (body) {
+    body.classList.add('review__body--clamped');
+    if (body.scrollHeight <= body.clientHeight) {
+      body.classList.remove('review__body--clamped');
+      return;
+    }
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'review__more';
+    btn.textContent = 'Читать полностью';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', function () {
+      var clamped = body.classList.toggle('review__body--clamped');
+      btn.textContent = clamped ? 'Читать полностью' : 'Свернуть';
+      btn.setAttribute('aria-expanded', clamped ? 'false' : 'true');
+    });
+    body.parentNode.insertBefore(btn, body.parentNode.nextSibling);
+  });
+})();
+
