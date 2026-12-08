@@ -567,7 +567,7 @@
 
 /* отзыв с фото-стикером */
 .review--photo { display: flex; gap: 12px; align-items: flex-start; position: relative; }
-.review__stickers { flex-shrink: 0; display: flex; flex-direction: row; align-items: flex-start; gap: 10px; }
+.review__stickers { flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .review__sticker { position: relative; flex-shrink: 0; display: inline-block; transform: rotate(-2deg); transition: transform 0.25s ease; }
 .review__sticker--alt {
   transform: rotate(2deg);
@@ -575,14 +575,15 @@
 .review--photo:hover .review__sticker { transform: rotate(0deg); }
 .review__photo {
   display: block;
-  width: 72px;
+  width: 150px;
   height: auto;
   border: 3px solid #fff;
   border-radius: 10px;
   box-shadow: 0 5px 14px rgba(60, 55, 40, 0.18);
   cursor: zoom-in;
 }
-.review__sticker--alt .review__photo { width: 72px; }
+.review__sticker--alt .review__photo { width: 150px; }
+.review__sticker:only-child .review__photo { width: 180px; }
 .review__tape {
   position: absolute;
   top: -7px;
@@ -634,12 +635,12 @@
   .review-list blockquote.review { flex-basis: calc(100% - 56px); }
   .reviews__btn--prev { left: -4px; }
   .reviews__btn--next { right: -4px; }
-  .review--photo { flex-direction: column; gap: 12px; }
-  .review__stickers { flex-direction: row; align-self: center; align-items: flex-end; }
+  .review--photo { gap: 12px; }
   .review__sticker { transform: rotate(-2deg); }
-  .review__sticker--alt { transform: rotate(2deg); margin: 0 0 0 8px; }
-  .review__photo { width: 78px; }
-  .review__sticker--alt .review__photo { width: 78px; }
+  .review__sticker--alt { transform: rotate(2deg); margin: 6px 0 0; }
+  .review__photo { width: 100px; }
+  .review__sticker--alt .review__photo { width: 100px; }
+  .review__sticker:only-child .review__photo { width: 130px; }
 }
 
 .review-form {
