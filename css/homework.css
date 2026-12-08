@@ -1147,3 +1147,47 @@ main { flex: 1 0 auto; }
   #semenRoot .semen-mini { min-height: 36px; padding: 8px 12px; }
   #semenRoot .semen-word { flex-wrap: wrap; gap: 6px; }
 }
+/* --- штамп «Отправлено логопеду» --- */
+.florko-stamp {
+  position: relative;
+  max-width: 540px;
+  margin: 18px auto 10px;
+  padding: 13px 22px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #b4472c;
+  background: rgba(255, 251, 240, .78);
+  border: 3px double #b4472c;
+  outline: 2px solid #7a8450;
+  outline-offset: 3px;
+  border-radius: 14px;
+  transform: rotate(-5deg);
+  box-shadow: 0 10px 24px rgba(120, 90, 40, .16);
+}
+.florko-stamp__btn {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 4px 13px;
+  border: 1.5px solid #7a8450;
+  border-radius: 999px;
+  background: #fff;
+  color: #55602f;
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.florko-stamp__btn:hover { background: #f2f4e6; }
+.hw-diary__open.florko-entrance-locked,
+[data-sopen].florko-entrance-locked {
+  opacity: .55;
+  cursor: not-allowed;
+  filter: grayscale(.4);
+  pointer-events: none;
+}
