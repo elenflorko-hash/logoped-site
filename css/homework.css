@@ -1148,10 +1148,13 @@ main { flex: 1 0 auto; }
   #semenRoot .semen-word { flex-wrap: wrap; gap: 6px; }
 }
 /* --- штамп «Отправлено логопеду» --- */
+.florko-stamp-host { position: relative; }
 .florko-stamp {
-  position: relative;
-  max-width: 540px;
-  margin: 18px auto 10px;
+  position: absolute;
+  top: 50%;
+  right: 28px;
+  transform: translateY(-50%) rotate(-6deg);
+  z-index: 5;
   padding: 13px 22px;
   text-align: center;
   font-weight: 800;
@@ -1164,7 +1167,6 @@ main { flex: 1 0 auto; }
   outline: 2px solid #7a8450;
   outline-offset: 3px;
   border-radius: 14px;
-  transform: rotate(-5deg);
   box-shadow: 0 10px 24px rgba(120, 90, 40, .16);
 }
 .florko-stamp__btn {
