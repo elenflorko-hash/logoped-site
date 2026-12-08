@@ -32,18 +32,18 @@
     art: "Задание подготовит логопед и пришлёт после занятия."
   };
   var SHADOW = [
-    { id: "a1", name: "козёл", c: "img/shadow/a1_c.png", s: "img/shadow/a1_s.png" },
-    { id: "a2", name: "пёс", c: "img/shadow/a2_c.png", s: "img/shadow/a2_s.png" },
-    { id: "a3", name: "барашек", c: "img/shadow/a3_c.png", s: "img/shadow/a3_s.png" },
-    { id: "a4", name: "поросёнок", c: "img/shadow/a4_c.png", s: "img/shadow/a4_s.png" },
-    { id: "a5", name: "лошадка", c: "img/shadow/a5_c.png", s: "img/shadow/a5_s.png" },
-    { id: "a6", name: "корова", c: "img/shadow/a6_c.png", s: "img/shadow/a6_s.png" },
-    { id: "b1", name: "улитка", c: "img/shadow/b1_c.png", s: "img/shadow/b1_s.png" },
-    { id: "b2", name: "хамелеон", c: "img/shadow/b2_c.png", s: "img/shadow/b2_s.png" },
-    { id: "b3", name: "лягушка", c: "img/shadow/b3_c.png", s: "img/shadow/b3_s.png" },
-    { id: "b4", name: "ёжик", c: "img/shadow/b4_c.png", s: "img/shadow/b4_s.png" },
-    { id: "b5", name: "котёнок", c: "img/shadow/b5_c.png", s: "img/shadow/b5_s.png" },
-    { id: "b6", name: "щенок", c: "img/shadow/b6_c.png", s: "img/shadow/b6_s.png" }
+    { id: "a1", name: "пёс", c: "img/shadow/a1_c.png?v=2", s: "img/shadow/a1_s.png?v=2" },
+    { id: "a2", name: "кошка", c: "img/shadow/a2_c.png?v=2", s: "img/shadow/a2_s.png?v=2" },
+    { id: "a3", name: "поросёнок", c: "img/shadow/a3_c.png?v=2", s: "img/shadow/a3_s.png?v=2" },
+    { id: "a4", name: "барашек", c: "img/shadow/a4_c.png?v=2", s: "img/shadow/a4_s.png?v=2" },
+    { id: "a5", name: "корова", c: "img/shadow/a5_c.png?v=2", s: "img/shadow/a5_s.png?v=2" },
+    { id: "a6", name: "лошадка", c: "img/shadow/a6_c.png?v=2", s: "img/shadow/a6_s.png?v=2" },
+    { id: "b1", name: "хамелеон", c: "img/shadow/b1_c.png?v=2", s: "img/shadow/b1_s.png?v=2" },
+    { id: "b2", name: "улитка", c: "img/shadow/b2_c.png?v=2", s: "img/shadow/b2_s.png?v=2" },
+    { id: "b3", name: "ёжик", c: "img/shadow/b3_c.png?v=2", s: "img/shadow/b3_s.png?v=2" },
+    { id: "b4", name: "лягушка", c: "img/shadow/b4_c.png?v=2", s: "img/shadow/b4_s.png?v=2" },
+    { id: "b5", name: "щенок", c: "img/shadow/b5_c.png?v=2", s: "img/shadow/b5_s.png?v=2" },
+    { id: "b6", name: "котёнок", c: "img/shadow/b6_c.png?v=2", s: "img/shadow/b6_s.png?v=2" }
   ];
   var GAMES = [
     { id: "shadow", name: "Найди тень", sub: "Найди тень животного", ready: true,

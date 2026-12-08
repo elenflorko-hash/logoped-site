@@ -8,32 +8,30 @@ os.makedirs(OUT, exist_ok=True)
 A = os.path.join(SRC, "3f6c9562297338d8e1a191ab5728cc6f.jpg")
 B = os.path.join(SRC, "Без названия.png")
 
-def ink(cols, rows, px, x, y):
-    r, g, b = px[x, y]
-    if (r+g+b)/3 < 235 or (max(r,g,b)-min(r,g,b)) > 25:
-        cols[x] += 1
-        rows[y] += 1
+GROW_MAX = 40
+GROW_STEP = 2
 
-def row_profile(img):
-    px = img.convert("RGB").load()
-    w, h = img.size
-    rows = [0]*h
-    for y in range(h):
-        for x in range(0, w, 2):
-            ink([0]*w, rows, px, x, y)
-    return rows
+def is_ink(px):
+    r, g, b = px
+    return (r+g+b)/3 < 235 or (max(r,g,b)-min(r,g,b)) > 25
 
-def col_profile(img, x0, x1, y0, y1):
-    px = img.convert("RGB").load()
+def col_profile(px, y0, y1, x0, x1):
     cols = [0]*(x1-x0)
     for x in range(x0, x1):
         for y in range(y0, y1, 2):
-            r, g, b = px[x, y]
-            if (r+g+b)/3 < 235 or (max(r,g,b)-min(r,g,b)) > 25:
+            if is_ink(px[x, y]):
                 cols[x-x0] += 1
     return cols
 
-def bands(profile, gap=8):
+def row_profile(px, x0, x1, y0, y1):
+    rows = [0]*(y1-y0)
+    for y in range(y0, y1):
+        for x in range(x0, x1, 2):
+            if is_ink(px[x, y]):
+                rows[y-y0] += 1
+    return rows
+
+def bands(profile, gap=6):
     mx = max(profile)
     thr = max(12, int(mx*0.10))
     res = []
@@ -49,43 +47,98 @@ def bands(profile, gap=8):
                 if zero > gap:
                     res.append((start, i-zero)); start = None
     if start is not None: res.append((start, len(profile)-1))
-    return res, thr
+    return res
 
-OVERRIDE = {
-    ("b", 0, 1, 0): (457, 46, 675, 412),
-    ("b", 1, 1, 0): (465, 977, 678, 1297),
-}
+def ring_white(px, w, h, x0, y0, x1, y1):
+    for y in range(y0, y1):
+        for x in (x0-1, x1):
+            if 0 <= x < w and is_ink(px[x, y]):
+                return False
+    for x in range(x0, x1):
+        for y in (y0-1, y1):
+            if 0 <= y < h and is_ink(px[x, y]):
+                return False
+    return True
 
-def proc(path, tag):
-    img = Image.open(path).convert("RGB")
+def grow(px, w, h, box):
+    x0, y0, x1, y1 = box
+    grown = 0
+    while grown < GROW_MAX:
+        if ring_white(px, w, h, x0, y0, x1, y1):
+            return (max(0, x0-GROW_STEP), max(0, y0-GROW_STEP),
+                    min(w, x1+GROW_STEP), min(h, y1+GROW_STEP))
+        x0 = max(0, x0-GROW_STEP); y0 = max(0, y0-GROW_STEP)
+        x1 = min(w, x1+GROW_STEP); y1 = min(h, y1+GROW_STEP)
+        grown += GROW_STEP
+    return (x0, y0, x1, y1)
+
+def split_two(profile):
+    thr = max(12, int(max(profile)*0.10))
+    ink = [v > thr for v in profile]
+    runs = []
+    start = None
+    for i, v in enumerate(ink):
+        if not v:
+            if start is None: start = i
+        else:
+            if start is not None: runs.append((start, i-1)); start = None
+    if start is not None: runs.append((start, len(profile)-1))
+    runs = [r for r in runs if r[1]-r[0] >= 3]
+    if not runs:
+        raise AssertionError("no white gap")
+    div = max(runs, key=lambda r: r[1]-r[0])
+    mid = (div[0]+div[1])//2
+    first = next(i for i, v in enumerate(ink) if v)
+    last = next(i for i in range(len(profile)-1, -1, -1) if ink[i])
+    return [(first, mid), (mid+1, last)]
+
+def trim_edges(img, px, h, bx0, bx1):
+    cb = col_profile(px, 0, h, bx0, bx1)
+    while cb and cb[0] > h*0.45:
+        cb = cb[1:]; bx0 += 1
+    while cb and cb[-1] > h*0.45:
+        cb = cb[:-1]; bx1 -= 1
+    return bx0, bx1
+
+def proc(path, tag, rot):
+    img = Image.open(path).convert("RGB").transpose(rot)
+    px = img.load()
     w, h = img.size
-    rows = row_profile(img)
-    rb, thr = bands(rows, 8)
-    mx = max(rows)
-    rb = [b for b in rb if b[1]-b[0] > h*0.06 and sum(rows[b[0]:b[1]+1])/(b[1]-b[0]) < 0.8*mx]
-    rb.sort(key=lambda b: b[1]-b[0], reverse=True)
-    rb = sorted(rb[:4])
-    print(tag, w, h, "thr", thr, "rowbands:", rb)
-    assert len(rb) == 4, (tag, rb)
-    half = 2
-    blocks = [(rb[0][0], rb[half-1][1]), (rb[half][0], rb[-1][1])]
-    for bi, (by0, by1) in enumerate(blocks):
-        cols = col_profile(img, 0, w, by0, by1)
-        cb, _ = bands(cols, 6)
-        cb = [b for b in cb if b[1]-b[0] > w*0.10]
-        cb.sort(key=lambda b: b[1]-b[0], reverse=True)
-        cb = sorted(cb[:3])
-        print("  block", bi, "cols:", cb)
-        assert len(cb) == 3, (tag, bi, cb)
-        cellrows = [r for r in rb if r[0] >= by0-1 and r[1] <= by1+1]
-        for ci, (cx0, cx1) in enumerate(cb):
-            for ri, (ry0, ry1) in enumerate(cellrows):
-                cx0, ry0, cx1, ry1 = OVERRIDE.get((tag, bi, ci, ri), (cx0, ry0, cx1, ry1))
-                t = img.crop((cx0, ry0, cx1, ry1))
+    cb = col_profile(px, 0, h, 0, w)
+    bb = split_two(cb)
+    bb = [trim_edges(img, px, h, x0, x1) for (x0, x1) in bb]
+    bb = [(x0, x1) for (x0, x1) in bb if x1-x0 > w*0.25]
+    print(tag, w, h, "blocks:", bb)
+    assert len(bb) == 2, (tag, bb)
+    for bi, (bx0, bx1) in enumerate(bb):
+        idx = 0
+        rb = row_profile(px, bx0, bx1, 0, h)
+        rws = bands(rb, 8)
+        rws = [b for b in rws if b[1]-b[0] > h*0.08]
+        print("  block rows:", rws)
+        assert len(rws) == 3, (tag, rws)
+        cc = col_profile(px, rws[0][0], rws[-1][1], bx0, bx1)
+        cls = bands(cc, 6)
+        bw = bx1-bx0
+        cls = [b for b in cls if b[1]-b[0] > bw*0.18]
+        print("  block cols:", cls)
+        assert len(cls) == 2, (tag, cls)
+        for (ry0, ry1) in rws:
+            for (cx0, cx1) in cls:
+                ox, oy = bx0+cx0, ry0
+                t = img.crop((ox, oy, bx0+cx1, ry1))
                 lb = t.convert("L").point(lambda v: 0 if v < 235 else 255)
-                bb = lb.getbbox()
-                if bb: t = t.crop(bb)
-                t.save(os.path.join(OUT, "%s%d_%d.png" % (tag, bi, ci*2+ri)))
+                bbox = lb.getbbox()
+                if not bbox:
+                    print("empty cell", tag, bi, idx); idx += 1; continue
+                abox = (ox+bbox[0], oy+bbox[1], ox+bbox[2], oy+bbox[3])
+                box = grow(px, w, h, abox)
+                box = (max(bx0, box[0]), max(0, ry0-10),
+                       min(bx0+bw, box[2]), min(h, ry1+10))
+                t = img.crop(box)
+                t.save(os.path.join(OUT, "%s%d_%d.png" % (tag, bi, idx)))
+                idx += 1
+        assert idx == 6, (tag, bi, idx)
 
 def saturation(p):
     im = Image.open(p).convert("RGB")
@@ -97,16 +150,15 @@ def saturation(p):
             tot += max(r,g,b)-min(r,g,b); n += 1
     return tot/max(n,1)
 
-for path, tag in ((A, "a"), (B, "b")):
-    proc(path, tag)
-    for idx in range(6):
-        p0 = os.path.join(OUT, "%s0_%d.png" % (tag, idx))
-        p1 = os.path.join(OUT, "%s1_%d.png" % (tag, idx))
-        if not (os.path.exists(p0) and os.path.exists(p1)):
-            print("missing", tag, idx); continue
-        s0, s1 = saturation(p0), saturation(p1)
-        color, shadow = (p0, p1) if s0 > s1 else (p1, p0)
-        for src, dst in ((color, "%s%d_c.png" % (tag, idx+1)), (shadow, "%s%d_s.png" % (tag, idx+1))):
-            t = Image.open(src); t.thumbnail((440, 440)); t.save(os.path.join(OUT, dst))
-        os.remove(p0); os.remove(p1)
-print(sorted(os.listdir(OUT)))
+if __name__ == "__main__":
+    for path, tag in ((A, "a"), (B, "b")):
+        proc(path, tag, Image.ROTATE_270)
+        for i in range(6):
+            p0 = os.path.join(OUT, "%s0_%d.png" % (tag, i))
+            p1 = os.path.join(OUT, "%s1_%d.png" % (tag, i))
+            s0, s1 = saturation(p0), saturation(p1)
+            color, shadow = (p0, p1) if s0 > s1 else (p1, p0)
+            for src, dst in ((color, "%s%d_c.png" % (tag, i+1)), (shadow, "%s%d_s.png" % (tag, i+1))):
+                t = Image.open(src); t.thumbnail((440, 440)); t.save(os.path.join(OUT, dst))
+            os.remove(p0); os.remove(p1)
+    print(sorted(os.listdir(OUT)))
