@@ -188,7 +188,7 @@ h1 svg, h2 svg, h3 svg { width: 18px; height: 18px; max-width: 18px; max-height:
 
 .hero__photo img {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -198,7 +198,7 @@ h1 svg, h2 svg, h3 svg { width: 18px; height: 18px; max-width: 18px; max-height:
 
 .hero__photo img.is-placeholder { object-fit: contain; }
 
-.hero__slides { position: relative; aspect-ratio: 4 / 5; }
+.hero__slides { position: relative; aspect-ratio: 3 / 4; }
 
 .hero__photo .hero__slide {
   position: absolute;
