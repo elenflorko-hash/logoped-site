@@ -1203,3 +1203,344 @@ main { flex: 1 0 auto; }
   filter: grayscale(.4);
   pointer-events: none;
 }
+
+/* ---- Эндрю: «Неречевой слух» — игра-выбор (карточки + звук) ---- */
+#endryuRoot .edx-hear__panel{background:#f8f4ec;border:1.5px solid #e2d9c8;border-radius:20px;padding:10px 14px 12px;display:flex;flex-direction:column;gap:10px;overflow:visible;height:auto;box-shadow:0 0 0 4px rgba(232,220,192,.25),0 4px 12px rgba(90,60,10,.06)}
+#endryuRoot .edx-hear__panel,#endryuRoot .edx-hear__row1,#endryuRoot .edx-hear__count{max-height:none;overflow:visible}
+#endryuRoot .edx-hear__row1{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;height:auto;overflow:visible}
+#endryuRoot .edx-hear__play{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;padding:10px 18px;border-radius:999px;border:1px solid #55673f;background:radial-gradient(circle at 82% 15%,rgba(255,255,255,.22),transparent 45%),linear-gradient(180deg,#8ba376,#6b7f59);color:#fdfbf3;font-family:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;box-shadow:0 0 0 4px rgba(107,127,89,.16),0 6px 14px rgba(60,80,40,.28)}
+#endryuRoot .edx-hear__play svg{width:26px;height:26px}
+#endryuRoot .edx-hear__grp{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+#endryuRoot .edx-hear__steps{display:inline-flex;align-items:center;gap:5px}
+#endryuRoot .edx-hear__step{width:34px;height:34px;border-radius:50%;border:1px solid #55673f;background:radial-gradient(circle at 78% 16%,rgba(255,255,255,.25),transparent 45%),linear-gradient(180deg,#8ba376,#6b7f59);color:#fdfbf3;font-family:inherit;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 3px 8px rgba(60,80,40,.3)}
+#endryuRoot .edx-hear__step.is-on{border-color:#a96a26;background:radial-gradient(circle at 78% 16%,rgba(255,255,255,.3),transparent 45%),linear-gradient(180deg,#e2a05a,#d4893b)}
+#endryuRoot .edx-hear__sel{appearance:none;-webkit-appearance:none;padding:8px 30px 8px 12px;border-radius:14px;border:1.5px solid #a89a72;background:#fffdf8 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%236b7f59' stroke-width='2' stroke-linecap='round'/></svg>") no-repeat right 10px center;color:#5c4a28;font:inherit;font-weight:700;cursor:pointer;max-width:230px;white-space:nowrap}
+#endryuRoot .edx-hear__next{padding:9px 16px;border-radius:999px;border:1px solid #a96a26;background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.25),transparent 45%),linear-gradient(180deg,#e2a05a,#d4893b);color:#fffaf2;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 3px 9px rgba(140,85,25,.3)}
+#endryuRoot .edx-hear__shuf{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:#5c6a49;font-size:.95rem;cursor:pointer;user-select:none;white-space:nowrap}
+#endryuRoot .edx-hear__shuf input{width:18px;height:18px;accent-color:#6b7f59}
+#endryuRoot .edx-hear__count{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;background:#fffdf8;border:1.5px solid #e2d9c8;border-radius:999px;padding:7px 14px;font-weight:700;color:#5c4a28;font-size:1rem}
+#endryuRoot .edx-hear__count svg{width:22px;height:22px;color:#e9b949}
+#endryuRoot .edx-video-card{display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:18px;margin:14px 0 6px;background:#f8f4ec;border:1.5px solid #e2d9c8;box-shadow:0 4px 12px rgba(90,60,10,.08)}
+#endryuRoot .edx-video-card__pic{width:300px;height:225px;object-fit:cover;border-radius:14px;flex-shrink:0;border:1px solid #d8cfbc;background:#fff}
+#endryuRoot .edx-video-card__video{width:300px;height:225px}
+#endryuRoot .edx-video-card__body{display:flex;flex-direction:column;gap:6px;min-width:0}
+#endryuRoot .edx-video-card__badge{align-self:flex-start;padding:3px 10px;border-radius:999px;background:#d4893b;color:#fffaf2;font-weight:800;font-size:.78rem;letter-spacing:.3px}
+#endryuRoot .edx-video-card__title{font-weight:800;font-size:1.05rem;color:#5c4a28}
+#endryuRoot .edx-video-card__who{font-weight:700;font-size:.9rem;color:#6b7f59}
+#endryuRoot .edx-video-card__note{margin:2px 0 8px;color:#5c5848;font-size:.92rem;line-height:1.5}
+#endryuRoot .edx-video__link{display:inline-flex;align-items:center;align-self:flex-start;padding:9px 16px;border-radius:999px;border:1px solid #a96a26;background:linear-gradient(180deg,#e2a05a,#d4893b);color:#fffaf2;font-weight:800;font-size:.95rem;text-decoration:none;white-space:nowrap;box-shadow:0 3px 9px rgba(140,85,25,.3)}
+#endryuRoot .edx-video__link:hover{filter:brightness(1.05)}
+@media (max-width:640px){
+  #endryuRoot .edx-video-card{flex-direction:column;align-items:flex-start;gap:12px}
+}
+#endryuRoot .edx-hear__grid{display:grid;gap:8px;margin-top:8px}
+#endryuRoot .edx-hear__grid.g2{grid-template-columns:repeat(2,1fr)}
+#endryuRoot .edx-hear__grid.g3{grid-template-columns:repeat(3,1fr)}
+#endryuRoot .edx-hear__grid.g4{grid-template-columns:repeat(4,1fr)}
+#endryuRoot .edx-hear__card{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0;border:1px solid #d8cfbc;border-radius:12px;background:#fff;cursor:pointer;padding:4px;box-shadow:0 3px 8px rgba(90,60,10,.10);transition:transform .12s ease,box-shadow .2s ease}
+#endryuRoot .edx-hear__card:hover{transform:translateY(-2px);box-shadow:0 7px 16px rgba(90,60,10,.16)}
+#endryuRoot .edx-hear__card img{width:auto;max-width:100%;height:auto;object-fit:contain;background:#fff;border-radius:10px}
+#endryuRoot .edx-hear__grid.r1 .edx-hear__card img,#endryuRoot .edx-hear__grid.r1 .edx-hear__emoji{max-height:calc(100svh - 370px)}
+#endryuRoot .edx-hear__grid.r2 .edx-hear__card img,#endryuRoot .edx-hear__grid.r2 .edx-hear__emoji{max-height:calc((100svh - 390px) / 2)}
+#endryuRoot .edx-hear__emoji{font-size:3.2rem;line-height:1}
+#endryuRoot .edx-hear__card.is-found{border-color:#79805f;box-shadow:0 0 0 3px rgba(121,128,95,.28),0 4px 12px rgba(90,60,10,.12)}
+#endryuRoot .edx-hear__lbl{display:none;position:absolute;left:8px;right:8px;bottom:8px;background:rgba(255,253,248,.92);border-radius:10px;padding:4px 6px;font-weight:800;font-size:.95rem;color:#4d5746;text-align:center}
+#endryuRoot .edx-hear__card.is-found .edx-hear__lbl{display:block}
+#endryuRoot .edx-hear__star{display:none;position:absolute;top:-10px;right:-8px;width:36px;height:36px;background:#f4d35e;border:2px solid #c89d3c;border-radius:50%;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(150,110,20,.35);z-index:2}
+#endryuRoot .edx-hear__star svg{width:20px;height:20px;color:#8a6d3b}
+#endryuRoot .edx-hear__card.is-found .edx-hear__star{display:inline-flex}
+#endryuRoot .edx-hear__card.is-wiggle{animation:edxWiggle .5s ease}
+@keyframes edxWiggle{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+#endryuRoot .edx-hear__name{min-height:34px;text-align:center;font-weight:800;font-size:1.6rem;color:#3c6b2e;margin:12px 0 2px}
+#endryuRoot .edx-hear__end{text-align:center;margin-top:14px;font-size:1.3rem;font-weight:800;color:#3c6b2e}
+#endryuRoot .edx-hear__endbtns{display:flex;gap:12px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+@media (max-width:640px){
+  #endryuRoot .edx-hear__row1{flex-wrap:wrap}
+  #endryuRoot .edx-hear__grid{grid-template-columns:repeat(2,1fr)}
+  #endryuRoot .edx-hear__grid.r2 .edx-hear__card img,#endryuRoot .edx-hear__grid.r2 .edx-hear__emoji{max-height:calc((100svh - 400px) / 2)}
+  #endryuRoot .edx-hear__play{width:100%;justify-content:center;font-size:1.1rem}
+  #endryuRoot .edx-hear__count{margin-left:0}
+}
+
+/* --- «Закрой игрушку»: слухоречевая память (Когнитивка Эндрю) --- */
+#endryuRoot .edx-tp{display:flex;flex-direction:column;gap:5px}
+#endryuRoot .edx-tp__note{margin:0;color:var(--ink-soft);font-size:.84rem;line-height:1.3}
+#endryuRoot .edx-tp__row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#endryuRoot .edx-tp__act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+#endryuRoot .edx-sg__bar .edx-tp__act .edx-play{padding:6px 14px;font-size:.87rem}
+/* «Найди тень» и мини-игры Когнитивки: ровные квадратные рамки, картинки без растяжения */
+#endryuRoot .edx-sg__opts .edx-sg__opt,#endryuRoot .edx-sg__who .edx-sg__color{aspect-ratio:1 / 1;width:100%;max-width:170px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#endryuRoot .edx-sg__opts .edx-sg__opt img,#endryuRoot .edx-sg__who .edx-sg__color img{max-width:82%;max-height:82%;width:auto;height:auto;object-fit:contain;image-rendering:auto}
+#endryuRoot .edx-tp__lv{display:flex;gap:6px;flex-wrap:wrap}
+#endryuRoot .edx-tp__lvl{border:1.5px solid var(--line);background:var(--surface);color:var(--ink-soft);font-weight:800;font-size:.85rem;padding:5px 12px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+#endryuRoot .edx-tp__lvl:hover{border-color:#c89d3c}
+#endryuRoot .edx-tp__lvl.is-on{background:var(--olive);border-color:var(--olive-dark);color:#fff}
+#endryuRoot .edx-tp__boards{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#endryuRoot .edx-tp__bsel{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;font-size:.86rem;font-family:inherit;padding:6px 30px 6px 12px;border-radius:999px;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b6552' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+#endryuRoot .edx-tp__bsel:hover{border-color:#c89d3c}
+#endryuRoot .edx-tp__field{display:flex;align-items:stretch;gap:12px;border:2px solid var(--line);border-radius:18px;background:var(--surface);padding:14px}
+#endryuRoot .edx-tp__board{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-content:start;position:relative;z-index:1}
+#endryuRoot .edx-tp__scatter{flex:0 0 216px;position:relative;min-height:344px}
+#endryuRoot .edx-tp__cell{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;border:2px dashed #d7cfae;border-radius:12px;background:#fdfcf7;padding:6px 4px;cursor:pointer;transition:border-color .2s,background .2s}
+#endryuRoot .edx-tp__cell img{width:auto;max-width:100%;height:auto;max-height:96px;object-fit:contain}
+#endryuRoot .edx-tp__cell:hover{border-color:#c89d3c;background:#fdf6e4}
+#endryuRoot .edx-tp__cell.is-wrong{border-color:#c0392b;background:#fdeeea;animation:edxWiggle .5s ease}
+#endryuRoot .edx-tp__cell.is-ok{border-color:var(--olive-dark);background:#f1f6e6}
+#endryuRoot .edx-tp__fchip{position:absolute;left:50%;top:50%;width:54%;aspect-ratio:1/1;transform:translate(-50%,-50%) rotate(-7deg);border-radius:50%;background:var(--chipf);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.32),0 5px 9px rgba(44,42,36,.35);pointer-events:none}
+#endryuRoot .edx-tp__chip{position:absolute;width:60px;height:60px;border:2px solid rgba(0,0,0,.12);border-radius:50%;padding:0;pointer-events:auto;touch-action:none;z-index:5;background:var(--chipc);box-shadow:inset 0 -9px 0 rgba(0,0,0,.14),inset 0 6px 0 rgba(255,255,255,.28),0 5px 9px rgba(44,42,36,.22);transform:rotate(var(--rot,0deg));transition:transform .18s,box-shadow .18s}
+#endryuRoot .edx-tp__chip:nth-child(1){right:138px;top:2px;--rot:-9deg}
+#endryuRoot .edx-tp__chip:nth-child(2){right:78px;top:12px;--rot:6deg}
+#endryuRoot .edx-tp__chip:nth-child(3){right:16px;top:3px;--rot:5deg}
+#endryuRoot .edx-tp__chip:nth-child(4){right:138px;top:88px;--rot:-7deg}
+#endryuRoot .edx-tp__chip:nth-child(5){right:78px;top:98px;--rot:10deg}
+#endryuRoot .edx-tp__chip:nth-child(6){right:16px;top:90px;--rot:-5deg}
+#endryuRoot .edx-tp__chip:nth-child(7){right:138px;top:174px;--rot:7deg}
+#endryuRoot .edx-tp__chip:nth-child(8){right:78px;top:184px;--rot:-11deg}
+#endryuRoot .edx-tp__chip:nth-child(9){right:16px;top:176px;--rot:6deg}
+#endryuRoot .edx-tp__chip:nth-child(10){right:138px;top:262px;--rot:-8deg}
+#endryuRoot .edx-tp__chip:nth-child(11){right:78px;top:272px;--rot:9deg}
+#endryuRoot .edx-tp__chip:nth-child(12){right:16px;top:264px;--rot:-5deg}
+#endryuRoot .edx-tp__chip:hover{transform:rotate(var(--rot,0deg)) translateY(-2px) scale(1.07)}
+#endryuRoot .edx-tp__chip.is-sel{transform:rotate(var(--rot,0deg)) translateY(-5px) scale(1.16);box-shadow:0 0 0 4px rgba(200,157,60,.55),0 5px 10px rgba(44,42,36,.3),inset 0 -7px 0 rgba(0,0,0,.14),inset 0 5px 0 rgba(255,255,255,.28)}
+#endryuRoot .edx-tp__chip.is-wiggle{animation:edxWiggle .5s ease}
+#endryuRoot .edx-tp__chip.is-used{visibility:hidden}
+#endryuRoot .edx-tp__ghost{z-index:9;visibility:visible;transform:none;transition:none;cursor:grabbing}
+#endryuRoot .edx-tp__cell.is-hover{border-color:#c89d3c;background:#fdf0d2}
+#endryuRoot .edx-tp__task{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;border:2px solid #c89d3c;background:#fdf6e4;border-radius:16px;padding:10px 14px}
+#endryuRoot .edx-tp.is-flash .edx-tp__task{animation:tpFlash 1s ease-in-out 2}
+#endryuRoot .edx-tp__cap{color:#9c7b2b;font-weight:800;font-size:.74rem;text-transform:uppercase;letter-spacing:.5px}
+#endryuRoot .edx-tp__text{color:var(--ink);font-weight:800;font-size:1.18rem;line-height:1.4}
+#endryuRoot .edx-tp__steps{display:flex;gap:7px;flex-wrap:wrap}
+#endryuRoot .edx-tp__step{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);font-weight:700;font-size:.83rem;color:var(--ink-soft);transition:border-color .2s,background .2s}
+#endryuRoot .edx-tp__num{width:19px;height:19px;flex:none;display:grid;place-items:center;border-radius:50%;background:#eef1e5;color:var(--olive-dark);font-size:.72rem;font-weight:800}
+#endryuRoot .edx-tp__dot{width:13px;height:13px;flex:none;border-radius:50%;background:var(--chipc);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+#endryuRoot .edx-tp__dot--any{background:repeating-conic-gradient(#d8d2c2 0 45deg,#fffdf7 45deg 90deg);box-shadow:inset 0 0 0 1.5px #cfc7b2}
+#endryuRoot .edx-tp__step.is-cur{border-color:#c89d3c;box-shadow:0 0 0 3px rgba(200,157,60,.22);color:var(--ink)}
+#endryuRoot .edx-tp__step.is-ok{border-color:var(--olive-dark);background:#f1f6e6;color:var(--olive-dark)}
+#endryuRoot .edx-tp__fb{margin:0;font-weight:700;font-size:.95rem}
+#endryuRoot .edx-tp__fb.is-ok{color:var(--olive-dark)}
+#endryuRoot .edx-tp__fb.is-bad{color:#b3402f}
+@keyframes tpFlash{0%,100%{box-shadow:0 0 0 0 rgba(200,157,60,0)}50%{box-shadow:0 0 0 7px rgba(200,157,60,.35)}}
+/* --- «Онтогенез»: анкета развития для мамы --- */
+#endryuRoot .edx-onto__sec{border:1.5px solid var(--line);border-radius:14px;background:var(--surface);padding:10px 12px 12px;margin-top:10px}
+#endryuRoot .edx-onto__head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 8px;padding:8px 12px;background:linear-gradient(90deg,#efe6d2,#fff);border-left:5px solid var(--olive);border-radius:10px}
+#endryuRoot .edx-onto__head b{font-size:1.02rem;color:#4c3a12}
+#endryuRoot .edx-onto__badge{flex:none;font-weight:800;font-size:.74rem;color:#fff;background:#c0392b;border-radius:999px;padding:3px 10px}
+#endryuRoot .edx-onto__head span{font-size:.8rem;color:var(--ink-soft)}
+#endryuRoot .edx-onto__tabs{display:inline-flex;gap:6px;margin:0 0 0 8px}
+#endryuRoot .edx-onto__tab{border:2px solid #b9c8a5;background:#f3f7ec;color:#4b5b33;font-family:inherit;font-weight:800;font-size:.8rem;padding:5px 13px;border-radius:999px;cursor:pointer}
+#endryuRoot .edx-onto__tab.is-on{background:var(--olive);border-color:var(--olive);color:#fff;box-shadow:0 2px 0 var(--olive-dark)}
+#endryuRoot .edx-onto__item{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:7px 0;border-bottom:1px dashed var(--line)}
+#endryuRoot .edx-onto__item:last-of-type{border-bottom:0}
+#endryuRoot .edx-onto__item.is-no .edx-onto__q{color:#b3402f}
+#endryuRoot .edx-onto__age{flex:none;min-width:64px;text-align:center;font-weight:800;font-size:.74rem;color:#6b4f1d;background:#efe6d2;border-radius:999px;padding:3px 8px}
+#endryuRoot .edx-onto__grp{display:inline-block;font-weight:800;font-size:.76rem;color:#6b4f1d;background:#efe6d2;border-radius:999px;padding:3px 12px;margin:8px 0 2px}
+#endryuRoot .edx-onto__dims{display:flex;align-items:center;gap:12px;flex:none;flex-wrap:wrap}
+#endryuRoot .edx-onto__dim{display:flex;align-items:center;gap:6px}
+#endryuRoot .edx-onto__dim>span{font-size:.72rem;font-weight:700;color:var(--ink-soft);white-space:nowrap}
+#endryuRoot .edx-onto__q{margin:0;flex:1 1 220px;min-width:0;font-weight:600;font-size:.92rem;line-height:1.35;color:var(--ink)}
+#endryuRoot .edx-onto__btns{display:flex;gap:6px;flex:none}
+#endryuRoot .edx-onto__b{border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);font-family:inherit;font-weight:800;font-size:.8rem;padding:6px 12px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+#endryuRoot .edx-onto__b--yes.is-on{background:var(--olive);border-color:var(--olive-dark);color:#fff}
+#endryuRoot .edx-onto__b--no.is-on{background:#c0392b;border-color:#a02f23;color:#fff}
+#endryuRoot .edx-onto__b--nf.is-on{background:#8d8674;border-color:#6f6a5b;color:#fff}
+#endryuRoot .edx-onto__tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+#endryuRoot .edx-onto__note{flex:1 1 220px;min-width:0;resize:vertical;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;font-size:.86rem;padding:7px 10px}
+#endryuRoot .edx-onto__give{flex:none;border:0;background:var(--olive);color:#fff;font-family:inherit;font-weight:800;font-size:.82rem;padding:8px 16px;border-radius:999px;cursor:pointer;box-shadow:0 2px 0 var(--olive-dark)}
+#endryuRoot .edx-onto__give.is-on{background:#efe6d2;color:#6b4f1d;box-shadow:none}
+#endryuRoot .edx-onto__sent{margin:6px 0 0;font-size:.8rem;font-weight:700;color:var(--olive-dark)}
+@media (max-width:760px){
+  #endryuRoot .edx-tp__field{flex-direction:column;padding:10px 10px 12px}
+  #endryuRoot .edx-tp__board{gap:7px}
+  #endryuRoot .edx-tp__cell{padding:5px 3px}
+  #endryuRoot .edx-tp__cell img{max-height:74px}
+  #endryuRoot .edx-tp__scatter{flex:none;display:flex;flex-wrap:wrap;gap:16px 18px;justify-content:center;min-height:0;margin-top:14px}
+  #endryuRoot .edx-tp__chip{position:static;width:42px;height:42px}
+  #endryuRoot .edx-tp__text{font-size:1.04rem}
+  #endryuRoot .edx-tp__act{margin-left:0}
+}
+
+/* --- «Что лишнее?» (Когнитивка Эндрю) --- */
+#endryuRoot .edx-sg__opt{position:relative}
+#endryuRoot .edx-sg__opt.is-win{border-color:#c89d3c;background:rgba(244,211,94,.35);animation:edxBounce .6s ease}
+#endryuRoot .edx-sg__opt.is-group{border-color:#5faf4e;background:rgba(141,214,121,.24)}
+#endryuRoot .edx-sg__opt.is-wiggle{animation:edxWiggle .5s ease}
+#endryuRoot .edx-odd__star{display:none;position:absolute;top:-10px;right:-8px;width:36px;height:36px;background:#f4d35e;border:2px solid #c89d3c;border-radius:50%;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(150,110,20,.35);z-index:2}
+#endryuRoot .edx-odd__star svg{width:20px;height:20px;color:#8a6d3b}
+#endryuRoot .edx-sg__opt.is-win .edx-odd__star{display:inline-flex}
+@keyframes edxBounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}50%{transform:translateY(-4px)}70%{transform:translateY(-9px)}}
+
+/* --- «Волшебный сундучок глаголов» (Глагольный тренинг Эндрю) --- */
+#endryuRoot .vb{margin-top:6px}
+#endryuRoot .vb-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+#endryuRoot .vb-strip{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;background:#f8f4ec;border:1.5px solid #e2d9c8;border-radius:999px;padding:6px 8px}
+#endryuRoot .vb-pick{width:54px;height:46px;border-radius:14px;border:1.5px solid transparent;background:#fff;cursor:pointer;padding:4px;transition:border-color .15s,background .15s,transform .12s;box-shadow:0 2px 6px rgba(90,60,10,.08)}
+#endryuRoot .vb-pick svg{width:100%;height:100%;pointer-events:none}
+#endryuRoot .vb-pick:hover{transform:translateY(-2px)}
+#endryuRoot .vb-pick.is-cur{border-color:#c89d3c;background:#fdf3dd;box-shadow:0 0 0 3px rgba(200,157,60,.28)}
+#endryuRoot .vb-count{margin-left:4px;font-weight:800;font-size:.92rem;color:#5c4a28;white-space:nowrap}
+#endryuRoot .vb-dots{display:inline-flex;gap:6px;margin-left:auto}
+#endryuRoot .vb-dot{width:30px;height:30px;border-radius:50%;border:1.5px solid #cfc4a9;background:#fff;color:#8d8674;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.85rem}
+#endryuRoot .vb-dot.is-on{background:var(--olive);border-color:var(--olive-dark);color:#fff}
+#endryuRoot .vb-steptitle{margin:2px 0 8px;font-weight:800;font-size:1.05rem;color:#4c3a12}
+#endryuRoot .vb-hint{border:1px solid #e4d9b8;border-left:4px solid #d9b45a;background:#f8f3e2;border-radius:10px;padding:9px 14px;font-size:.95rem;line-height:1.5;color:var(--ink);margin-bottom:8px}
+#endryuRoot .vb-hint--warm{border-color:#ecc18a;border-left-color:#d4893b;background:#fdeeda;color:#8a5a1d;font-weight:700}
+#endryuRoot .vb-hint--wait{border-color:#c6d3ae;border-left-color:#6b7f59;background:#eef3e6;color:#41502c;font-weight:700}
+#endryuRoot .vb-stage{position:relative;width:-moz-fit-content;width:fit-content;max-width:100%;margin:0 auto;transition:transform .12s}
+#endryuRoot .vb-stage>svg{display:block;width:min(52vw,225px);height:auto;overflow:visible}
+#endryuRoot .vb-big{display:block;width:100%;border:0;background:none;padding:0;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+#endryuRoot .vb-act{display:block;margin:6px auto 0;width:-moz-fit-content;width:fit-content;padding:6px 16px;border-radius:999px;background:#fdeeda;border:1.5px solid #e2a05a;color:#a96a26;font-weight:800;font-size:1.05rem}
+#endryuRoot .vb-art,#endryuRoot .vb-ball{transform-box:view-box}
+#endryuRoot .vb-anim-hammer .vb-art{transform-origin:69px 112px}
+#endryuRoot .vb-anim-hammer.vb-run .vb-art{animation:vbHammer .6s ease}
+@keyframes vbHammer{0%{transform:rotate(0)}30%{transform:rotate(-26deg)}55%{transform:rotate(7deg)}70%{transform:rotate(-14deg)}85%{transform:rotate(3deg)}100%{transform:rotate(0)}}
+#endryuRoot .vb-anim-brush .vb-art{transform-origin:70px 65px}
+#endryuRoot .vb-anim-brush.vb-run .vb-art{animation:vbBrush .6s ease}
+@keyframes vbBrush{0%{transform:translateX(0)}20%{transform:translateX(14px)}45%{transform:translateX(-14px)}65%{transform:translateX(10px)}85%{transform:translateX(-6px)}100%{transform:translateX(0)}}
+#endryuRoot .vb-anim-bell .vb-art{transform-origin:69px 20px}
+#endryuRoot .vb-anim-bell.vb-run .vb-art{animation:vbBell .7s ease}
+@keyframes vbBell{0%{transform:rotate(0)}15%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-5deg)}100%{transform:rotate(0)}}
+#endryuRoot .vb-anim-cup .vb-art{transform-origin:85px 92px}
+#endryuRoot .vb-anim-cup.vb-run .vb-art{animation:vbCup .65s ease}
+@keyframes vbCup{0%{transform:rotate(0)}40%{transform:rotate(-36deg)}65%{transform:rotate(-30deg)}100%{transform:rotate(0)}}
+#endryuRoot .vb-anim-ball .vb-ball{transform-origin:40px 22px}
+#endryuRoot .vb-anim-ball.vb-run .vb-ball{animation:vbBall .7s ease}
+@keyframes vbBall{0%{transform:translate(0) rotate(0)}55%{transform:translate(62px,60px) rotate(340deg)}70%{transform:translate(46px,43px) rotate(300deg)}85%{transform:translate(56px,53px) rotate(330deg)}100%{transform:translate(0) rotate(0)}}
+#endryuRoot .vb-anim-drum .vb-art{transform-origin:70px 78px}
+#endryuRoot .vb-anim-drum.vb-run .vb-art{animation:vbDrum .55s ease}
+@keyframes vbDrum{0%{transform:rotate(0)}25%{transform:rotate(-9deg)}50%{transform:rotate(0)}75%{transform:rotate(9deg)}100%{transform:rotate(0)}}
+#endryuRoot .vb-pop{position:absolute;left:50%;top:8%;transform:translate(-50%,-50%) scale(.4);opacity:0;font-weight:900;font-size:min(9vw,44px);letter-spacing:1px;color:#b3541f;text-shadow:0 2px 0 #fff,0 0 14px rgba(255,255,255,.9);white-space:nowrap;pointer-events:none;z-index:3}
+#endryuRoot .vb-pop-on{animation:vbPop .9s ease}
+@keyframes vbPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}22%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}38%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-72%) scale(1)}}
+#endryuRoot .vb-btns{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+#endryuRoot .vb-btn{border-radius:999px;font-family:inherit;font-weight:800;cursor:pointer;transition:transform .12s,box-shadow .2s}
+#endryuRoot .vb-btn:active{transform:translateY(1px)}
+#endryuRoot .vb-btn--green{padding:11px 20px;border:1px solid #55673f;background:linear-gradient(180deg,#8ba376,#6b7f59);color:#fdfbf3;font-size:1.02rem;box-shadow:0 4px 10px rgba(60,80,40,.25)}
+#endryuRoot .vb-btn--warm{padding:11px 20px;border:1px solid #a96a26;background:linear-gradient(180deg,#e2a05a,#d4893b);color:#fffaf2;font-size:1.02rem;box-shadow:0 4px 10px rgba(160,100,30,.28)}
+#endryuRoot .vb-btn--big{padding:13px 30px;border:1px solid #a96a26;background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.28),transparent 45%),linear-gradient(180deg,#e9b04e,#d4893b);color:#fffaf2;font-size:1.2rem;box-shadow:0 6px 14px rgba(160,100,30,.35)}
+#endryuRoot .vb-stars{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+#endryuRoot .vb-starslbl{font-weight:800;font-size:.9rem;color:#5c4a28}
+#endryuRoot .vb-starsrow{display:inline-flex;gap:6px}
+#endryuRoot .vb-star{width:30px;height:30px;color:#ddd4bd;transition:color .2s,transform .2s}
+#endryuRoot .vb-star svg{width:100%;height:100%;display:block}
+#endryuRoot .vb-star.is-on{color:#e2a05a;transform:scale(1.18)}
+#endryuRoot .vb-count2{font-weight:800;font-size:.95rem;color:#5c4a28}
+#endryuRoot .vb-waitrow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+#endryuRoot .vb-waitrow .vb-stage>svg{width:min(34vw,150px)}
+#endryuRoot .vb-ear{width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:50%;background:#eef3e6;border:1.5px solid #c6d3ae;color:#6b7f59}
+#endryuRoot .vb-ear svg{width:32px;height:32px}
+#endryuRoot .vb-say{font-weight:900;font-size:1.3rem;color:#b3541f;text-transform:uppercase}
+@media (max-width:640px){
+  #endryuRoot .vb-dots{margin-left:0}
+  #endryuRoot .vb-pick{width:44px;height:38px}
+  #endryuRoot .vb-steptitle{font-size:.96rem}
+  #endryuRoot .vb-hint{font-size:.88rem;padding:8px 11px}
+  #endryuRoot .vb-btn--green,#endryuRoot .vb-btn--warm{padding:9px 16px;font-size:.95rem}
+  #endryuRoot .vb-btn--big{padding:11px 22px;font-size:1.08rem}
+}
+
+/* --- «Парные картинки» (Когнитивка Эндрю) --- */
+#endryuRoot .edx-prs__lvls{display:inline-flex;gap:6px}
+#endryuRoot .edx-prs__lvl{border:1.5px solid #cfd8bd;background:#f4f7ee;color:#58643f;border-radius:999px;padding:5px 12px;font-weight:800;font-size:.86rem;cursor:pointer}
+#endryuRoot .edx-prs__lvl.is-on{background:#58643f;border-color:#58643f;color:#fdfaf1}
+#endryuRoot .edx-prs__score{font-size:.92rem;color:#6b5f45}
+#endryuRoot .edx-prs__grid{display:grid;justify-content:center;gap:14px;margin:16px auto}
+#endryuRoot .edx-prs__grid.is-n3{grid-template-columns:repeat(3,155px)}
+#endryuRoot .edx-prs__grid.is-n4{grid-template-columns:repeat(4,145px)}
+#endryuRoot .edx-prs__card{position:relative;width:100%;aspect-ratio:1/1;border:0;background:none;padding:0;cursor:pointer;perspective:800px;-webkit-tap-highlight-color:transparent}
+#endryuRoot .edx-prs__in{position:absolute;inset:0;transition:transform .5s ease;transform-style:preserve-3d}
+#endryuRoot .edx-prs__card.is-open .edx-prs__in{transform:rotateY(180deg)}
+#endryuRoot .edx-prs__f,#endryuRoot .edx-prs__b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:grid;place-items:center;border:2px solid #cfd8bd;box-shadow:0 4px 10px rgba(110,95,60,.14);overflow:hidden}
+#endryuRoot .edx-prs__f{background:linear-gradient(150deg,#f8f4e7,#e9ead6 60%,#dfe3c8)}
+#endryuRoot .edx-prs__f svg{width:42%;height:42%;color:#8f9a6e;filter:drop-shadow(0 2px 0 rgba(110,110,80,.2))}
+#endryuRoot .edx-prs__b{transform:rotateY(180deg);background:#fffdf9;padding:7px}
+#endryuRoot .edx-prs__b img{max-width:82%;max-height:82%;width:auto;height:auto;object-fit:contain}
+#endryuRoot .edx-prs__card.is-matched .edx-prs__b{border-color:#c89d3c;background:rgba(244,211,94,.32);box-shadow:0 0 0 3px rgba(200,157,60,.28)}
+#endryuRoot .edx-prs__card.is-matched{animation:edxBounce .6s ease;cursor:default}
+#endryuRoot .edx-prs__word{margin:14px auto 0;max-width:560px;border:2px solid #c89d3c;background:#fdf6e4;border-radius:16px;padding:12px 16px;text-align:center;font-weight:900;font-size:1.15rem;color:#5a4321}
+#endryuRoot .edx-prs__wordlbl{display:block;font-weight:800;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:#a8873f;margin-bottom:4px}
+@media (max-width:640px){
+  #endryuRoot .edx-prs__grid{gap:9px}
+  #endryuRoot .edx-prs__grid.is-n3{grid-template-columns:repeat(3,minmax(0,104px))}
+  #endryuRoot .edx-prs__grid.is-n4{grid-template-columns:repeat(4,minmax(0,88px))}
+  #endryuRoot .edx-prs__lvl{padding:4px 10px;font-size:.8rem}
+  #endryuRoot .edx-prs__word{font-size:1rem}
+}
+
+/* --- «Чего не стало? (Прятки)» (Когнитивка Эндрю) --- */
+#endryuRoot .edx-hid__table{display:grid;justify-content:center;gap:14px;margin:16px auto}
+#endryuRoot .edx-hid__table.is-n3{grid-template-columns:repeat(3,155px)}
+#endryuRoot .edx-hid__table.is-n4{grid-template-columns:repeat(4,145px)}
+#endryuRoot .edx-hid__cell{position:relative;width:100%;aspect-ratio:1/1;border-radius:14px;background:#fffdf9;border:2px solid #cfd8bd;box-shadow:0 4px 10px rgba(110,95,60,.14);display:grid;place-items:center;padding:7px;overflow:hidden}
+#endryuRoot .edx-hid__cell img{max-width:82%;max-height:82%;width:auto;height:auto;object-fit:contain}
+#endryuRoot .edx-hid__cell.is-gone{background:#f3efe2;border-style:dashed}
+#endryuRoot .edx-hid__q{font-size:2.6rem;font-weight:900;color:#8f9a6e}
+#endryuRoot .edx-hid__cell.is-back{border-color:#c89d3c;box-shadow:0 0 0 3px rgba(200,157,60,.28);animation:edxBounce .7s ease}
+#endryuRoot .edx-hid__star{position:absolute;top:5px;right:5px;width:36px;height:36px;background:#f4d35e;border:2px solid #c89d3c;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(150,110,20,.35);z-index:2}
+#endryuRoot .edx-hid__star svg{width:20px;height:20px;color:#8a6d3b}
+#endryuRoot .edx-hid__curtain{position:absolute;inset:0;border-radius:16px;z-index:6;display:grid;place-items:center;background:linear-gradient(150deg,#4a5533,#58643f 55%,#3f4630);animation:edxHidIn .35s ease}
+#endryuRoot .edx-hid__curtain::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(244,211,94,.85) 2.5px,transparent 3px),radial-gradient(rgba(255,255,255,.5) 1.5px,transparent 2px);background-size:46px 46px,29px 29px;background-position:6px 8px,20px 24px}
+#endryuRoot .edx-hid__curtain svg{width:74px;height:74px;color:#f4d35e;position:relative;z-index:1;animation:edxBounce 1s ease infinite}
+@keyframes edxHidIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+@media (max-width:640px){
+  #endryuRoot .edx-hid__table{gap:9px}
+  #endryuRoot .edx-hid__table.is-n3{grid-template-columns:repeat(3,minmax(0,104px))}
+  #endryuRoot .edx-hid__table.is-n4{grid-template-columns:repeat(4,minmax(0,88px))}
+  #endryuRoot .edx-hid__q{font-size:2rem}
+}
+
+/* --- «Продолжи бусы (Узор)» (Когнитивка Эндрю) --- */
+#endryuRoot .edx-pat__row{position:relative;display:flex;justify-content:center;align-items:center;gap:16px;margin:20px auto 6px;flex-wrap:wrap}
+#endryuRoot .edx-pat__row::before{content:"";position:absolute;left:8%;right:8%;top:50%;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,#b8a97f 0 12px,transparent 12px 20px);z-index:0}
+#endryuRoot .edx-pat__bead{position:relative;z-index:1;width:132px;height:132px;border-radius:16px;background:#fffdf9;border:2px solid #cfd8bd;box-shadow:0 4px 10px rgba(110,95,60,.16);display:grid;place-items:center;padding:7px;overflow:hidden}
+#endryuRoot .edx-pat__bead img{max-width:82%;max-height:82%;width:auto;height:auto;object-fit:contain}
+#endryuRoot .edx-pat__bead.is-empty{background:#f3efe2;border-style:dashed}
+#endryuRoot .edx-pat__q{font-size:2.4rem;font-weight:900;color:#8f9a6e}
+#endryuRoot .edx-pat__bead.is-in{animation:edxPatIn .5s ease;border-color:#c89d3c}
+#endryuRoot .edx-pat__row.is-done .edx-pat__bead{border-color:#c89d3c;box-shadow:0 0 0 3px rgba(200,157,60,.3),0 0 18px rgba(244,211,94,.65)}
+@keyframes edxPatIn{0%{transform:scale(.3) translateY(-30px);opacity:0}60%{transform:scale(1.12) translateY(0);opacity:1}100%{transform:scale(1)}}
+@media (max-width:640px){
+  #endryuRoot .edx-pat__bead{width:88px;height:88px}
+  #endryuRoot .edx-pat__row{gap:10px}
+  #endryuRoot .edx-pat__q{font-size:1.8rem}
+}
+#endryuRoot .edx-pat__hint{position:relative;z-index:2;clear:both;margin:18px 0}
+
+/* --- «Проведи по дорожке» (Когнитивка Эндрю) --- */
+#endryuRoot .edx-mz__board{display:grid;grid-template-columns:repeat(5,84px);gap:8px;justify-content:center;margin:14px auto;transition:filter .3s}
+#endryuRoot .edx-mz__board.is-win{filter:drop-shadow(0 0 10px rgba(244,211,94,.8))}
+#endryuRoot .edx-mz__cell{width:84px;height:84px;border-radius:14px;border:2px solid transparent;display:grid;place-items:center;padding:6px;position:relative}
+#endryuRoot .edx-mz__cell.is-lawn{background:#dce8cf;border-color:#c3d4ae;cursor:default}
+#endryuRoot .edx-mz__decor{width:64%;height:64%;opacity:.85}
+#endryuRoot .edx-mz__cell.is-road{background:#fff8e7;border-color:#e3cf9a;cursor:pointer}
+#endryuRoot .edx-mz__cell.is-road:after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:3px dashed #e0b45c;border-radius:50%;opacity:.45;pointer-events:none}
+#endryuRoot .edx-mz__cell.is-goal:after{display:none}
+#endryuRoot .edx-mz__cell.is-decoy{border-style:dashed;background:#fdf3dd}
+#endryuRoot .edx-mz__cell img{max-width:80%;max-height:80%;object-fit:contain}
+#endryuRoot .edx-mz__cell.is-goal svg{width:74%;height:74%}
+#endryuRoot .edx-mz__cell.is-hero{background:#fff;border-color:#8f9a6e;box-shadow:0 4px 10px rgba(110,95,60,.2)}
+#endryuRoot .edx-mz__cell.is-hero img{animation:edxPatIn .4s ease}
+#endryuRoot .edx-mz__cell.is-goal{border-color:#c89d3c;background:#fdf6e0;box-shadow:0 0 0 3px rgba(200,157,60,.25)}
+#endryuRoot .edx-mz__cell.is-next{border-color:#e0b45c;box-shadow:0 0 10px rgba(244,197,66,.55)}
+#endryuRoot .edx-mz__foot{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9ad,#f4c542 65%,#d8a93e);box-shadow:0 0 0 4px rgba(244,197,66,.35);animation:edxFoot 1.1s ease-in-out infinite;pointer-events:none;z-index:1}
+#endryuRoot .edx-mz__done{position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;background:#6b9a4e;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center}
+#endryuRoot .edx-mz__done svg{width:14px;height:14px}
+#endryuRoot .edx-mz__cell.is-arrive{animation:edxBounce .7s ease}
+#endryuRoot .edx-mz__cell.is-wiggle{animation:edxWiggle .5s ease}
+#endryuRoot .edx-mz__star{position:absolute;top:-8px;right:-6px;width:30px;height:30px;background:#f4d35e;border:2px solid #c89d3c;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2}
+#endryuRoot .edx-mz__star svg{width:16px;height:16px;color:#8a6d3b}
+#endryuRoot .edx-mz__cell{position:relative}
+#endryuRoot .edx-mz__board.is-win .edx-mz__cell.is-road{box-shadow:0 0 12px rgba(244,211,94,.6)}
+@media (max-width:640px){
+  #endryuRoot .edx-mz__board{grid-template-columns:repeat(5,52px);gap:6px}
+  #endryuRoot .edx-mz__cell{width:52px;height:52px}
+  #endryuRoot .edx-mz__star{width:22px;height:22px}
+  #endryuRoot .edx-mz__foot{width:24px;height:24px;margin:-12px 0 0 -12px}
+  #endryuRoot .edx-mz__done{width:20px;height:20px}
+}
+@keyframes edxFoot{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.22);opacity:1}}
+@keyframes edxIconBob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes edxIconHop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-10px) scale(1.08)}60%{transform:translateY(0) scale(.97)}80%{transform:translateY(-4px) scale(1.02)}100%{transform:translateY(0) scale(1)}}
+
+/* --- Страховка: высокие картинки внутри рамок когнитивных игр не должны выпирать --- */
+#endryuRoot .edx-sg__opt img,#endryuRoot .edx-sg__color img,#endryuRoot .edx-hid__cell img,#endryuRoot .edx-pat__bead img,#endryuRoot .edx-prs__b img{max-width:80% !important;max-height:80% !important;width:auto !important;height:auto !important;object-fit:contain !important}
