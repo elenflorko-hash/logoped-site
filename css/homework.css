@@ -1370,74 +1370,12 @@ main { flex: 1 0 auto; }
 #endryuRoot .edx-sg__opt.is-win .edx-odd__star{display:inline-flex}
 @keyframes edxBounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}50%{transform:translateY(-4px)}70%{transform:translateY(-9px)}}
 
-/* --- «Волшебный сундучок глаголов» (Глагольный тренинг Эндрю) --- */
-#endryuRoot .vb{margin-top:6px}
-#endryuRoot .vb-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-#endryuRoot .vb-strip{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;background:#f8f4ec;border:1.5px solid #e2d9c8;border-radius:999px;padding:6px 8px}
-#endryuRoot .vb-pick{width:54px;height:46px;border-radius:14px;border:1.5px solid transparent;background:#fff;cursor:pointer;padding:4px;transition:border-color .15s,background .15s,transform .12s;box-shadow:0 2px 6px rgba(90,60,10,.08)}
-#endryuRoot .vb-pick svg{width:100%;height:100%;pointer-events:none}
-#endryuRoot .vb-pick:hover{transform:translateY(-2px)}
-#endryuRoot .vb-pick.is-cur{border-color:#c89d3c;background:#fdf3dd;box-shadow:0 0 0 3px rgba(200,157,60,.28)}
-#endryuRoot .vb-count{margin-left:4px;font-weight:800;font-size:.92rem;color:#5c4a28;white-space:nowrap}
-#endryuRoot .vb-dots{display:inline-flex;gap:6px;margin-left:auto}
-#endryuRoot .vb-dot{width:30px;height:30px;border-radius:50%;border:1.5px solid #cfc4a9;background:#fff;color:#8d8674;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:.85rem}
-#endryuRoot .vb-dot.is-on{background:var(--olive);border-color:var(--olive-dark);color:#fff}
-#endryuRoot .vb-steptitle{margin:2px 0 8px;font-weight:800;font-size:1.05rem;color:#4c3a12}
-#endryuRoot .vb-hint{border:1px solid #e4d9b8;border-left:4px solid #d9b45a;background:#f8f3e2;border-radius:10px;padding:9px 14px;font-size:.95rem;line-height:1.5;color:var(--ink);margin-bottom:8px}
-#endryuRoot .vb-hint--warm{border-color:#ecc18a;border-left-color:#d4893b;background:#fdeeda;color:#8a5a1d;font-weight:700}
-#endryuRoot .vb-hint--wait{border-color:#c6d3ae;border-left-color:#6b7f59;background:#eef3e6;color:#41502c;font-weight:700}
-#endryuRoot .vb-stage{position:relative;width:-moz-fit-content;width:fit-content;max-width:100%;margin:0 auto;transition:transform .12s}
-#endryuRoot .vb-stage>svg{display:block;width:min(52vw,225px);height:auto;overflow:visible}
-#endryuRoot .vb-big{display:block;width:100%;border:0;background:none;padding:0;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
-#endryuRoot .vb-act{display:block;margin:6px auto 0;width:-moz-fit-content;width:fit-content;padding:6px 16px;border-radius:999px;background:#fdeeda;border:1.5px solid #e2a05a;color:#a96a26;font-weight:800;font-size:1.05rem}
-#endryuRoot .vb-art,#endryuRoot .vb-ball{transform-box:view-box}
-#endryuRoot .vb-anim-hammer .vb-art{transform-origin:69px 112px}
-#endryuRoot .vb-anim-hammer.vb-run .vb-art{animation:vbHammer .6s ease}
-@keyframes vbHammer{0%{transform:rotate(0)}30%{transform:rotate(-26deg)}55%{transform:rotate(7deg)}70%{transform:rotate(-14deg)}85%{transform:rotate(3deg)}100%{transform:rotate(0)}}
-#endryuRoot .vb-anim-brush .vb-art{transform-origin:70px 65px}
-#endryuRoot .vb-anim-brush.vb-run .vb-art{animation:vbBrush .6s ease}
-@keyframes vbBrush{0%{transform:translateX(0)}20%{transform:translateX(14px)}45%{transform:translateX(-14px)}65%{transform:translateX(10px)}85%{transform:translateX(-6px)}100%{transform:translateX(0)}}
-#endryuRoot .vb-anim-bell .vb-art{transform-origin:69px 20px}
-#endryuRoot .vb-anim-bell.vb-run .vb-art{animation:vbBell .7s ease}
-@keyframes vbBell{0%{transform:rotate(0)}15%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-5deg)}100%{transform:rotate(0)}}
-#endryuRoot .vb-anim-cup .vb-art{transform-origin:85px 92px}
-#endryuRoot .vb-anim-cup.vb-run .vb-art{animation:vbCup .65s ease}
-@keyframes vbCup{0%{transform:rotate(0)}40%{transform:rotate(-36deg)}65%{transform:rotate(-30deg)}100%{transform:rotate(0)}}
-#endryuRoot .vb-anim-ball .vb-ball{transform-origin:40px 22px}
-#endryuRoot .vb-anim-ball.vb-run .vb-ball{animation:vbBall .7s ease}
-@keyframes vbBall{0%{transform:translate(0) rotate(0)}55%{transform:translate(62px,60px) rotate(340deg)}70%{transform:translate(46px,43px) rotate(300deg)}85%{transform:translate(56px,53px) rotate(330deg)}100%{transform:translate(0) rotate(0)}}
-#endryuRoot .vb-anim-drum .vb-art{transform-origin:70px 78px}
-#endryuRoot .vb-anim-drum.vb-run .vb-art{animation:vbDrum .55s ease}
-@keyframes vbDrum{0%{transform:rotate(0)}25%{transform:rotate(-9deg)}50%{transform:rotate(0)}75%{transform:rotate(9deg)}100%{transform:rotate(0)}}
-#endryuRoot .vb-pop{position:absolute;left:50%;top:8%;transform:translate(-50%,-50%) scale(.4);opacity:0;font-weight:900;font-size:min(9vw,44px);letter-spacing:1px;color:#b3541f;text-shadow:0 2px 0 #fff,0 0 14px rgba(255,255,255,.9);white-space:nowrap;pointer-events:none;z-index:3}
-#endryuRoot .vb-pop-on{animation:vbPop .9s ease}
-@keyframes vbPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}22%{opacity:1;transform:translate(-50%,-50%) scale(1.25)}38%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-72%) scale(1)}}
-#endryuRoot .vb-btns{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:10px}
-#endryuRoot .vb-btn{border-radius:999px;font-family:inherit;font-weight:800;cursor:pointer;transition:transform .12s,box-shadow .2s}
-#endryuRoot .vb-btn:active{transform:translateY(1px)}
-#endryuRoot .vb-btn--green{padding:11px 20px;border:1px solid #55673f;background:linear-gradient(180deg,#8ba376,#6b7f59);color:#fdfbf3;font-size:1.02rem;box-shadow:0 4px 10px rgba(60,80,40,.25)}
-#endryuRoot .vb-btn--warm{padding:11px 20px;border:1px solid #a96a26;background:linear-gradient(180deg,#e2a05a,#d4893b);color:#fffaf2;font-size:1.02rem;box-shadow:0 4px 10px rgba(160,100,30,.28)}
-#endryuRoot .vb-btn--big{padding:13px 30px;border:1px solid #a96a26;background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.28),transparent 45%),linear-gradient(180deg,#e9b04e,#d4893b);color:#fffaf2;font-size:1.2rem;box-shadow:0 6px 14px rgba(160,100,30,.35)}
-#endryuRoot .vb-stars{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
-#endryuRoot .vb-starslbl{font-weight:800;font-size:.9rem;color:#5c4a28}
-#endryuRoot .vb-starsrow{display:inline-flex;gap:6px}
-#endryuRoot .vb-star{width:30px;height:30px;color:#ddd4bd;transition:color .2s,transform .2s}
-#endryuRoot .vb-star svg{width:100%;height:100%;display:block}
-#endryuRoot .vb-star.is-on{color:#e2a05a;transform:scale(1.18)}
-#endryuRoot .vb-count2{font-weight:800;font-size:.95rem;color:#5c4a28}
-#endryuRoot .vb-waitrow{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
-#endryuRoot .vb-waitrow .vb-stage>svg{width:min(34vw,150px)}
-#endryuRoot .vb-ear{width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:50%;background:#eef3e6;border:1.5px solid #c6d3ae;color:#6b7f59}
-#endryuRoot .vb-ear svg{width:32px;height:32px}
-#endryuRoot .vb-say{font-weight:900;font-size:1.3rem;color:#b3541f;text-transform:uppercase}
-@media (max-width:640px){
-  #endryuRoot .vb-dots{margin-left:0}
-  #endryuRoot .vb-pick{width:44px;height:38px}
-  #endryuRoot .vb-steptitle{font-size:.96rem}
-  #endryuRoot .vb-hint{font-size:.88rem;padding:8px 11px}
-  #endryuRoot .vb-btn--green,#endryuRoot .vb-btn--warm{padding:9px 16px;font-size:.95rem}
-  #endryuRoot .vb-btn--big{padding:11px 22px;font-size:1.08rem}
-}
+/* --- «Игра звукоподражаний» — карточка-заглушка вкладки 3 --- */
+#endryuRoot .edx-vsoon{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px auto 6px;max-width:520px;background:#fffdf9;border:2px solid #e2d9c8;border-radius:18px;padding:26px 22px;text-align:center;box-shadow:0 4px 12px rgba(110,95,60,.1)}
+#endryuRoot .edx-vsoon__ico{width:64px;height:64px;flex:none;display:grid;place-items:center;border-radius:50%;background:#eef3e6;border:1.5px solid #c6d3ae;color:#6b7f59}
+#endryuRoot .edx-vsoon__ico svg{width:34px;height:34px}
+#endryuRoot .edx-vsoon h4{margin:0;font-weight:900;font-size:1.2rem;color:#5a4321}
+#endryuRoot .edx-vsoon p{margin:0;font-size:.95rem;color:#6b5f45;line-height:1.45}
 
 /* --- «Парные картинки» (Когнитивка Эндрю) --- */
 #endryuRoot .edx-prs__lvls{display:inline-flex;gap:6px}
