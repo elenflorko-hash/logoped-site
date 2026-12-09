@@ -173,7 +173,8 @@
       "#edxDiary .hw-diary__mrow.is-done .hw-diary__mgrade{font-size:16px}" +
       ".edx-modal{position:fixed;inset:0;background:rgba(30,20,5,.5);display:flex;align-items:center;justify-content:center;z-index:90;padding:14px}" +
       ".edx-modal__box{background:#fff;border-radius:18px;padding:18px;max-width:520px;width:100%}" +
-      ".edx-modal textarea{width:100%;border-radius:12px;border:1.5px solid #e3d5b4;padding:10px;font:inherit;box-sizing:border-box}";
+      ".edx-modal textarea{width:100%;border-radius:12px;border:1.5px solid #e3d5b4;padding:10px;font:inherit;box-sizing:border-box}" +
+      "#endryuRoot .edx-hear{margin-top:12px}#endryuRoot .edx-hear__top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}#endryuRoot .edx-hear__set{padding:9px 12px;border-radius:999px;border:1px solid #d8cfbc;background:#f7f4ea;color:#5b4a30;font:inherit;font-weight:700}#endryuRoot .edx-hm{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:2px 0 10px}#endryuRoot .edx-hm__b{font-family:inherit;font-weight:800;font-size:.92rem;color:#5b6b46;background:#f4f1e6;border:1px solid #d8cfbc;border-radius:999px;padding:8px 14px;cursor:pointer}#endryuRoot .edx-hm__b.is-on{background:#eef3df;border-color:#9aa87a;color:#34461f}#endryuRoot .edx-hear__panel{background:#f8f4ec;border:1.5px solid #e2d9c8;border-radius:20px;padding:10px 14px 12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 4px rgba(232,220,192,.25),0 4px 12px rgba(90,60,10,.06)}#endryuRoot .edx-hear__bar{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}#endryuRoot .edx-hear__action,#endryuRoot .edx-hear__nav{padding:9px 15px;border-radius:999px;border:1px solid rgba(88,100,63,.42);background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.20),transparent 45%),linear-gradient(180deg,#79805f,#58643f);color:#fdfbf3;font-family:inherit;font-weight:800;cursor:pointer}#endryuRoot .edx-hear__action:disabled,#endryuRoot .edx-hear__nav:disabled{opacity:.45;cursor:not-allowed}#endryuRoot .edx-hear__action--ghost,#endryuRoot .edx-hear__nav--ghost{background:#fffdf8;color:#6b4f1d;border-color:rgba(158,148,112,.48)}#endryuRoot .edx-hear__grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:end}#endryuRoot .edx-hear__card{position:relative;width:112px;min-height:128px;background:#fff;border:2px solid rgba(111,182,221,.55);border-radius:18px;padding:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px}#endryuRoot .edx-hear__card img{width:78px;height:78px;object-fit:contain}#endryuRoot .edx-hear__fallback{width:78px;height:78px;color:#7d8966}#endryuRoot .edx-hear__cap{font-size:.78rem;font-weight:800;text-align:center}#endryuRoot .edx-hear__card.is-correct{border-color:#5faf4e;background:rgba(141,214,121,.22)}#endryuRoot .edx-hear__card.is-wiggle{animation:edxWiggle .35s}#endryuRoot .edx-hear__star{position:absolute;top:5px;right:5px;width:20px;height:20px;color:#f4bb42}#endryuRoot .edx-hear__tip{position:absolute;top:-9px;left:50%;transform:translate(-50%,-100%);background:#79805f;color:#fff;border-radius:999px;font-size:.7rem;padding:2px 7px;font-weight:800}#endryuRoot .edx-hear__msg{min-height:24px;text-align:center;font-weight:800;color:#3c6b2e}#endryuRoot .edx-hear__note{font-size:.85rem;color:#7a6541}#endryuRoot .edx-hear__big{width:180px;min-height:210px}#endryuRoot .edx-hear__big img{width:145px;height:145px}#endryuRoot .edx-hear__big .edx-hear__fallback{width:145px;height:145px}#endryuRoot .edx-hear__near{width:155px;min-height:190px}#endryuRoot .edx-hear__near img{width:125px;height:125px}#endryuRoot .edx-hear__far{width:86px;min-height:104px}#endryuRoot .edx-hear__far img{width:58px;height:58px}@keyframes edxWiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}";
     document.head.appendChild(s);
   }
 
@@ -276,7 +277,7 @@
     html += '<section class="edx-panel" data-spanel="breath"' + (curStab === "breath" ? "" : " hidden") +
       '><div class="edx-card"><div class="hw-block__head"><h3>Речевой выдох</h3><button type="button" class="hw-done" data-edone="0" aria-pressed="false">Отметить выполненным</button></div></div><div id="endryuP1Host"></div></section>';
     html += '<section class="edx-panel" data-spanel="hear"' + (curStab === "hear" ? "" : " hidden") +
-      '><div class="edx-card"><div class="hw-block__head"><h3>Слух: неречевой слух и слухоречевая память</h3><button type="button" class="hw-done" data-edone="1" aria-pressed="false">Отметить выполненным</button></div></div><div id="endryuHearHost"></div></section>';
+      '><div class="edx-card"><div class="hw-block__head"><h3>Слух: неречевой слух</h3><button type="button" class="hw-done" data-edone="1" aria-pressed="false">Отметить выполненным</button></div></div><div id="endryuHearHost"></div><div id="edxHearGame"></div></section>';
     for (var j = 2; j < 5; j++) {
       var b = BLOCKS[j];
       html += '<section class="edx-panel" data-spanel="' + b.id + '"' + (curStab === b.id ? "" : " hidden") +
@@ -503,6 +504,13 @@
         else if (act === "shadow" || act === "again") cogStart();
         else if (act === "opt") cogPick(cb.getAttribute("data-oid"));
       }
+      var hb = el.closest ? el.closest("[data-hear]") : null;
+      if (hb && hb.tagName !== "SELECT") hearEvent(hb);
+      if (stab && stab.getAttribute("data-stab") === "hear") renderHear();
+    });
+    root.addEventListener("change", function (e) {
+      var el = e.target, sb = el.closest ? el.closest("[data-hear]") : null;
+      if (sb && sb.tagName === "SELECT") hearEvent(sb);
     });
     diaryBtn.addEventListener("click", function (e) {
       var el = e.target;
@@ -525,6 +533,134 @@
     }
   }
 
+  var LSK_HEAR = "florko_endryu_hear_v1";
+  var HEAR_SETS = [
+    { n: "Бытовые звуки (1–20)", a: 0, b: 20 },
+    { n: "Природа (21–50)", a: 20, b: 50 },
+    { n: "Город и транспорт (51–72)", a: 50, b: 72 },
+    { n: "Люди и животные (73–99)", a: 72, b: 100 }
+  ];
+  var HEAR = {
+    set: 0, count: 2, cards: [], seq: [], picked: [], phase: "idle", msg: "",
+    audio: null, timer: 0
+  };
+  function hearBase() { return window.ATTN_SOUNDS || []; }
+  function hearPool() {
+    var b = hearBase(); if (!b.length) return [];
+    var s = HEAR_SETS[HEAR.set] || HEAR_SETS[0];
+    var out = [];
+    for (var i = s.a; i < Math.min(s.b, b.length); i++) out.push(b[i]);
+    return out.length ? out : b.slice();
+  }
+  function hearImg(it) { return (window.ATTN_IMG && window.ATTN_IMG[it.f]) || ""; }
+  function hearSvg(name) {
+    if (name === "star") return '<svg class="edx-hear__star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.5 5.4 5.9.6-4.4 4 1.2 5.8L12 15.9 6.8 18.8 8 13 3.6 9l5.9-.6z"/></svg>';
+    return '<svg class="edx-hear__fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12"/></svg>';
+  }
+  function hearCardHTML(it, cls, idx, disabled, tip, star) {
+    var img = hearImg(it);
+    var picHtml = img ? '<img src="' + esc(img) + '" alt="' + esc(it.t) + '" draggable="false">' : hearSvg("fallback");
+    return '<button type="button" class="edx-hear__card ' + (cls || "") + '" data-hear="pick" data-idx="' + idx + '"' + (disabled ? " disabled" : "") + ">" +
+      (tip ? '<span class="edx-hear__tip">' + esc(tip) + "</span>" : "") + (star ? hearSvg("star") : "") + picHtml +
+      '<span class="edx-hear__cap">' + esc(it.t) + "</span></button>";
+  }
+  function hearCountSelect() {
+    var h = '<label>Карточек: <select class="edx-hear__set" data-hear="count">';
+    for (var i = 2; i <= 8; i++) h += '<option value="' + i + '"' + (HEAR.count === i ? " selected" : "") + ">" + i + "</option>";
+    return h + "</select></label>";
+  }
+  function hearSetSelect() {
+    var h = '<label>Набор: <select class="edx-hear__set" data-hear="set">';
+    for (var i = 0; i < HEAR_SETS.length; i++) h += '<option value="' + i + '"' + (HEAR.set === i ? " selected" : "") + ">" + esc(HEAR_SETS[i].n) + "</option>";
+    return h + "</select></label>";
+  }
+  function hearNote(t) { return '<details class="edx-hear__note"><summary>Памятка для мамы</summary><p>' + t + "</p></details>"; }
+  function hearStop() {
+    if (HEAR.timer) { window.clearTimeout(HEAR.timer); HEAR.timer = 0; }
+    if (HEAR.audio) { HEAR.audio.pause(); HEAR.audio.currentTime = 0; }
+  }
+  function hearSound(it, vol, cb) {
+    if (!it || !it.f) { if (cb) window.setTimeout(cb, 150); return; }
+    var a = HEAR.audio || new Audio(); HEAR.audio = a;
+    a.onended = function () { if (cb) cb(); }; a.onerror = function () { if (cb) cb(); };
+    a.volume = vol || 1; a.src = "assets/sounds/attn/" + it.f; a.play().catch(function () { if (cb) window.setTimeout(cb, 150); });
+  }
+  function hearNewRound() {
+    var p = hearPool(), n = Math.min(Math.max(2, HEAR.count), p.length);
+    HEAR.cards = shuffle(p.slice()).slice(0, n);
+    HEAR.seq = shuffle(HEAR.cards.slice()).slice(0, n);
+    HEAR.picked = []; HEAR.phase = "idle"; HEAR.msg = "Нажми «Послушать».";
+  }
+  function hearPlaySeq() {
+    HEAR.phase = "listen"; HEAR.picked = []; HEAR.msg = "Слушаю..."; renderHear();
+    var i = 0;
+    function next() {
+      if (HEAR.phase !== "listen") return;
+      if (i >= HEAR.seq.length) { HEAR.phase = "pick"; HEAR.msg = "Теперь нажми карточки по порядку."; renderHear(); return; }
+      hearSound(HEAR.seq[i++], 1, function () { HEAR.timer = window.setTimeout(next, 320); });
+    }
+    next();
+  }
+  function hearPick(idx) {
+    if (HEAR.phase !== "pick") return;
+    idx = +idx;
+    var it = HEAR.cards[idx], need = HEAR.seq[HEAR.picked.length];
+    if (it === need) {
+      HEAR.picked.push(it);
+      if (HEAR.picked.length === HEAR.seq.length) {
+        HEAR.msg = "Молодец! Порядок найден!"; HEAR.phase = "done";
+        HEAR.timer = window.setTimeout(function () { hearNewRound(); renderHear(); }, 1500);
+      } else {
+        HEAR.msg = "Верно! Слушай дальше.";
+      }
+    } else {
+      HEAR.msg = "Пока не то. Послушай ещё раз."; HEAR.phase = "idle"; HEAR.picked = [];
+      HEAR.timer = window.setTimeout(function () { HEAR.phase = "pick"; renderHear(); }, 450);
+    }
+    renderHear();
+  }
+  function hearMode1HTML() {
+    var cards = "";
+    for (var i = 0; i < HEAR.cards.length; i++) {
+      var it = HEAR.cards[i], pos = HEAR.picked.indexOf(it);
+      cards += hearCardHTML(it, pos >= 0 ? "is-correct" : "", i, HEAR.phase !== "pick", pos >= 0 ? (pos + 1) + "-й" : "", false);
+    }
+    return '<div class="edx-hear__panel"><div class="edx-hear__bar"><button type="button" class="edx-hear__action" data-hear="play"' + (HEAR.phase === "listen" ? " disabled" : "") + ">Послушать</button>" +
+      '<button type="button" class="edx-hear__action edx-hear__action--ghost" data-hear="new">Заново</button></div><div class="edx-hear__grid">' + cards +
+      '</div><div class="edx-hear__msg">' + esc(HEAR.msg) + "</div>" + hearNote("Покажи ребёнку, что нужно нажать на карточки в том же порядке, в котором звучат звуки. Начни с 2–3 карточек.") + "</div>";
+  }
+  function resetHearMode() {
+    HEAR.cards = []; HEAR.seq = []; HEAR.picked = []; HEAR.phase = "idle"; HEAR.msg = "";
+  }
+  function renderHear() {
+    var host = $("edxHearGame"); if (!host) return;
+    if (!HEAR.cards.length) hearNewRound();
+    var h = '<div class="edx-hear"><div class="edx-hear__top">' + hearSetSelect() + hearCountSelect() + "</div>" + hearMode1HTML();
+    host.innerHTML = h + "</div>";
+  }
+  function saveHear() { try { LS.setItem(LSK_HEAR, JSON.stringify({ set: HEAR.set, count: HEAR.count })); } catch (e) {} }
+  function loadHear() {
+    try { var v = JSON.parse(LS.getItem(LSK_HEAR) || "null"); if (v) { HEAR.set = +v.set || 0; HEAR.count = +v.count || 2; } } catch (e) {}
+    resetHearMode(); hearNewRound();
+  }
+  function hearEvent(el) {
+    var act = el.getAttribute("data-hear");
+    if (act === "set") { HEAR.set = +el.value || 0; resetHearMode(); saveHear(); renderHear(); return; }
+    if (act === "count") { HEAR.count = +el.value || 2; hearNewRound(); saveHear(); renderHear(); return; }
+    if (act === "play") { hearPlaySeq(); return; }
+    if (act === "new") { hearNewRound(); renderHear(); return; }
+    if (act === "pick") { hearPick(el.getAttribute("data-idx")); }
+  }
+  function HEAR_INSERT2G() {}
+  function HEAR_INSERT2F() {}
+  function HEAR_INSERT2E() {}
+  function HEAR_INSERT2D() {}
+  function HEAR_INSERT2C() {}
+  function HEAR_INSERT2B() {}
+  function HEAR_INSERT2A() {}
+  function HEAR_INSERT2() {}
+  function HEAR_INSERT() {}
+
   function activate() {
     if (active) return;
     ensureCss();
@@ -542,18 +678,12 @@
     var hw3 = $("hwPanel3");
     if (hw3) {
       panel3OrigParent = hw3.parentNode;
-      $("endryuHearHost").appendChild(hw3);
-      hw3.hidden = false;
-      setNavHidden(hw3, true);
+      hw3.hidden = true;
       var d3 = $("hwDone3");
       if (d3) d3.hidden = true;
-      var psub = hw3.querySelector('.hw-subtab[data-zone="phon"]');
-      if (psub) psub.style.display = "none";
-      var pz = $("phonZone");
-      if (pz) pz.hidden = true;
-      var attn = hw3.querySelector('.hw-subtab[data-zone="attn"]');
-      if (attn) { savedLabels.attn = attn.textContent; attn.textContent = "Неречевой слух"; }
     }
+    loadHear();
+    renderHear();
     $("hwNav").hidden = true;
     $("hwContent").hidden = true;
     var empty = $("hwEmpty");
@@ -605,14 +735,10 @@
     if (hw3 && panel3OrigParent) {
       panel3OrigParent.appendChild(hw3);
       hw3.hidden = true;
-      setNavHidden(hw3, false);
       var d3 = $("hwDone3");
       if (d3) d3.hidden = false;
-      var psub = hw3.querySelector('.hw-subtab[data-zone="phon"]');
-      if (psub) psub.style.display = "";
-      var attn = hw3.querySelector('.hw-subtab[data-zone="attn"]');
-      if (attn && savedLabels.attn) attn.textContent = savedLabels.attn;
     }
+    if (HEAR.audio) { HEAR.audio.pause(); HEAR.audio = null; }
     if (root) root.hidden = true;
     var hp = document.querySelector(".pupil-head__progress");
     if (hp && savedLabels.hpHidden) hp.hidden = true;
