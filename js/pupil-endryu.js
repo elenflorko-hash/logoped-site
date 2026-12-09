@@ -716,7 +716,7 @@
       html += '<section class="edx-panel" data-spanel="' + b.id + '"' + (curStab === b.id ? "" : " hidden") +
         '><div class="edx-card"><div class="hw-block__head"><h3>' + b.short + '</h3><button type="button" class="hw-done" data-edone="' + j + '" aria-pressed="false">Отметить выполненным</button></div>' +
         (NOTES[b.id] ? '<p class="edx-note">' + NOTES[b.id] + "</p>" : "") +
-        (b.id === "cog" ? '<div id="endryuCogHost"></div>' : b.id === "art" ? '<div id="endryuOntoHost"></div>' : b.id === "verb" ? '<div id="endryuVerbHost"></div>' : "") + "</div></section>";
+        (b.id === "cog" ? '<div id="endryuCogHost"></div>' : b.id === "art" ? '<div id="endryuOntoHost"></div>' : b.id === "verb" ? '<div class="edx-vsoon"><span class="edx-vsoon__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.2l6.2 3.8-6.2 3.8z" fill="currentColor"/></svg></span><h4>Игра звукоподражаний</h4><p>Скоро здесь появится видео с игрой и инструкцией от логопеда.</p></div>' : "") + "</div></section>";
     }
     html += '<section class="edx-panel" data-spanel="mom"' + (curStab === "mom" ? "" : " hidden") +
       '><div class="edx-card"><div class="hw-block__head"><h3>Информация для мамы</h3><button type="button" class="hw-done" data-edone="5" aria-pressed="false">Отметить прочитанным</button></div>' +
@@ -743,7 +743,6 @@
     if (COG.mode === "toys") tpStartGame();
     if (COG.mode === "odd") { ODD.round = 0; oddNewRound(); }
     renderCog();
-    vbRender();
     bind();
     updateDoneButtons();
   }
@@ -2158,176 +2157,6 @@
     game.innerHTML = h;
   }
 
-  var VB = { idx: 0, step: 1, count: 0, memo: false, busy: false, ctx: null, timer: 0, items: [
-    { id: "hammer", name: "молоток", act: "Стучи!", syl: "ТУК-ТУК!", snd: "knock", anim: "vb-anim-hammer",
-      hint1: "Скажите эмоционально: «Смотри! Это молоток! Тук-тук-тук, я стучу!»",
-      hint2: "Скажите малышу: «Теперь ты! Стучи!»",
-      hint3: "Сделайте паузу 3–5 секунд: дайте малышу повторить «Тук-тук!»",
-      svg: '<g class="vb-art"><rect x="61" y="50" width="16" height="64" rx="8" fill="#b07b4f" stroke="#8a5a34" stroke-width="2"/><rect x="36" y="22" width="66" height="34" rx="11" fill="#c98f5f" stroke="#8a5a34" stroke-width="2"/><rect x="40" y="26" width="58" height="11" rx="5.5" fill="#d9a878"/><rect x="58" y="18" width="22" height="42" rx="8" fill="#a96a26"/></g>' },
-    { id: "brush", name: "щётка", act: "Чисти!", syl: "Х-Х-Х!", snd: "brush", anim: "vb-anim-brush",
-      hint1: "Скажите эмоционально: «Смотри! Это щётка! Х-х-х, я чищу!»",
-      hint2: "Скажите малышу: «Теперь ты! Чисти!»",
-      hint3: "Сделайте паузу 3–5 секунд: дайте малышу повторить «Х-х-х!»",
-      svg: '<g class="vb-art"><rect x="20" y="56" width="60" height="18" rx="9" fill="#d4893b" stroke="#a96a26" stroke-width="2"/><circle cx="27" cy="65" r="5" fill="#a96a26"/><rect x="78" y="46" width="34" height="34" rx="9" fill="#e8c9a0" stroke="#c9a271" stroke-width="2"/><path d="M84 80v15M92 80v17M100 80v15M108 80v13" stroke="#c9a271" stroke-width="3" stroke-linecap="round" fill="none"/></g>' },
-    { id: "bell", name: "колокольчик", act: "Звени!", syl: "ДИНЬ-ДИНЬ!", snd: "bell", anim: "vb-anim-bell",
-      hint1: "Скажите эмоционально: «Смотри! Это колокольчик! Динь-динь, он звенит!»",
-      hint2: "Скажите малышу: «Теперь ты! Звени!»",
-      hint3: "Сделайте паузу 3–5 секунд: дайте малышу повторить «Динь-динь!»",
-      svg: '<g class="vb-art"><path d="M69 26v10" stroke="#a96a26" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="69" cy="20" r="6" fill="none" stroke="#a96a26" stroke-width="3.5"/><path d="M42 92C42 58 52 36 69 36C86 36 96 58 96 92Z" fill="#e2a05a" stroke="#a96a26" stroke-width="2.5"/><rect x="38" y="88" width="62" height="12" rx="6" fill="#d4893b" stroke="#a96a26" stroke-width="2.5"/><circle cx="69" cy="106" r="7" fill="#a96a26"/><path d="M52 56C50 66 50 76 51 84" stroke="#f6e3c4" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/></g>' },
-    { id: "cup", name: "чашка", act: "Пои мишку!", syl: "БУЛЬ-БУЛЬ!", snd: "drink", anim: "vb-anim-cup",
-      hint1: "Скажите эмоционально: «Смотри! Это чашка! Буль-буль, мишка пьёт!»",
-      hint2: "Скажите малышу: «Теперь ты! Пои мишку!»",
-      hint3: "Сделайте паузу 3–5 секунд: дайте малышу повторить «Буль-буль!»",
-      svg: '<g class="vb-bear"><circle cx="30" cy="26" r="10" fill="#b07b4f"/><circle cx="66" cy="26" r="10" fill="#b07b4f"/><circle cx="30" cy="26" r="5" fill="#d9b45a"/><circle cx="66" cy="26" r="5" fill="#d9b45a"/><circle cx="48" cy="46" r="24" fill="#b07b4f"/><ellipse cx="48" cy="54" rx="13" ry="10" fill="#e8d3ae"/><circle cx="40" cy="42" r="2.8" fill="#3a2c1e"/><circle cx="56" cy="42" r="2.8" fill="#3a2c1e"/><ellipse cx="48" cy="50" rx="4" ry="3" fill="#5c4028"/><path d="M48 53v4M44 60q4-3 8 0" stroke="#5c4028" stroke-width="2" stroke-linecap="round" fill="none"/></g><g class="vb-art"><path d="M68 76h34v18a17 15 0 0 1-34 0Z" fill="#fdf6ea" stroke="#7d9a6b" stroke-width="3"/><path d="M102 80q14 2 12 13q-2 11-13 9" fill="none" stroke="#7d9a6b" stroke-width="4"/><path d="M72 76h26" stroke="#a9c394" stroke-width="3" stroke-linecap="round"/><circle cx="85" cy="88" r="2.4" fill="#cfdcc2"/></g>' },
-    { id: "ball", name: "мячик", act: "Бросай!", syl: "БУХ!", snd: "bump", anim: "vb-anim-ball",
-      hint1: "Скажите эмоционально: «Смотри! Это мячик на горке! Бух — он покатился!»",
-      hint2: "Скажите малышу: «Теперь ты! Бросай мячик!»",
-      hint3: "Сделайте паузу 3–5 секунд: дайте малышу повторить «Бух!»",
-      svg: '<path d="M22 34v16q0 9 9 12l73 32q8 3 8-6V74L38 40q-9-4-16-6Z" fill="#e2a05a" stroke="#a96a26" stroke-width="2.5"/><path d="M26 40l76 34" stroke="#f6e3c4" stroke-width="3" stroke-linecap="round" opacity=".6"/><g class="vb-ball"><circle cx="40" cy="22" r="15" fill="#cf6b4a" stroke="#a84e30" stroke-width="2.5"/><path d="M28 16q12 6 24 0M28 28q12-6 24 0" stroke="#f3e7d0" stroke-width="3" fill="none" stroke-linecap="round"/></g>' },
-    { id: "drum", name: "барабан", act: "Бей!", syl: "БУМ-БУМ!", snd: "drum", anim: "vb-anim-drum",
-      hint1: "Скажите эмоционально: «Смотри! Это барабан! Бум-бум, я стучу!»",
-      hint2: "Скажите малышу: «Теперь ты! Бей в барабан!»",
-      hint3: "Сделайте паузу 3–5 секунд: дайте малышу повторить «Бум-бум!»",
-      svg: '<path d="M32 80v24q0 12 38 12t38-12V80" fill="#c98f5f" stroke="#a96a26" stroke-width="2.5"/><ellipse cx="70" cy="80" rx="38" ry="11" fill="#f3e7d0" stroke="#a96a26" stroke-width="2.5"/><path d="M40 88l16 22M72 88l16 22M100 88l8 14M56 88l-16 14" stroke="#f3e7d0" stroke-width="3" stroke-linecap="round" opacity=".8"/><rect x="30" y="102" width="80" height="9" rx="4.5" fill="#a96a26"/><g class="vb-art"><rect x="42" y="42" width="10" height="38" rx="4" fill="#b07b4f" stroke="#8a5a34" stroke-width="2" transform="rotate(28 47 61)"/><rect x="88" y="42" width="10" height="38" rx="4" fill="#b07b4f" stroke="#8a5a34" stroke-width="2" transform="rotate(-28 93 61)"/></g>' }
-  ] };
-  var VB_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.8 6 6.5.7-4.8 4.3 1.3 6.4-5.8-3.3-5.8 3.3 1.3-6.4L2.7 9.2l6.5-.7z" fill="currentColor"/></svg>';
-  var VB_EAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4C4 6 3.4 10 4.6 14c1 3.4 2.6 5.4 5.4 6 1.8.4 2.6-.8 2.4-2.2-.3-2-1.8-3-2-5.2C10.2 10 11.4 8.6 13 8.4c2.4-.3 4 1.4 4 3.8 0 3-1.4 4.4-1.4 6.4 0 1.8 1.4 2.8 3 1.6 2.6-2 3.8-5.8 3.2-9.4C20.9 6.8 17.6 3 13 3c-2.4 0-4.4.4-6 1Z" fill="currentColor"/></svg>';
-  function vbCtx() {
-    if (!VB.ctx) VB.ctx = new (window.AudioContext || window.webkitAudioContext)();
-    if (VB.ctx.state === "suspended") VB.ctx.resume();
-    return VB.ctx;
-  }
-  function vbBlip(sctx, t, f0, f1, dur, vol, type) {
-    var o = sctx.createOscillator(), g = sctx.createGain();
-    o.type = type || "sine";
-    o.frequency.setValueAtTime(f0, t);
-    o.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + dur * 0.75);
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(sctx.destination);
-    o.start(t); o.stop(t + dur + 0.05);
-  }
-  function vbNoise(sctx, t, dur, vol, f0, f1) {
-    var n = Math.max(1, Math.floor(sctx.sampleRate * dur));
-    var buf = sctx.createBuffer(1, n, sctx.sampleRate);
-    var d = buf.getChannelData(0);
-    for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-    var src = sctx.createBufferSource(); src.buffer = buf;
-    var flt = sctx.createBiquadFilter(); flt.type = "bandpass"; flt.Q.value = 0.8;
-    flt.frequency.setValueAtTime(f0, t);
-    flt.frequency.exponentialRampToValueAtTime(f1, t + dur);
-    var g = sctx.createGain();
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.3);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    src.connect(flt); flt.connect(g); g.connect(sctx.destination);
-    src.start(t); src.stop(t + dur + 0.05);
-  }
-  function vbSound(kind) {
-    try {
-      var s = vbCtx(), t = s.currentTime + 0.01;
-      if (kind === "knock") { vbBlip(s, t, 230, 140, 0.16, 0.28, "triangle"); vbNoise(s, t, 0.05, 0.07, 900, 500); }
-      else if (kind === "brush") { vbNoise(s, t, 0.45, 0.12, 2600, 1100); }
-      else if (kind === "bell") { vbBlip(s, t, 1318, 1318, 0.9, 0.16); vbBlip(s, t + 0.01, 2637, 2637, 0.5, 0.06); }
-      else if (kind === "drink") { vbBlip(s, t, 640, 260, 0.09, 0.2, "sine"); vbBlip(s, t + 0.16, 700, 300, 0.09, 0.2, "sine"); vbBlip(s, t + 0.32, 560, 220, 0.11, 0.2, "sine"); }
-      else if (kind === "bump") { vbBlip(s, t, 170, 55, 0.26, 0.3, "sine"); vbNoise(s, t, 0.08, 0.09, 700, 250); }
-      else if (kind === "drum") { vbBlip(s, t, 190, 72, 0.3, 0.3, "sine"); vbNoise(s, t, 0.06, 0.08, 1600, 600); }
-    } catch (e2) {}
-  }
-  function vbStage(it) {
-    return '<div class="vb-stage ' + it.anim + '" id="vbStage">' +
-      '<span class="vb-pop" id="vbPop" aria-hidden="true">' + it.syl + "</span>" +
-      '<svg viewBox="0 0 140 130" role="img" aria-label="' + esc(it.name) + '">' + it.svg + "</svg></div>";
-  }
-  function vbAct(it, cb) {
-    var stage = $("vbStage");
-    if (stage) {
-      stage.classList.remove("vb-run");
-      void stage.offsetWidth;
-      stage.classList.add("vb-run");
-    }
-    vbSound(it.snd);
-    var pop = $("vbPop");
-    if (pop) {
-      pop.classList.remove("vb-pop-on");
-      void pop.offsetWidth;
-      pop.classList.add("vb-pop-on");
-    }
-    if (cb) window.setTimeout(cb, 650);
-  }
-  function vbDemo() {
-    if (VB.busy) return;
-    VB.busy = true;
-    var it = VB.items[VB.idx], n = 0;
-    var step = function () {
-      vbAct(it, function () {
-        n++;
-        if (n < 3) VB.timer = window.setTimeout(step, 260);
-        else VB.busy = false;
-      });
-    };
-    step();
-  }
-  function vbPress() {
-    if (VB.step !== 2 || VB.busy) return;
-    var it = VB.items[VB.idx];
-    vbAct(it);
-    VB.count++;
-    var stars = document.querySelectorAll("#vbStars .vb-star");
-    if (stars[VB.count - 1]) stars[VB.count - 1].classList.add("is-on");
-    var cn = $("vbCountN");
-    if (cn) cn.textContent = String(VB.count);
-    if (VB.count >= 3) window.setTimeout(function () { VB.step = 3; vbRender(); }, 800);
-  }
-  function vbGo(idx, step) {
-    if (VB.timer) { window.clearTimeout(VB.timer); VB.timer = 0; }
-    VB.busy = false;
-    VB.idx = ((idx % 6) + 6) % 6;
-    VB.step = step || 1;
-    VB.count = 0;
-    vbRender();
-  }
-  function vbRender() {
-    var host = $("endryuVerbHost");
-    if (!host) return;
-    var od = host.querySelector("details.hw-spoiler");
-    if (od) VB.memo = od.open;
-    var it = VB.items[VB.idx];
-    var strip = '<div class="vb-strip" role="group" aria-label="Выбор предмета">';
-    for (var i = 0; i < VB.items.length; i++) {
-      strip += '<button type="button" class="vb-pick' + (i === VB.idx ? " is-cur" : "") + '" data-verb="pick" data-vi="' + i + '" aria-label="' + esc(VB.items[i].name) + '"' + (i === VB.idx ? ' aria-current="true"' : "") + ">" +
-        '<svg viewBox="0 0 140 130" aria-hidden="true">' + VB.items[i].svg + "</svg></button>";
-    }
-    strip += '<span class="vb-count">' + (VB.idx + 1) + " из 6</span></div>";
-    var memo = '<details class="hw-spoiler"' + (VB.memo ? " open" : "") + '><summary><span class="hw-spoiler__ico" aria-hidden="true">i</span> Памятка для родителей</summary>' +
-      "<p><strong>Как играть:</strong> показываем предмет, эмоционально называем действие и звукоподражание, даём малышу повторить действие пальчиком, затем делаем паузу 3–5 секунд — ждём звукоподражание («Тук-тук!», «Динь-динь!»).</p>" +
-      "<p><strong>Важно:</strong> не торопите ребёнка. Хвалите за любую попытку звука или слога. Предметы можно проходить по порядку или выбирать любой.</p></details>";
-    var dots = '<span class="vb-dots" aria-hidden="true">' +
-      '<i class="vb-dot' + (VB.step >= 1 ? " is-on" : "") + '">1</i><i class="vb-dot' + (VB.step >= 2 ? " is-on" : "") + '">2</i><i class="vb-dot' + (VB.step >= 3 ? " is-on" : "") + '">3</i></span>';
-    var body = "";
-    if (VB.step === 1) {
-      body = '<div class="vb-hint" aria-live="polite">' + it.hint1 + "</div>" + vbStage(it) +
-        '<div class="vb-btns"><button type="button" class="vb-btn vb-btn--green" data-verb="demo">Показать образец</button>' +
-        '<button type="button" class="vb-btn vb-btn--warm" data-verb="s2">Теперь ты! →</button></div>';
-    } else if (VB.step === 2) {
-      body = '<div class="vb-hint vb-hint--warm" aria-live="polite">' + it.hint2 + "</div>" +
-        '<button type="button" class="vb-big" data-verb="press" aria-label="' + esc(it.name) + " — нажми!\">" + vbStage(it) +
-        '<span class="vb-act">' + it.act + "</span></button>" +
-        '<div class="vb-stars"><span class="vb-starslbl">Звёздочки:</span><span id="vbStars" class="vb-starsrow">' +
-        '<span class="vb-star">' + VB_STAR + "</span><span class=\"vb-star\">" + VB_STAR + "</span><span class=\"vb-star\">" + VB_STAR + "</span>" +
-        '</span><span class="vb-count2"><b id="vbCountN">' + VB.count + "</b> / 3</span></div>";
-    } else {
-      body = '<div class="vb-hint vb-hint--wait" aria-live="polite">' + it.hint3 + "</div>" +
-        '<div class="vb-waitrow"><span class="vb-ear">' + VB_EAR + "</span>" + vbStage(it) +
-        '<span class="vb-say">«' + it.syl.toLowerCase().replace("!", "") + "!»</span></div>" +
-        '<div class="vb-btns"><button type="button" class="vb-btn vb-btn--big" data-verb="next">Молодец! Дальше →</button></div>';
-    }
-    host.innerHTML = '<div class="vb">' + memo + '<div class="vb-top">' + strip + dots + "</div>" +
-      '<div class="vb-steptitle">' + (VB.step === 1 ? "Шаг 1 · Смотри и слушай!" : VB.step === 2 ? "Шаг 2 · Теперь ты! Действуй!" : "Шаг 3 · Ждём звукоподражание") + "</div>" +
-      body + "</div>";
-  }
-
   function bind() {
     root.addEventListener("click", function (e) {
       var el = e.target;
@@ -2423,15 +2252,6 @@
         else if (ha === "again") hearAgain();
         else if (ha === "next") hearNextSet();
         else if (ha === "step") hearStepBtn(+hb.getAttribute("data-hv"));
-      }
-      var vb = el.closest ? el.closest("[data-verb]") : null;
-      if (vb) {
-        var va = vb.getAttribute("data-verb");
-        if (va === "pick") vbGo(parseInt(vb.getAttribute("data-vi"), 10) || 0, 1);
-        else if (va === "demo") vbDemo();
-        else if (va === "s2") vbGo(VB.idx, 2);
-        else if (va === "press") vbPress();
-        else if (va === "next") vbGo(VB.idx + 1, 1);
       }
     });
     root.addEventListener("change", function (e) {
