@@ -819,26 +819,9 @@
     if (!list || !diaryBtn) return;
     list.innerHTML = "";
     list.appendChild(diaryBtn);
-    var n = doneCount();
-    var pct = Math.round((n / 6) * 100);
-    var status = n === 0 ? "Задание выдано" : n === 6 ? "Выполнено учеником" : "Начато";
-    var cols = [[], []];
-    for (var i = 0; i < BLOCKS.length; i++) {
-      cols[i % 2].push('<button type="button" class="hw-diary__mrow' + (state.done[i] ? " is-done" : "") + '" data-erow="' + BLOCKS[i].id +
-        '"><span class="hw-diary__mlesson">' + BLOCKS[i].short + '</span><span class="hw-diary__mgrade">' + (state.done[i] ? "✓" : "—") + "</span></button>");
-    }
     diaryBtn.innerHTML =
-      '<article class="hw-diary__entry is-current"><div class="hw-diary__spread">' +
-      '<div class="hw-diary__left">' +
-      '<div class="hw-diary__top"><span class="hw-diary__title">Текущее задание</span>' +
-      (TEST ? '<span class="edx-testflag">тест логопеда: прогресс не уходит в облако</span>' : "") + "</div>" +
-      '<div class="hw-diary__prog"><span class="hw-diary__prog-text">' + status + " · <b>" + n + " из 6</b> · " + pct + "%</span>" +
-      '<span class="hw-diary__bar"><i class="hw-diary__bar-fill" style="width:' + pct + '%"></i></span></div>' +
-      '<div class="hw-diary__actions"><button type="button" class="hw-diary__open" data-eopen>Открыть задания ' + pic("arrow") + "</button>" +
-      '<button type="button" class="hw-diary__open hw-diary__open--report" data-ereport>Отправить отчёт логопеду</button></div>' +
-      "</div>" +
-      '<div class="hw-diary__marks"><div class="hw-diary__markcol">' + cols[0].join("") + "</div>" +
-      '<div class="hw-diary__markcol">' + cols[1].join("") + "</div></div>" +
+      '<article class="hw-diary__entry is-current"><div class="hw-diary__actions">' +
+      '<button type="button" class="hw-diary__open" data-eopen>Открыть задания ' + pic("arrow") + "</button>" +
       "</div></article>";
   }
 
