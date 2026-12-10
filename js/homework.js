@@ -290,23 +290,23 @@ const HW_CALENDAR = [
 
   function saveView(view) {
     if (!currentCode) return;
-    try { sessionStorage.setItem(viewKey(), view); } catch (e) {}
+    try { localStorage.setItem(viewKey(), view); } catch (e) {}
   }
 
   function loadView() {
     let v = "diary";
-    try { v = sessionStorage.getItem(viewKey()) || "diary"; } catch (e) {}
+    try { v = localStorage.getItem(viewKey()) || sessionStorage.getItem(viewKey()) || "diary"; } catch (e) {}
     return v === "tasks" ? "tasks" : "diary";
   }
 
   function saveTab() {
     if (!currentCode) return;
-    try { sessionStorage.setItem(tabKey(), String(activeTab)); } catch (e) {}
+    try { localStorage.setItem(tabKey(), String(activeTab)); } catch (e) {}
   }
 
   function loadTab() {
     let n = 1;
-    try { n = parseInt(sessionStorage.getItem(tabKey()) || "1", 10); } catch (e) {}
+    try { n = parseInt(localStorage.getItem(tabKey()) || sessionStorage.getItem(tabKey()) || "1", 10); } catch (e) {}
     if (!n || n < 1 || n > BLOCK_COUNT) n = 1;
     return n;
   }
@@ -844,7 +844,10 @@ const HW_CALENDAR = [
     try {
       if (localStorage.getItem(STORAGE_KEY) === currentCode) localStorage.removeItem(STORAGE_KEY);
     } catch (e) {}
-    try { sessionStorage.removeItem(viewKey()); sessionStorage.removeItem(tabKey()); } catch (e) {}
+    try {
+      sessionStorage.removeItem(viewKey()); sessionStorage.removeItem(tabKey());
+      localStorage.removeItem(viewKey()); localStorage.removeItem(tabKey());
+    } catch (e) {}
     if (window.HW_GAMES) window.HW_GAMES.onClose();
     if (window.FINGERS_HW) window.FINGERS_HW.onClose();
     cabinetView.hidden = true;
