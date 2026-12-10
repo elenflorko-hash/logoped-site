@@ -69,6 +69,39 @@ const HW_CALENDAR = [
     return String(code).trim().replace(/\s+/g, " ").toUpperCase();
   }
 
+  function lower(code) {
+    return String(code).trim().replace(/\s+/g, " ").toLowerCase();
+  }
+
+  /* Коды общего дневника запуска речи: ЗАПУСК РЕЧИ / ЗАПУСК, ЭНДРЮ САБЕР / ЭНДРЮ, АЗОВ САША / САША.
+     Берутся из словаря DIARIES в js/pupil-endryu.js; если старый кеш модуля его не отдал —
+     используется резервный список ниже. Вход в любом регистре и с любыми пробелами. */
+  const END_HW = window.ENDRYU_HW || {};
+  const DIARY_HW = (window.ENDRYU_DIARIES || [
+    { codes: ["ЗАПУСК РЕЧИ", "ЗАПУСК", "ЗАПУСКРЕЧИ"], title: "Дневник запуска речи", sub: "Персональная программа домашних игр" },
+    { codes: ["ЭНДРЮ САБЕР", "ЭНДРЮ"], title: "Дневник Эндрю", sub: "Персональная программа домашних игр для Эндрю" },
+    { codes: ["АЗОВ САША", "САША"], title: "Дневник Саши", sub: "Персональная программа домашних игр для Саши" }
+  ]).map(function (d) {
+    const p = {
+      name: d.title,
+      goal: d.sub,
+      hwCode: String(d.codes[0]),
+      hwId: END_HW.hwId || "2026-12-05",
+      hwDate: END_HW.hwDate || "2026-12-05",
+      avatarIcon: END_HW.avatarIcon || "star",
+      hwGiven: true
+    };
+    const map = {};
+    d.codes.forEach(function (c) { map[lower(c)] = p; });
+    return map;
+  });
+
+  function findDiary(code) {
+    const lk = lower(code);
+    for (const m of DIARY_HW) if (m[lk]) return m[lk];
+    return null;
+  }
+
   function findPupil(code) {
     const key = normalize(code);
     if (!key) return null;
@@ -76,7 +109,7 @@ const HW_CALENDAR = [
     for (const saved in PUPILS) {
       if (normalize(saved) === key) return PUPILS[saved];
     }
-    return null;
+    return findDiary(code);
   }
 
   function assignmentId(pupil) {
