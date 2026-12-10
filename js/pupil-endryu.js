@@ -1,12 +1,12 @@
-/* Кабинет Эндрю Сабера (код входа ЭНДРЮ САБЕР). Самостоятельный модуль:
+/* «Дневник запуска речи» (код входа ЗАПУСК РЕЧИ). Самостоятельный модуль:
    переиспользует готовые панели Амира #hwPanel1 (выдох) и #hwPanel3 (слух). */
 (function () {
   "use strict";
   var HW_ID = "2026-12-05";
 
   window.ENDRYU_HW = {
-    name: "Эндрю Сабер",
-    goal: "Задержка речевого развития (ЗРР) сенсомоторного типа.",
+    name: "Дневник запуска речи",
+    goal: "Игровой тренажёр для малышей · Логопед-дефектолог Елена Николаевна Флорко",
     birth: "2 года 10 месяцев",
     mom: "Александра",
     schedule: "он-лайн",
@@ -16,8 +16,8 @@
     hwGiven: true
   };
 
-  var CODE = "ЭНДРЮ САБЕР";
-  var LOGIN_CODES = ["ЭНДРЮСАБЕР", "ЭНДРЮ"];
+  var CODE = "ЗАПУСК РЕЧИ";
+  var LOGIN_CODES = ["ЗАПУСКРЕЧИ"];
   var BLOCKS = [
     { id: "breath", tab: "1. Выдох", short: "Речевой выдох" },
     { id: "hear", tab: "2. Слух", short: "Слух" },
@@ -26,9 +26,7 @@
     { id: "art", tab: "5. Онтогенез", short: "Онтогенез" },
     { id: "mom", tab: "6. Информация для мамы", short: "Информация для мамы" }
   ];
-  var NOTES = {
-    verb: "Задание подготовит логопед и пришлёт после занятия."
-  };
+  var NOTES = {};
   var ONTO = [
     { id: "motor", title: "Общая моторика и координация", groups: [
       { age: "3–4 года", items: [
@@ -475,19 +473,23 @@
   var SHADOW = [];
   var GAMES = [
     { id: "shadow", name: "Найди тень", sub: "Найди тень предмета", ready: true,
+      pic: "assets/img/games/cat-shadow.png?v=2",
       icon: '<ellipse cx="11.6" cy="21.4" rx="7.6" ry="1.9" fill="#c9a25e" opacity=".4"/><g fill="#f2903c" stroke="#c8641f" stroke-width=".7"><circle cx="11.6" cy="15.6" r="5.3"/><circle cx="5.2" cy="9.6" r="2.3"/><circle cx="9.6" cy="6.7" r="2.3"/><circle cx="14.2" cy="6.7" r="2.3"/><circle cx="18.4" cy="9.6" r="2.3"/></g><g fill="#ffc971"><circle cx="9.9" cy="13.6" r="1.6"/><circle cx="9" cy="6.1" r=".7"/><circle cx="13.6" cy="6.1" r=".7"/></g><path d="m20.4 1.6.8 1.8 1.9.3-1.4 1.4.4 1.9-1.7-1-1.7 1 .4-1.9-1.4-1.4 1.9-.3z" fill="#f4d35e" stroke="#c89d3c" stroke-width=".5"/>' },
     { id: "toys", name: "Закрой игрушку", sub: "Слухоречевая память: инструкция и фишки", ready: true,
+      pic: "assets/img/games/cat-toys.png?v=4",
       icon: '<ellipse cx="12" cy="21.6" rx="7" ry="1.7" fill="#c9a25e" opacity=".4"/><circle cx="11.4" cy="16" r="6.1" fill="#e0563f" stroke="#b03a26" stroke-width=".8"/><path d="M6.2 13.6c2.6-1.5 8-1.5 10.5 0" fill="none" stroke="#fff" stroke-width="1.2" opacity=".6"/><path d="M8 11.2c1.2-1 2.5-1.4 3.6-1.4" fill="none" stroke="#ffd9c4" stroke-width="1.4" stroke-linecap="round"/><path d="M8.6 8.2 6.3 3.4l2.9.8 1.4 3.6" fill="#7ec8e3" stroke="#3f8fb8" stroke-width=".7"/><circle cx="15.2" cy="6.4" r="4.6" fill="#f4c542" stroke="#c89d3c" stroke-width=".9"/><path d="m15.2 3.9 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="#fff"/>' },
     { id: "pairs", name: "Парные картинки", sub: "Мемори: найди одинаковые пары", ready: true,
+      pic: "assets/img/games/cat-pairs.png?v=4",
       icon: '<g transform="rotate(-10 8 13.5)"><rect x="3.4" y="7.4" width="8.6" height="11.6" rx="1.7" fill="#7ec8e3" stroke="#3f8fb8" stroke-width="1"/><path d="m7.7 10.6.8 1.6 1.8.3-1.3 1.2.3 1.8-1.6-.9-1.6.9.3-1.8-1.3-1.2 1.8-.3z" fill="#f4d35e" stroke="#c89d3c" stroke-width=".4"/></g><g transform="rotate(9 16 14.4)"><rect x="11.9" y="8.6" width="8.6" height="11.6" rx="1.7" fill="#9ed36f" stroke="#4e8f2f" stroke-width="1"/><circle cx="16.2" cy="13" r="2.4" fill="#fff" stroke="#4e8f2f" stroke-width=".5"/><circle cx="15.4" cy="12.7" r=".45" fill="#4a5533"/><circle cx="17" cy="12.7" r=".45" fill="#4a5533"/><path d="M15.3 13.9q.9.7 1.8 0" fill="none" stroke="#4a5533" stroke-width=".5" stroke-linecap="round"/></g><circle cx="20" cy="3.9" r="2.6" fill="#f4c542" stroke="#c89d3c" stroke-width=".6"/><g stroke="#c89d3c" stroke-width=".7" stroke-linecap="round"><path d="M20 .6v.9M22.7 1.5l-.7.6M23.3 3.9h-.9"/></g>' },
     { id: "odd", name: "Что лишнее?", sub: "Найди лишний предмет", ready: true,
+      pic: "assets/img/games/cat-odd.png?v=4",
       icon: '<ellipse cx="12" cy="21.8" rx="8.6" ry="1.5" fill="#c9a25e" opacity=".35"/><g fill="#7bbf4e" stroke="#4e8f2f" stroke-width=".8"><circle cx="4.4" cy="16.4" r="3.4"/><circle cx="10.2" cy="17" r="3.5"/><circle cx="20" cy="16.4" r="3.4"/></g><g fill="none" stroke="#6b4f1d" stroke-width=".8" stroke-linecap="round"><path d="M4.4 13v-1.4M10.2 13.5v-1.5M20 13v-1.4"/></g><path d="M5.6 11.2q1.5-1 2.6.2-1.3 1.1-2.6-.2z" fill="#9ed36f"/><path d="M15.2 4.4c1.8 1.2 2.6 3.5 2.2 5.8-.3 1.7-1.2 2.9-2.2 3.5-1-.6-1.9-1.8-2.2-3.5-.4-2.3.4-4.6 2.2-5.8z" fill="#f2903c" stroke="#c8641f" stroke-width=".8"/><g fill="none" stroke="#4e8f2f" stroke-width=".9" stroke-linecap="round"><path d="M15.2 4.3 14 2M15.2 4.3V1.7M15.2 4.3l1.4-2.1"/></g><g fill="none" stroke="#c8641f" stroke-width=".7"><path d="M14.2 7.5h1.9M14.4 10h1.5"/></g>' },
     { id: "diff", name: "Чего не стало? (Прятки)", sub: "Прятки: кто спрятался за шторкой?", ready: true,
+      pic: "assets/img/games/cat-diff.png?v=4",
       icon: '<path d="M9.5 2.4h12.1v19.2H9.5z" fill="#7ec8e3" stroke="#3f8fb8" stroke-width=".9"/><path d="M9.5 2.4q3 1.4 6 0 3 1.4 6.1 0v3.2q-3 1.4-6.1 0-3 1.4-6 0z" fill="#5aa7cf"/><g fill="#f4d35e" stroke="#c89d3c" stroke-width=".3"><path d="m13.5 8 .7 1.4 1.5.2-1.1 1 .3 1.6-1.4-.7-1.4.7.3-1.6-1.1-1 1.5-.2z"/><path d="m18.6 13.4.6 1.2 1.3.2-1 .9.2 1.3-1.1-.6-1.1.6.2-1.3-1-.9 1.3-.2z"/></g><g fill="#f7f4ea" stroke="#8a7a5c" stroke-width=".7"><ellipse cx="6.1" cy="4.6" rx="1.5" ry="3.4"/><ellipse cx="9.3" cy="4.1" rx="1.5" ry="3.6"/></g><ellipse cx="6.1" cy="4.6" rx=".7" ry="2.3" fill="#f2b8c6"/><ellipse cx="9.3" cy="4.1" rx=".7" ry="2.4" fill="#f2b8c6"/><circle cx="7.4" cy="11.4" r="5.6" fill="#f7f4ea" stroke="#8a7a5c" stroke-width=".8"/><circle cx="5.6" cy="10.6" r=".8" fill="#4a3b26"/><circle cx="9.2" cy="10.6" r=".8" fill="#4a3b26"/><ellipse cx="7.4" cy="13.2" rx="1" ry=".7" fill="#f2903c"/><path d="M7.4 13.9v1.2M6.5 15.4q.9.6 1.9 0" fill="none" stroke="#8a7a5c" stroke-width=".6" stroke-linecap="round"/>' },
     { id: "pattern", name: "Продолжи бусы (Узор)", sub: "Продолжи узор бусин по ритму", ready: true,
+      pic: "assets/img/games/cat-pattern.png?v=4",
       icon: '<path d="M2 15q4.5 4 10 2t10-5" fill="none" stroke="#8a7a5c" stroke-width="1.4" stroke-linecap="round"/><circle cx="4.6" cy="14.6" r="3.1" fill="#e0563f" stroke="#b03a26" stroke-width=".8"/><circle cx="3.8" cy="13.6" r=".9" fill="#ffb3a4"/><circle cx="10" cy="16.2" r="3.1" fill="#f4c542" stroke="#c89d3c" stroke-width=".8"/><circle cx="9.2" cy="15.2" r=".9" fill="#ffe9ad"/><circle cx="15.6" cy="14.4" r="3.1" fill="#7bbf4e" stroke="#4e8f2f" stroke-width=".8"/><circle cx="14.8" cy="13.4" r=".9" fill="#c9ecab"/><circle cx="21" cy="10" r="3.4" fill="#f4d35e" stroke="#c89d3c" stroke-width=".9"/><path d="M19.9 8.7q.3-1.1 1.3-1.1 1.1.1 1.1 1.1 0 1-1 1.5-.4.2-.4.8" fill="none" stroke="#8a6d3b" stroke-width=".9" stroke-linecap="round"/><circle cx="20.9" cy="12.6" r=".55" fill="#8a6d3b"/>' },
-    { id: "maze", name: "Проведи по дорожке", sub: "Пошаговый лабиринт для малыша", ready: true,
-      icon: '<path d="M5 18.6q5 3 8.5-1t7.5-1.4" fill="none" stroke="#c8b48a" stroke-width="3.4" stroke-linecap="round"/><path d="M5 18.6q5 3 8.5-1t7.5-1.4" fill="none" stroke="#f4e7c8" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.2 2.4"/><g fill="#f7f4ea" stroke="#8a7a5c" stroke-width=".7"><ellipse cx="3.4" cy="8.6" rx="1.1" ry="2.6"/><ellipse cx="5.8" cy="8.2" rx="1.1" ry="2.8"/></g><circle cx="4.8" cy="13.4" r="4.2" fill="#f7f4ea" stroke="#8a7a5c" stroke-width=".8"/><circle cx="3.6" cy="12.8" r=".65" fill="#4a3b26"/><circle cx="6.1" cy="12.8" r=".65" fill="#4a3b26"/><ellipse cx="4.8" cy="14.6" rx=".8" ry=".55" fill="#f2903c"/><path d="M19.4 8.2v10.6" stroke="#6b4f1d" stroke-width="1.4" stroke-linecap="round"/><path d="M19.4 8.4h4.2l-1.5 1.7 1.5 1.7h-4.2z" fill="#e0563f" stroke="#b03a26" stroke-width=".6"/><ellipse cx="18" cy="19.6" rx="2.6" ry=".8" fill="#c9a25e" opacity=".4"/><circle cx="18" cy="17.6" r="2.6" fill="#7bbf4e" stroke="#4e8f2f" stroke-width=".7"/><path d="M18 15.2v-1.1" stroke="#6b4f1d" stroke-width=".8" stroke-linecap="round"/><path d="M18.2 14.2q1.2-.9 2.1 0-1 .9-2.1 0z" fill="#9ed36f"/>' },
   ];
   var AVATAR = '<svg viewBox="0 0 96 96" aria-hidden="true">' +
     '<circle cx="48" cy="48" r="45" fill="#f7f4e7"/>' +
@@ -555,15 +557,27 @@
       "#endryuRoot .hw-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}" +
       "#endryuRoot .hw-tab{font-weight:600;flex:0 0 auto;min-width:max-content}" +
       "@media (max-width:700px){#endryuRoot .hw-tabs{gap:6px;margin:2px 0 12px}#endryuRoot .hw-tab{padding:8px 11px;font-size:12.5px}}" +
+      "@media (max-width:700px){#endryuRoot .edx-gamecard--pic{grid-column:auto;grid-row:auto}}" +
       "#endryuRoot .edx-card{background:radial-gradient(circle at 94% 2%,rgba(244,187,66,.16),transparent 46%),radial-gradient(circle at 4% 98%,rgba(141,214,121,.13),transparent 42%),radial-gradient(9px at 14% 20%,rgba(111,182,221,.32) 35%,transparent 65%),radial-gradient(7px at 86% 76%,rgba(201,160,220,.32) 35%,transparent 65%),radial-gradient(5px at 68% 10%,rgba(240,144,106,.34) 35%,transparent 65%),#fffdf8;border:1.5px solid rgba(158,148,112,.45);border-radius:18px;padding:14px 18px;box-shadow:0 0 0 4px rgba(232,220,192,.30),0 6px 18px rgba(90,60,10,.08)}" +
       "#endryuRoot .attn-stage{background:radial-gradient(circle at 90% 6%,rgba(111,168,220,.12),transparent 45%),#fbfdff;border:1px solid rgba(111,168,220,.5);border-radius:16px;box-shadow:0 12px 28px rgba(35,70,120,.14)}" +
       "#endryuRoot .star-game::before,#endryuRoot .attn-stage::before{content:\"\";position:absolute;inset:-9px;border:1.5px dashed rgba(111,168,220,.55);border-radius:24px;pointer-events:none}" +
       "#endryuRoot .star-game.is-fs::before{display:none}" +
       "#endryuRoot .edx-note{color:#7a6541;margin:8px 0 0}" +
+      "#endryuRoot .edx-fb{margin:18px 2px 4px;padding:14px 16px;background:radial-gradient(circle at 92% 6%,rgba(111,182,221,.14),transparent 46%),#fffdf8;border:1.5px solid rgba(158,148,112,.45);border-radius:18px;box-shadow:0 0 0 4px rgba(232,220,192,.30)}" +
+      "#endryuRoot .edx-fb__t{font-weight:800;color:#4a3b26;margin:0 0 10px}" +
+      "#endryuRoot .edx-fb__btns{display:flex;gap:12px;flex-wrap:wrap}" +
+      "#endryuRoot .edx-fb__btn{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:999px;font-weight:800;font-size:.95rem;text-decoration:none;border:1.5px solid transparent;box-shadow:0 5px 12px rgba(60,50,20,.16);transition:transform .15s}" +
+      "#endryuRoot .edx-fb__btn:hover{transform:translateY(-2px)}" +
+      "#endryuRoot .edx-fb__btn svg{width:20px;height:20px;flex:0 0 auto}" +
+      "#endryuRoot .edx-fb__btn--vk{background:linear-gradient(180deg,#6f97c9,#4a76a8);color:#fff;border-color:#3c5f8a}" +
+      "#endryuRoot .edx-fb__btn--wa{background:linear-gradient(180deg,#7ed06a,#4fae3e);color:#fff;border-color:#3f8a30}" +
       "#endryuRoot .edx-cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}" +
       "#endryuRoot .edx-gamecard{position:relative;background:radial-gradient(circle at 90% 4%,rgba(111,182,221,.16),transparent 46%),#fffdf8;border:1.5px solid rgba(158,148,112,.45);border-radius:16px;padding:14px 10px 12px;text-align:center;box-shadow:0 0 0 3px rgba(232,220,192,.30);display:flex;flex-direction:column;justify-content:space-between}" +
       "#endryuRoot .edx-gamecard svg{width:72px;height:72px;padding:8px;box-sizing:border-box;color:#58643f;display:block;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fffaf0,#f2e7cb 70%,#e9dab6);box-shadow:0 4px 10px rgba(150,120,60,.28),inset 0 0 0 2px rgba(255,255,255,.5);animation:edxIconBob 3.4s ease-in-out infinite}" +
+      "#endryuRoot .edx-gamecard--pic{grid-column:span 2;grid-row:span 2}" +
+      "#endryuRoot .edx-gamecard img.edx-gamecard__pic{width:100%;max-width:180px;aspect-ratio:1/1;object-fit:cover;display:block;margin:2px auto 4px;border-radius:50%;border:3px solid #fff;background:#fff;box-shadow:0 0 0 3px rgba(244,211,94,.4),0 0 16px rgba(244,211,94,.65),0 4px 10px rgba(150,120,60,.28);animation:edxIconBob 3.4s ease-in-out infinite}" +
       "#endryuRoot .edx-gamecard:hover svg{animation:edxIconHop .55s ease}" +
+      "#endryuRoot .edx-gamecard:hover img.edx-gamecard__pic{animation:edxIconHop .55s ease}" +
       "#endryuRoot .edx-gamecard b{display:block;margin:6px 0 2px;color:#4a3b26}" +
       "#endryuRoot .edx-gamecard span{font-size:.8rem;color:#8a7a5c}" +
       "#endryuRoot .edx-gamecard--soon{opacity:.68}" +
@@ -574,6 +588,7 @@
       "#endryuRoot .hw-block__head{flex-wrap:wrap}" +
       "#endryuRoot .hw-block__head .edx-sg__bar{margin:0 0 0 6px}" +
       "#endryuRoot .edx-sg__bar b{color:#3f6a86}" +
+      "#endryuRoot .edx-bar__pic{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 2px rgba(244,211,94,.45),0 0 9px rgba(244,211,94,.55);vertical-align:middle;margin-right:8px}" +
       "#endryuRoot .edx-sg__q{text-align:center;font-weight:800;color:#4a3b26;font-size:1.05rem;margin:2px 0 12px}" +
       "#endryuRoot .edx-sg__who{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}" +
       "#endryuRoot .edx-sg__color{background:#fff;border:2px solid rgba(111,182,221,.6);border-radius:16px;padding:8px;width:150px}" +
@@ -711,22 +726,76 @@
       '><div class="edx-card"><div class="hw-block__head"><h3>Речевой выдох</h3><button type="button" class="hw-done" data-edone="0" aria-pressed="false">Отметить выполненным</button></div></div><div id="endryuP1Host"></div></section>';
     html += '<section class="edx-panel" data-spanel="hear"' + (curStab === "hear" ? "" : " hidden") +
       '><div class="edx-card"><div class="hw-block__head"><h3>Слух: неречевой слух</h3><button type="button" class="hw-done" data-edone="1" aria-pressed="false">Отметить выполненным</button></div></div><div id="endryuHearHost"></div></section>';
+    var mi = function (n, s) { return '<div class="edx-memo__item"><b>' + n + "</b><span>" + s + "</span></div>"; };
+    var memoZv = '<div class="edx-memo"><h4>Памятка для родителей: Коробка звукоподражаний (20–25 предметов)</h4>' +
+      '<p><strong>В чём суть игры.</strong> Это одна из самых живых и эффективных игр для запуска речи у неговорящих малышей. Мы складываем в непрозрачную коробку или мешочек знакомые ребёнку предметы (по 4–5 штук на одно занятие, периодически меняя их из списка ниже) и берём эхофон — специальную трубочку, в которой малыш слышит собственный голос ярче и объёмнее.</p>' +
+      '<h4>Как играть по шагам</h4><ol>' +
+      '<li><strong>Достаём по одному предмету с эмоцией:</strong> мама вынимает из коробки только одну игрушку и ярко, на эмоциональном подъёме называет её: «Смотри! Это молоток!».</li>' +
+      '<li><strong>Показываем действие и оречевляем:</strong> сама мама выполняет действие с предметом 3–4 раза и чётко озвучивает его коротким слогом: «Тук-тук-тук, я стучу!».</li>' +
+      '<li><strong>Передаём ход малышу:</strong> отдаём предмет ребёнку: «Теперь ты! Стучи!». Пока малыш действует, мама сопровождает его движения голосом: «Стучи! Тук-тук!».</li>' +
+      '<li><strong>Пауза и эхофон:</strong> делаем паузу на 3–5 секунд, подносим к малышу эхофон и даём возможность повторить звукоподражание («Тук-тук!»). Не требуйте идеального произношения и искренне порадуйтесь любой голосовой попытке!</li></ol>' +
+      '<h4>Копилка из 24 предметов для коробки звукоподражаний</h4>' +
+      '<div class="edx-memo__grp">Бытовые действия и инструменты</div><div class="edx-memo__items">' +
+      mi("Молоток", "Стучи! Тук-тук-тук!") + mi("Щётка (зубная или для одежды)", "Чисти! Х-х-х!") + mi("Молния с бегунком (на кофточке или сумочке)", "Тяни! И-и-и!") +
+      mi("Ножницы (детские безопасные)", "Режь! Чик-чик!") + mi("Ложка и пустая тарелка / кукла", "Корми! Ам-ам!") + mi("Чашка или бутылочка с водой", "Пей! Буль-буль!") +
+      mi("Расчёска", "Причёсывай! Ш-ш-ш!") + mi("Маленький веник или тряпочка", "Подметай / Вытирай! Вжих-вжих!") + mi("Ключик и замочек / шкатулка", "Открывай! Щёлк-щёлк!") +
+      '</div><div class="edx-memo__grp">Музыкальные и звучащие игрушки</div><div class="edx-memo__items">' +
+      mi("Колокольчик", "Звени! Динь-динь!") + mi("Барабан", "Бей! Бум-бум!") + mi("Дудочка или свисток", "Дуй! Ду-ду-ду!") +
+      mi("Погремушка / маракас", "Тряси! Ш-ш-ш / Динь-динь!") + mi("Игрушечный телефон", "Звони / Говори! Алло! Дзынь-дзынь!") +
+      '</div><div class="edx-memo__grp">Транспорт и движение</div><div class="edx-memo__items">' +
+      mi("Машинка", "Кати! Би-би!") + mi("Поезд / паровозик", "Вези! Ту-ту! Чух-чух!") + mi("Самолётик", "Лети! У-у-у!") +
+      mi("Мячик (бросаем или катим с горки)", "Бросай / Толкни! Бух! Бах!") +
+      '</div><div class="edx-memo__grp">Игрушечные животные и персонажи</div><div class="edx-memo__items">' +
+      mi("Собачка", "Зови / Корми! Ав-ав!") + mi("Кошечка", "Гладь! Мяу-мяу! Мур-мур!") + mi("Коровка", "Корми! Му-у-у!") +
+      mi("Лягушка или зайчик (прыгают по столу)", "Прыгай! Прыг-скок! Ква-ква!") + mi("Кукла или мишка в кроватке", "Качай / Укладывай! Баю-бай! А-а-а!") +
+      mi("Платочек (прячем игрушку и открываем)", "Прячь / Ищи! Ку-ку!") +
+      '</div><h4>Три золотых правила для родителей</h4><ul>' +
+      '<li><strong>Не высыпайте всё сразу:</strong> на одно занятие берите 4–5 предметов, чтобы не перегружать внимание малыша, а через пару дней меняйте набор из списка.</li>' +
+      '<li><strong>Без давления:</strong> избегайте слов «Скажи! Повтори!» — просто играйте, эмоционально озвучивайте и оставляйте тихую паузу с эхофоном.</li>' +
+      '<li><strong>Коротко и весело:</strong> занимайтесь 3–5 минут на пике интереса ребёнка.</li></ul></div>';
     for (var j = 2; j < 5; j++) {
       var b = BLOCKS[j];
       html += '<section class="edx-panel" data-spanel="' + b.id + '"' + (curStab === b.id ? "" : " hidden") +
         '><div class="edx-card"><div class="hw-block__head"><h3>' + b.short + '</h3><button type="button" class="hw-done" data-edone="' + j + '" aria-pressed="false">Отметить выполненным</button></div>' +
         (NOTES[b.id] ? '<p class="edx-note">' + NOTES[b.id] + "</p>" : "") +
-        (b.id === "cog" ? '<div id="endryuCogHost"></div>' : b.id === "art" ? '<div id="endryuOntoHost"></div>' : b.id === "verb" ? '<div class="edx-vsoon"><span class="edx-vsoon__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.2l6.2 3.8-6.2 3.8z" fill="currentColor"/></svg></span><h4>Игра звукоподражаний</h4><p>Скоро здесь появится видео с игрой и инструкцией от логопеда.</p></div>' : "") + "</div></section>";
+        (b.id === "cog" ? '<div id="endryuCogHost"></div>' : b.id === "art" ? '<div id="endryuOntoHost"></div>' : b.id === "verb" ? '<div class="edx-video-card"><video class="edx-video-card__video edx-video-card__video--tall" src="assets/video/verb-training-2026-12.mp4" poster="assets/img/verb-video-poster.jpg?v=3" controls preload="metadata" playsinline></video>' +
+          '<div class="edx-video-card__body"><span class="edx-video-card__badge">Видео · 8 мин</span>' +
+          '<div class="edx-video-card__title">Как играть с малышом, чтобы появились первые слова</div>' +
+          '<div class="edx-video-card__who">Елена Флорко, логопед-дефектолог</div>' +
+          '<p class="edx-video-card__note">Смотрите видео и повторяйте со мной простые действия с предметами и игрушками: слово, сказанное в момент действия, запоминается лучше всего.</p></div></div>' + memoZv : "") + "</div></section>";
     }
     html += '<section class="edx-panel" data-spanel="mom"' + (curStab === "mom" ? "" : " hidden") +
       '><div class="edx-card"><div class="hw-block__head"><h3>Информация для мамы</h3><button type="button" class="hw-done" data-edone="5" aria-pressed="false">Отметить прочитанным</button></div>' +
-      '<div class="edx-video-card"><img class="edx-video-card__pic" src="assets/img/vitvitskaya-hearing.jpg" alt="Юлия Витвицкая, логопед">' +
-      '<div class="edx-video-card__body"><span class="edx-video-card__badge">Видео · 6 мин</span>' +
+      '<div class="edx-video-card"><video class="edx-video-card__video" src="assets/video/mom-hearing-2026-12.mp4" poster="assets/img/mom-video-poster.jpg" controls preload="metadata" playsinline></video>' +
+      '<div class="edx-video-card__body"><span class="edx-video-card__badge">Видео · 5 мин</span>' +
       '<div class="edx-video-card__title">Нарушения слуха у детей при запуске речи</div>' +
-      '<div class="edx-video-card__who">Логопед Юлия Витвицкая</div>' +
-      '<p class="edx-video-card__note">Очень понятное и важное видео. Обязательно посмотрите, чтобы знать, зачем проверять слух у специалиста при задержке речи, даже если кажется, что ребенок все слышит.</p>' +
-      '<a class="edx-video__link" href="https://vk.com/video-40122703_456240828" target="_blank" rel="noopener">Смотреть видео в VK →</a></div></div>' +
-      '</div></section>';
+      '<div class="edx-video-card__who">Елена Флорко, логопед-дефектолог</div>' +
+      '<p class="edx-video-card__note">Мое короткое видео о том, почему важно проверять слух ребенка у специалиста при задержке речи, даже если кажется, что он все слышит. Обязательно посмотрите.</p></div></div>' +
+      '<div class="edx-memo"><h4>Памятка для родителей: как правильно проверить слух у неговорящего ребёнка</h4>' +
+      '<p>Добрый день, уважаемые родители! Если ребёнок ещё не говорит, первое и самое важное, что нужно сделать, — убедиться, что он действительно слышит весь спектр звуков речи.</p>' +
+      '<p>Здесь часто возникает путаница: родители приходят после одного обследования и говорят: «Мы всё проверили». Но чтобы ничего не упустить, слух проверяют поэтапно — и это делают два разных врача.</p>' +
+      '<h4>1. Врач-ЛОР — проверяет всё до барабанной перепонки</h4>' +
+      '<p>С помощью осмотра ЛОР оценивает состояние наружного слухового прохода, исключает воспаления, отиты и серные пробки.</p>' +
+      '<ul><li><strong>Почему это важно:</strong> даже обычная серная пробка или затяжной отит физически приглушают звук. Для взрослого это небольшой дискомфорт, а у малыша до 5–5,5 лет идёт главный период накопления понимания речи — и любое снижение слышимости сразу тормозит развитие фонематического слуха и запуск слов.</li>' +
+      '<li><strong>Где граница возможностей ЛОРа:</strong> оценить работу внутреннего уха и то, как звуковой сигнал доходит до мозга, ЛОР на обычном приёме не может.</li></ul>' +
+      '<h4>2. Врач-сурдолог — проводит серию аппаратных исследований</h4>' +
+      '<p>Одного обследования АСВП или КСВП недостаточно: оно показывает лишь реакцию мозга на сигнал, но ребёнок при этом может слышать громкие звуки и не слышать тихие или определённые частоты.</p>' +
+      '<p>Маленькому ребёнку (до 6–7 лет, особенно при трудностях с поведением и пониманием инструкций) не подходит игровая аудиометрия, где нужно нажимать на кнопочку. Нужна именно серия объективных (аппаратных) методов, которые проводятся без активного участия малыша:</p>' +
+      '<ul><li><strong>Тимпанометрия</strong> — проверяет проводимость звука в среднем ухе, исключает скрытые отиты и нарушения цепи слуховых косточек.</li>' +
+      '<li><strong>ОАЭ (отоакустическая эмиссия)</strong> — оценивает работу волосковых клеток внутреннего уха.</li>' +
+      '<li><strong>КСВП / АСВП и ASSR</strong> — проверяют проведение сигнала по слуховому нерву и восприятие разных речевых частот мозгом.</li></ul>' +
+      '<h4>Главное, что важно запомнить</h4>' +
+      '<p>Одного визита к ЛОРу или одного КСВП недостаточно. Только полная серия объективных обследований у ЛОРа и сурдолога даёт точную картину того, слышит ли ваш малыш всё необходимое для запуска речи.</p>' +
+       '<p>Спасибо за внимание и заботу о вашем ребёнке!</p></div>' +
+       '</div></section>';
+
+    html += '<div class="edx-fb"><p class="edx-fb__t">Есть вопрос по занятиям? Напишите мне:</p><div class="edx-fb__btns">' +
+      '<a class="edx-fb__btn edx-fb__btn--vk" href="https://vk.com/eflorko" target="_blank" rel="noopener">' +
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 8.5c.7 3.4 2.9 5.7 6.2 6.4"/><path d="M16 9.6c-.5 1.5-1.6 2.7-3 3.4"/></svg>' +
+      '<span>Написать в ВК</span></a>' +
+      '<a class="edx-fb__btn edx-fb__btn--wa" href="https://wa.me/79267214261" target="_blank" rel="noopener">' +
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.37 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.33 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>' +
+      '<span>Написать в WhatsApp</span></a></div></div>';
 
     root.innerHTML = html;
     p.insertBefore(root, $("hwContent").nextSibling);
@@ -739,6 +808,7 @@
     ontoLoad();
     ontoRender();
     loadCog();
+    renderVerb();
     if (COG.mode === "game") { COG.order = shuffle(SHADOW.slice()).slice(0, 6); COG.round = 0; cogNewRound(); }
     if (COG.mode === "toys") tpStartGame();
     if (COG.mode === "odd") { ODD.round = 0; oddNewRound(); }
@@ -826,7 +896,7 @@
   function loadCog() {
     try {
       var m = LS.getItem(LSK_COG) || "";
-      if (m === "catalog" || m === "toys" || m === "game" || m === "done" || m === "odd" || m === "oddDone" || m === "pairs" || m === "hid" || m === "hidDone" || m === "pat" || m === "patDone" || m === "maze" || m === "mazeDone") COG.mode = m;
+      if (m === "catalog" || m === "toys" || m === "game" || m === "done" || m === "odd" || m === "oddDone" || m === "pairs" || m === "hid" || m === "hidDone" || m === "pat" || m === "patDone") COG.mode = m;
     } catch (e) {}
   }
 
@@ -917,7 +987,7 @@
     for (var L = 0; L < lists.length && !sec; L++)
       for (var i = 0; i < lists[L].length; i++) if (lists[L][i].id === sid) { sec = lists[L][i]; sheet = L === 0 ? "3–6 лет" : "0–3 года"; break; }
     if (!sec) return "";
-    var lines = ["Эндрю — Онтогенез. Запрос игр", "Лист: " + sheet, "Раздел: " + sec.title];
+    var lines = ["Дневник запуска речи — Онтогенез. Запрос игр", "Лист: " + sheet, "Раздел: " + sec.title];
     var nos = [];
     for (var gr = 0; gr < sec.groups.length; gr++) {
       var g = sec.groups[gr];
@@ -1126,7 +1196,7 @@
   }
   function prsHtml() {
     if (!PRS.cards.length) prsNewGame();
-    var bar = '<div class="edx-sg__bar"><b>Парные картинки</b>' +
+    var bar = '<div class="edx-sg__bar"><b><img class="edx-bar__pic" src="assets/img/games/cat-pairs.png?v=4" alt="" draggable="false">Парные картинки</b>' +
       '<span class="edx-prs__lvls">' +
       '<button type="button" class="edx-prs__lvl' + (PRS.n === 3 ? " is-on" : "") + '" data-cog="prslvl" data-pn="3">3 пары</button>' +
       '<button type="button" class="edx-prs__lvl' + (PRS.n === 4 ? " is-on" : "") + '" data-cog="prslvl" data-pn="4">4 пары</button></span>' +
@@ -1195,7 +1265,7 @@
   }
   function hidHtml() {
     if (!HID.items.length) hidNewRound();
-    var bar = '<div class="edx-sg__bar"><b>Чего не стало?</b>' +
+    var bar = '<div class="edx-sg__bar"><b><img class="edx-bar__pic" src="assets/img/games/cat-diff.png?v=4" alt="" draggable="false">Чего не стало?</b>' +
       '<span class="edx-prs__lvls">' +
       '<button type="button" class="edx-prs__lvl' + (HID.n === 3 ? " is-on" : "") + '" data-cog="hidlvl" data-hn="3">3 картинки</button>' +
       '<button type="button" class="edx-prs__lvl' + (HID.n === 4 ? " is-on" : "") + '" data-cog="hidlvl" data-hn="4">4 картинки</button></span>' +
@@ -1233,13 +1303,14 @@
     var curtain = HID.phase === "curtain" ? '<div class="edx-hid__curtain"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.5 5.4 5.9.6-4.4 4 1.2 5.8L12 15.9 6.8 18.8 8 13 3.6 9l5.9-.6z"/></svg></div>' : "";
     return '<div class="attn-stage" style="position:relative;padding:14px 14px 18px">' + bar + table + low + curtain + "</div>";
   }
-  var PAT = { round: 0, simple: true, beads: [], answer: null, opts: [], sel: "", wrongId: "", timer: 0 };
+  var PAT = { round: 0, simple: true, beads: [], tail: [], fill: 0, opts: [], sel: "", wrongId: "", timer: 0 };
   function patNewRound() {
     var pool = hidShuf(SHADOW.slice());
-    var A = pool[0], B = pool[1], d1 = pool[2], d2 = pool[3];
-    if (PAT.simple) { PAT.beads = [A, B, A]; PAT.answer = B; }
-    else { PAT.beads = [A, A, B]; PAT.answer = A; }
-    PAT.opts = hidShuf([PAT.answer, d1, d2]);
+    var A = pool[0], B = pool[1], d1 = pool[2];
+    if (PAT.simple) { PAT.beads = [A, B, A]; PAT.tail = [B, A, B]; }
+    else { PAT.beads = [A, A, B]; PAT.tail = [A, A, B]; }
+    PAT.opts = hidShuf([A, B, d1]);
+    PAT.fill = 0;
     PAT.sel = "";
     PAT.wrongId = "";
   }
@@ -1252,18 +1323,23 @@
     renderCog();
   }
   function patPick(id) {
-    if (PAT.sel) return;
-    if (id === PAT.answer.id) {
+    if (PAT.fill >= PAT.tail.length) return;
+    var need = PAT.tail[PAT.fill];
+    if (id === need.id) {
       hearChime();
+      PAT.fill++;
       PAT.sel = id;
+      PAT.wrongId = "";
       renderCog();
-      PAT.timer = window.setTimeout(function () {
-        PAT.timer = 0;
-        PAT.round++;
-        if (PAT.round >= 6) { COG.mode = "patDone"; saveCog(); }
-        else patNewRound();
-        renderCog();
-      }, 1200);
+      if (PAT.fill >= PAT.tail.length) {
+        PAT.timer = window.setTimeout(function () {
+          PAT.timer = 0;
+          PAT.round++;
+          if (PAT.round >= 6) { COG.mode = "patDone"; saveCog(); }
+          else patNewRound();
+          renderCog();
+        }, 1200);
+      }
     } else {
       PAT.wrongId = id;
       renderCog();
@@ -1271,19 +1347,20 @@
   }
   function patHtml() {
     if (!PAT.beads.length) patNewRound();
-    var bar = '<div class="edx-sg__bar"><b>Продолжи бусы</b>' +
+    var bar = '<div class="edx-sg__bar"><b><img class="edx-bar__pic" src="assets/img/games/cat-pattern.png?v=4" alt="" draggable="false">Продолжи бусы</b>' +
       '<span class="edx-prs__lvls">' +
       '<button type="button" class="edx-prs__lvl' + (PAT.simple ? " is-on" : "") + '" data-cog="patlvl" data-hp="1">Простой ритм</button>' +
       '<button type="button" class="edx-prs__lvl' + (!PAT.simple ? " is-on" : "") + '" data-cog="patlvl" data-hp="0">Сложнее</button></span>' +
       '<span class="edx-prs__score">Раунд <b>' + (PAT.round + 1) + "</b> из 6</span>" +
       '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="catalog">К играм</button></div>';
-    var row = '<div class="edx-pat__row' + (PAT.sel ? " is-done" : "") + '">';
-    for (var i = 0; i < 4; i++) {
+    var row = '<div class="edx-pat__row' + (PAT.fill >= PAT.tail.length ? " is-done" : "") + '">';
+    for (var i = 0; i < 6; i++) {
       if (i < 3) {
         var b = PAT.beads[i];
         row += '<div class="edx-pat__bead"><img src="' + b.c + '" alt="' + esc(b.name) + '" draggable="false"></div>';
-      } else if (PAT.sel) {
-        row += '<div class="edx-pat__bead is-in"><img src="' + PAT.answer.c + '" alt="' + esc(PAT.answer.name) + '" draggable="false"></div>';
+      } else if (i - 3 < PAT.fill) {
+        var t = PAT.tail[i - 3];
+        row += '<div class="edx-pat__bead is-in"><img src="' + t.c + '" alt="' + esc(t.name) + '" draggable="false"></div>';
       } else {
         row += '<div class="edx-pat__bead is-empty"><span class="edx-pat__q">?</span></div>';
       }
@@ -1293,129 +1370,12 @@
     for (var o = 0; o < PAT.opts.length; o++) {
       var op = PAT.opts[o];
       var ocls = op.id === PAT.sel ? " is-win" : (op.id === PAT.wrongId ? " is-wiggle" : "");
-      oo += '<button type="button" class="edx-sg__opt' + ocls + '" data-cog="patpick" data-oid="' + op.id + '"' + (PAT.sel ? " disabled" : "") + '>' +
+        oo += '<button type="button" class="edx-sg__opt' + ocls + '" data-cog="patpick" data-oid="' + op.id + '"' + (PAT.fill >= PAT.tail.length ? " disabled" : "") + '>' +
         '<img src="' + op.c + '" alt="' + esc(op.name) + '" draggable="false"></button>';
     }
     var hint = '<p class="edx-sg__q edx-pat__hint">Посмотри, как идут картинки по порядку. Какая картинка должна встать следующей?</p>';
     var low = '<div class="edx-sg__opts">' + oo + "</div>";
     return '<div class="attn-stage" style="position:relative;padding:14px 14px 18px">' + bar + hint + row + low + "</div>";
-  }
-  var MAZE = { round: 0, cols: 5, rows: 3, path: [], decoy: {}, hero: 0, wrong: -1, done: false, heroImg: null, goalImg: null, timer: 0, queue: [], phrase: "" };
-  function mzId(c, r) { return r * MAZE.cols + c; }
-  function mzFind(nom) {
-    for (var i = 0; i < SHADOW.length; i++) if (SHADOW[i].name === nom) return SHADOW[i];
-    return null;
-  }
-  var MZ_PAIRS = [
-    { h: "заяц", h3: "зайчику", gD: "морковки", gsvg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c2.2 1.5 3.2 4.6 2.7 7.6-.4 2.4-1.6 4-2.7 4.6-1.1-.6-2.3-2.2-2.7-4.6C8.8 11.6 9.8 8.5 12 7z" fill="#f2903c" stroke="#c8641f" stroke-width="1"/><path d="M12 7 10.4 3.6M12 7V3.2M12 7l1.6-3.4" stroke="#4e8f2f" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M10.8 11h2.4M11 14.2h2" stroke="#c8641f" stroke-width="1" fill="none"/></svg>' },
-    { h: "машинка", h3: "машинке", gD: "домика", gsvg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z" fill="#f2c14e" stroke="#c8963c" stroke-width="1.2"/><path d="M3 11.6 12 4l9 7.6" fill="none" stroke="#b0532f" stroke-width="2.4" stroke-linecap="round"/><rect x="10" y="13" width="4" height="7" rx=".6" fill="#8a5a2b"/><rect x="6" y="13" width="2.6" height="2.6" fill="#bfe3f2" stroke="#7fb4cf"/><rect x="15.4" y="13" width="2.6" height="2.6" fill="#bfe3f2" stroke="#7fb4cf"/></svg>' },
-    { h: "собака", h3: "собачке", gD: "мяча", gnom: "мяч" },
-    { h: "белка", h3: "белочке", gD: "орешка", gsvg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c3.5 1 6 4.4 6 8.2C18 17.6 15.3 20 12 20s-6-2.4-6-6.8C6 9.4 8.5 6 12 5z" fill="#c98a4b" stroke="#96622e" stroke-width="1.1"/><path d="M10 12.5q2-2.6 4 0" fill="none" stroke="#7a4d20" stroke-width="1.1" stroke-linecap="round"/><path d="M12 5 11 2.6h2z" fill="#8fbf6a" stroke="#6b9a4e"/></svg>' },
-    { h: "кошка", h3: "кошечке", gD: "миски", gnom: "миска" },
-    { h: "самолёт", h3: "самолётику", gD: "облачка", gsvg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17a4 4 0 1 1 .7-7.9A5.5 5.5 0 0 1 18 10.4 3.6 3.6 0 0 1 17.2 17z" fill="#eef6ff" stroke="#7fb4cf" stroke-width="1.3"/><path d="M6 20h12" stroke="#9ecbe8" stroke-width="1.4" stroke-linecap="round"/></svg>' },
-    { h: "ёжик", h3: "ёжику", gD: "грибка", gsvg: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0z" fill="#e0563f" stroke="#b03a26" stroke-width="1.2"/><g fill="#fff"><circle cx="8.5" cy="9.5" r="1.6"/><circle cx="13.5" cy="7.8" r="1.4"/><circle cx="17" cy="10.5" r="1.2"/></g><path d="M9.4 12h5.2c.4 3 .1 6-2.6 6s-3-3-2.6-6z" fill="#f7ecd7" stroke="#c9b48d" stroke-width="1"/></svg>' }
-  ];
-  function mzNewRound() {
-    var cols = MAZE.cols, rows = MAZE.rows;
-    var p = [], r = Math.floor(Math.random() * rows);
-    p.push({ c: 0, r: r });
-    var chCols = [];
-    for (var cc = 1; cc < cols - 1; cc++) chCols.push(cc);
-    hidShuf(chCols);
-    var chg = {}, nk = Math.random() < 0.5 ? 2 : 3;
-    for (var q = 0; q < nk; q++) {
-      var target = Math.floor(Math.random() * rows);
-      if (target === r) target = (target + 1) % rows;
-      chg[chCols[q]] = target;
-      r = target;
-    }
-    for (var c2 = 1; c2 < cols; c2++) {
-      if (chg[c2] !== undefined) {
-        while (p[p.length - 1].r !== chg[c2]) p.push({ c: c2 - 1, r: chg[c2] > p[p.length - 1].r ? p[p.length - 1].r + 1 : p[p.length - 1].r - 1 });
-      }
-      p.push({ c: c2, r: p[p.length - 1].r });
-    }
-    MAZE.path = p;
-    var pathSet = {};
-    for (var i = 0; i < p.length; i++) pathSet[mzId(p[i].c, p[i].r)] = 1;
-    var decoy = {}, tries = 0;
-    while (Object.keys(decoy).length < 3 && tries < 40) {
-      tries++;
-      var mid = p[1 + Math.floor(Math.random() * (p.length - 2))];
-      var dirs = [[0, -1], [0, 1], [-1, 0], [1, 0]];
-      var d = dirs[Math.floor(Math.random() * 4)];
-      var dc = mid.c + d[0], dr = mid.r + d[1];
-      if (dc < 0 || dc >= cols || dr < 0 || dr >= rows || dc === 0) continue;
-      var id2 = mzId(dc, dr);
-      if (!pathSet[id2]) decoy[id2] = 1;
-    }
-    MAZE.decoy = decoy;
-    MAZE.hero = 0;
-    MAZE.wrong = -1;
-    MAZE.done = false;
-    var pr = MAZE.queue.length ? MAZE.queue.shift() : MZ_PAIRS[0];
-    MAZE.heroImg = mzFind(pr.h);
-    MAZE.goalImg = pr.gnom ? mzFind(pr.gnom) : { c: "", svg: pr.gsvg };
-    MAZE.phrase = "Помоги «" + pr.h3 + "» дойти до «" + pr.gD + "»! Нажимай на золотые следки на тропинке.";
-  }
-  function mzStart() {
-    if (MAZE.timer) { window.clearTimeout(MAZE.timer); MAZE.timer = 0; }
-    MAZE.round = 0;
-    MAZE.queue = hidShuf(MZ_PAIRS.slice());
-    mzNewRound();
-    COG.mode = "maze";
-    saveCog();
-    renderCog();
-  }
-  function mzPick(idx) {
-    if (MAZE.done) return;
-    var nxt = MAZE.path[MAZE.hero + 1];
-    if (nxt && mzId(nxt.c, nxt.r) === idx) {
-      hearChime();
-      MAZE.hero++;
-      MAZE.wrong = -1;
-      if (MAZE.hero >= MAZE.path.length - 1) {
-        MAZE.done = true;
-        renderCog();
-        MAZE.timer = window.setTimeout(function () {
-          MAZE.timer = 0;
-          MAZE.round++;
-          if (MAZE.round >= 6) { COG.mode = "mazeDone"; saveCog(); }
-          else mzNewRound();
-          renderCog();
-        }, 1400);
-      } else renderCog();
-    } else {
-      MAZE.wrong = idx;
-      renderCog();
-    }
-  }
-  function mzHtml() {
-    if (!MAZE.path.length) mzNewRound();
-    var bar = '<div class="edx-sg__bar"><b>Проведи по дорожке</b>' +
-      '<span class="edx-prs__score">Раунд <b>' + (MAZE.round + 1) + "</b> из 6</span>" +
-      '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="catalog">К играм</button></div>';
-    var hint = '<p class="edx-sg__q edx-pat__hint">Нажимай на плитку дорожки рядом с героем — веди его к цели!</p>';
-    var cells = "";
-    var goal = MAZE.path[MAZE.path.length - 1];
-    for (var r = 0; r < MAZE.rows; r++) {
-      for (var c = 0; c < MAZE.cols; c++) {
-        var idx = mzId(c, r);
-        var onPath = false, isGoalCell = goal.c === c && goal.r === r;
-        for (var i = 0; i < MAZE.path.length; i++) if (MAZE.path[i].c === c && MAZE.path[i].r === r) { onPath = true; break; }
-        var isHero = onPath && i === MAZE.hero;
-        var cls = "edx-mz__cell";
-        if (onPath || MAZE.decoy[idx]) cls += " is-road";
-        if (MAZE.decoy[idx]) cls += " is-decoy";
-        if (MAZE.wrong === idx) cls += " is-wiggle";
-        var inner = "";
-        if (isHero) inner = '<img src="' + MAZE.heroImg.c + '" alt="" draggable="false"><span class="edx-mz__star">' + HID_STAR + "</span>";
-        else if (isGoalCell) inner = '<img src="' + MAZE.goalImg.c + '" alt="" draggable="false">';
-        cells += '<button type="button" class="' + cls + (isHero ? " is-hero" : "") + (isGoalCell && !isHero ? " is-goal" : "") + (MAZE.done && isHero ? " is-arrive" : "") + '" data-cog="mazepick" data-mi="' + idx + '">' + inner + "</button>";
-      }
-    }
-    var board = '<div class="edx-mz__board' + (MAZE.done ? " is-win" : "") + '">' + cells + "</div>";
-    return '<div class="attn-stage" style="position:relative;padding:14px 14px 18px">' + bar + hint + board + "</div>";
   }
   function renderCog() {
     var host = $("endryuCogHost");
@@ -1429,9 +1389,9 @@
       var cards = "";
       for (var g = 0; g < GAMES.length; g++) {
         var gm = GAMES[g];
-        cards += '<div class="edx-gamecard' + (gm.ready ? "" : " edx-gamecard--soon") + '">' +
+        cards += '<div class="edx-gamecard' + (gm.ready ? "" : " edx-gamecard--soon") + (gm.pic ? " edx-gamecard--pic" : "") + '">' +
           (gm.ready ? "" : '<span class="edx-soon">Скоро</span>') +
-          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + gm.icon + "</svg>" +
+          (gm.pic ? '<img class="edx-gamecard__pic" src="' + gm.pic + '" alt="' + esc(gm.name) + '" draggable="false">' : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + gm.icon + "</svg>") +
           "<b>" + esc(gm.name) + "</b>" +
           (gm.ready ? '<button type="button" class="edx-play" data-cog="' + gm.id + '">Играть</button>' : "<span>" + esc(gm.sub) + "</span>") +
           "</div>";
@@ -1452,7 +1412,7 @@
       }
       var omsg = ODD.picked ? "Все три — это «" + esc(ODD.groupName) + "». Молодец!" : "";
       h = '<div class="attn-stage" style="position:relative;padding:16px 14px">' +
-        '<div class="edx-sg__bar"><b>Что лишнее?</b><span>Раунд ' + (ODD.round + 1) + " из 6</span>" +
+        '<div class="edx-sg__bar"><b><img class="edx-bar__pic" src="assets/img/games/cat-odd.png?v=4" alt="" draggable="false">Что лишнее?</b><span>Раунд ' + (ODD.round + 1) + " из 6</span>" +
         '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="catalog">К играм</button></div>' +
         '<p class="edx-sg__q">Посмотри, три картинки дружат, а одна попала не сюда. Покажи пальчиком, что лишнее?</p>' +
         '<div class="edx-sg__opts">' + oo + "</div>" +
@@ -1485,16 +1445,6 @@
         '<button type="button" class="edx-play" data-cog="pattern">Сыграть ещё раз</button>' +
         '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="catalog">К играм</button>' +
         "</div></div></div>";
-    } else if (COG.mode === "maze") {
-      h = mzHtml();
-    } else if (COG.mode === "mazeDone") {
-      h = '<div class="attn-stage" style="position:relative;padding:20px 14px"><div class="edx-sg__done">' +
-        HID_STAR +
-        "<p>Ура! Все дорожки пройдены!</p>" +
-        '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">' +
-        '<button type="button" class="edx-play" data-cog="maze">Сыграть ещё раз</button>' +
-        '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="catalog">К играм</button>' +
-        "</div></div></div>";
     } else if (COG.mode === "game") {
       var pair = COG.order[COG.round];
       var opts = "";
@@ -1506,7 +1456,7 @@
       }
       var msg = COG.picked ? "Это " + pair.name + "! Молодец!" : "";
       h = '<div class="attn-stage" style="position:relative;padding:16px 14px">' +
-        '<div class="edx-sg__bar"><b>Найди тень</b><span>Раунд ' + (COG.round + 1) + " из " + COG.order.length + "</span>" +
+        '<div class="edx-sg__bar"><b><img class="edx-bar__pic" src="assets/img/games/cat-shadow.png?v=2" alt="" draggable="false">Найди тень</b><span>Раунд ' + (COG.round + 1) + " из " + COG.order.length + "</span>" +
         '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="catalog">К играм</button></div>' +
         '<p class="edx-sg__q">Где тень этого предмета?</p>' +
         '<div class="edx-sg__who"><div class="edx-sg__color"><img src="' + pair.c + '" alt="' + esc(pair.name) + '" draggable="false"></div></div>' +
@@ -1892,6 +1842,7 @@
     if (TP.msg) fb = '<p class="edx-tp__fb' + (TP.msgOk ? " is-ok" : " is-bad") + '" aria-live="polite">' + esc(TP.msg) + "</p>";
     return '<div class="edx-tp' + (TP.flash ? " is-flash" : "") + '">' +
       '<div class="edx-sg__bar">' +
+      '<b><img class="edx-bar__pic" src="assets/img/games/cat-toys.png?v=4" alt="" draggable="false">Закрой игрушку</b>' +
       '<div class="edx-tp__act">' +
       '<button type="button" class="edx-play" data-cog="tpnew">Новое задание</button>' +
       '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="tprp">Повторить инструкцию</button>' +
@@ -1916,6 +1867,7 @@
   var HEAR = { items: [], solved: {}, current: "", name: "", over: false, audio: null, ctx: null, timer: 0, range: [], setStart: 0, set: [], opts: { step: 8, shuf: false, set: 0 } };
   var HEAR_STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.5 5.4 5.9.6-4.4 4 1.2 5.8L12 15.9 6.8 18.8 8 13 3.6 9l5.9-.6z"/></svg>';
   var HEAR_SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2z"/><path d="M20 14a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2z"/></svg>';
+  var HEAR_FS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/><path d="M15 20h5v-5"/></svg>';
 
   function hearBase() { return window.ATTN_SOUNDS || []; }
   function hearSaveOpts() {
@@ -2098,6 +2050,15 @@
     if (cnt <= 6) return " g3 r2";
     return " g4 r2";
   }
+  function hearFs() {
+    var g = $("edxHearGame");
+    if (!g) return;
+    if (document.fullscreenElement === g) {
+      if (document.exitFullscreen) document.exitFullscreen();
+    } else if (g.requestFullscreen) {
+      g.requestFullscreen().catch(function () {});
+    }
+  }
   function hearRender() {
     var host = $("endryuHearHost");
     if (!host) return;
@@ -2133,7 +2094,8 @@
       '<label class="edx-hear__shuf"><input type="checkbox" id="edxHearShuf"' + (o.shuf ? " checked" : "") + "><span>Перемешать</span></label></span>" +
       '<span class="edx-hear__count">' + HEAR_STAR + " <b>" + n + "</b> из " + total + "</span></span>" +
       "</div>" +
-      '<div class="edx-hear__grid' + hearGridCls(total) + '">';
+      '<div class="edx-hear__grid' + hearGridCls(total) + '">' +
+      '<button type="button" class="edx-hear__fs' + (document.fullscreenElement === game ? " is-on" : "") + '" data-hear="fs" aria-pressed="' + (document.fullscreenElement === game) + '" title="Играть на весь экран" aria-label="Играть на весь экран">' + HEAR_FS + "</button>";
     for (var i = 0; i < HEAR.items.length; i++) {
       var it = HEAR.items[i];
       var img = (window.ATTN_IMG || {})[it.f];
@@ -2172,6 +2134,7 @@
         }
         view.open = true;
         view.stab = stab.getAttribute("data-stab");
+        vbStopVoice();
         saveView();
         return;
       }
@@ -2231,8 +2194,6 @@
         else if (act === "pattern") patStart();
         else if (act === "patlvl") { PAT.simple = cb.getAttribute("data-hp") !== "0"; patNewRound(); renderCog(); }
         else if (act === "patpick") patPick(cb.getAttribute("data-oid"));
-        else if (act === "maze") mzStart();
-        else if (act === "mazepick") mzPick(parseInt(cb.getAttribute("data-mi"), 10) || 0);
         else if (act === "tplevel") { TP.lvl = parseInt(cb.getAttribute("data-lv"), 10) || 1; tpStartGame(); renderCog(); }
         else if (act === "tpnew") { tpStartGame(); renderCog(); }
         else if (act === "tprp") {
@@ -2244,6 +2205,26 @@
         } else if (act === "tpchip") tpPickChip(parseInt(cb.getAttribute("data-ci"), 10));
         else if (act === "tpcell") tpPickCell(cb.getAttribute("data-toy"));
       }
+      var vb = el.closest ? el.closest("[data-vb]") : null;
+      if (vb) {
+        var va = vb.getAttribute("data-vb");
+        if (va === "note") { VB.note = !VB.note; renderVerb(); }
+        else if (va === "take") { VB.step = "demo"; vbStopVoice(); renderVerb(); vbTone(660, 0, 0.13, 0.14, "sine", 990); var tv = VB_ITEMS[VB.i]; if (tv.voice) { window.setTimeout(function () { vbPlayVoice(tv.voice); vbSyl(tv.syl); }, 260); } }
+        else if (va === "sound") {
+          var vit = VB_ITEMS[VB.i];
+          if (vit.voice) vbPlayVoice(vit.voice); else { vbSound(vit.id); vbPulse(1400); }
+          vbSyl(vit.syl);
+          renderVerb();
+        }
+        else if (va === "kid") { VB.step = "kid"; renderVerb(); }
+        else if (va === "next") {
+          vbStopVoice();
+          if (VB.i === VB_ITEMS.length - 1) VB.step = "done";
+          else { VB.i += 1; VB.step = "box"; }
+          renderVerb();
+        } else if (va === "again") { vbStopVoice(); VB.i = 0; VB.step = "box"; renderVerb(); }
+        return;
+      }
       var hb = el.closest ? el.closest("[data-hear]") : null;
       if (hb) {
         var ha = hb.getAttribute("data-hear");
@@ -2252,6 +2233,17 @@
         else if (ha === "again") hearAgain();
         else if (ha === "next") hearNextSet();
         else if (ha === "step") hearStepBtn(+hb.getAttribute("data-hv"));
+        else if (ha === "fs") hearFs();
+      }
+    });
+    document.addEventListener("fullscreenchange", function () {
+      var g = $("edxHearGame");
+      if (!g) return;
+      var b = g.querySelector("[data-hear='fs']");
+      if (b) {
+        var on = document.fullscreenElement === g;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.classList.toggle("is-on", on);
       }
     });
     root.addEventListener("change", function (e) {
@@ -2339,6 +2331,8 @@
     root.hidden = true;
     var av = $("pupilAvatar");
     if (av) av.innerHTML = AVATAR;
+    var rn = document.querySelector(".pupil-info__row--name > span");
+    if (rn) { savedLabels.name = rn.textContent; rn.textContent = "Профиль:"; }
     var rb = $("rowBirth");
     if (rb) {
       var spb = rb.querySelector("span");
@@ -2391,6 +2385,8 @@
     if (root) root.hidden = true;
     var hp = document.querySelector(".pupil-head__progress");
     if (hp && savedLabels.hpHidden) hp.hidden = true;
+    var rn = document.querySelector(".pupil-info__row--name > span");
+    if (rn && savedLabels.name) rn.textContent = savedLabels.name;
     var rb = $("rowBirth");
     if (rb && savedLabels.birth) {
       var spb = rb.querySelector("span");
@@ -2438,6 +2434,217 @@
     mo.observe(cabinet, { attributes: true, attributeFilter: ["hidden"] });
     if (gate) mo.observe(gate, { attributes: true, attributeFilter: ["hidden"] });
     schedule();
+  }
+
+  /* ---------- «Коробка звукоподражаний» (вкладка «3. Глагольный тренинг») ---------- */
+  var VB_ITEMS = [
+    { id: "hammer", cap: "Молоток", syl: "ТУК-ТУК!", img: "assets/img/verbs/hammer.png",
+      voice: "assets/sounds/verbs/hammer-voice.mp3",
+      tl: [[4.6, "knock"], [8.8, "echo"], [12.6, "hand"]],
+      hits: [5.4, 6.4, 9.1, 9.7, 10.3, 11.1, 11.7, 12.3],
+      demo: "Смотри! Это молоток! Тук-тук-тук, я стучу!",
+      kid: "Дайте малышу молоток и эхофон: Теперь ты! Стучи! Тук-тук!" },
+    { id: "brush", cap: "Щетка", syl: "Х! Х! Х!", img: "assets/img/verbs/brush.png",
+      demo: "Смотри! Это щетка! Я чищу: х, х, х!",
+      kid: "Дайте малышу щетку и эхофон: Теперь ты! Чисти! Х, х, х!" },
+    { id: "bell", cap: "Колокольчик", syl: "ДИНЬ-ДИНЬ!", img: "assets/img/verbs/bell.png",
+      demo: "Смотри! Это колокольчик! Я звоню: динь-динь!",
+      kid: "Дайте малышу колокольчик и эхофон: Теперь ты! Звени! Динь-динь!" },
+    { id: "car", cap: "Машинка", syl: "БИ-БИ!", img: "assets/img/verbs/car.png",
+      demo: "Смотри! Это машинка! Я качу: би-би!",
+      kid: "Дайте малышу машинку и эхофон: Теперь ты! Кати! Би-би!" },
+    { id: "zipper", cap: "Молния с бегунком", syl: "И-И-И!", img: "assets/img/verbs/zipper.png",
+      demo: "Смотри! Это молния! Я тяну: и-и-и, и-и-и!",
+      kid: "Дайте малышу молнию и эхофон: Теперь ты! Тяни! И-и-и!" }
+  ];
+  var VB_ECHO = "assets/img/verbs/echo-phone.jpg";
+  var VB_BOXIMG = "assets/img/verbs/gift-box.jpg";
+  var VB_ENV_STEP = 25;
+  var VB_ENV = "00000000000000000000000000000000010012444444433210003413445566666665555544443322000000000000000024555555555555200034433322000000000000001345455555555400000566666666666665555655554430000000000000000000000000121244433445555554433222000000000000555544100002225445666666666666665543220000000000000000000000023200000000232000000000332100000000000000000000000000000466645542210066652131000006767753211100000000000000005533210000003210000000022100000054432100000000000000000054456665202300016665102254432666666520001000000000000000000000000000000000000000000000003555100255666653100000266665566665555554332100000000000000000000000000000005555555555555410122332444445555666666666666555554444322100000000000000555444433333222211554444433332222111543211000000000000000054321000000000000000005432100000000000000000000000000";
+  var VB = { i: 0, step: "box", note: false, audio: null, playing: false, envT: 0, t0: 0, ph: "", hit: 0 };
+  var VB_HIT = '<svg viewBox="0 0 60 60" aria-hidden="true"><g stroke-width="4.6" stroke-linecap="round"><path d="M30 6v10M30 44v10M6 30h10M44 30h10M13 13l7 7M40 40l7 7M47 13l-7 7M20 40l-7 7"/></g><circle cx="30" cy="30" r="7.5"/></svg>';
+  var VB_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.4" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.2" fill="currentColor" stroke="none"/></svg>';
+  var VB_SPK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 9.4h3.3L11.4 5.6v12.8L6.9 14.6H3.6z"/><path d="M14.4 8.8a4.4 4.4 0 0 1 0 6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17.4 6.2a8 8 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  var VB_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.9 4.4 4.3L19 7.5"/></svg>';
+  var VB_STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.5 5.4 5.9.6-4.4 4 1.2 5.8L12 15.9 6.8 18.8 8 13 3.6 9l5.9-.6z"/></svg>';
+  function vbCtx() {
+    if (!HEAR.ctx) HEAR.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (HEAR.ctx.state === "suspended") HEAR.ctx.resume();
+    return HEAR.ctx;
+  }
+  function vbTone(freq, at, dur, vol, type, to) {
+    try {
+      var sctx = vbCtx(), t = sctx.currentTime + (at || 0), d = dur || 0.3;
+      var o = sctx.createOscillator(), g = sctx.createGain();
+      o.type = type || "sine";
+      o.frequency.setValueAtTime(freq, t);
+      if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      o.connect(g); g.connect(sctx.destination);
+      o.start(t); o.stop(t + d + 0.05);
+    } catch (e) {}
+  }
+  function vbNoise(at, dur, vol, freq) {
+    try {
+      var sctx = vbCtx(), t = sctx.currentTime + (at || 0), n = Math.floor(sctx.sampleRate * dur);
+      var buf = sctx.createBuffer(1, n, sctx.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+      var src = sctx.createBufferSource(); src.buffer = buf;
+      var f = sctx.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = freq || 2500; f.Q.value = 1.2;
+      var g = sctx.createGain(); g.gain.value = vol || 0.12;
+      src.connect(f); f.connect(g); g.connect(sctx.destination);
+      src.start(t);
+    } catch (e2) {}
+  }
+  function vbSound(id) {
+    if (id === "hammer") { vbTone(175, 0, 0.15, 0.22, "sine", 85); vbTone(175, 0.24, 0.15, 0.2, "sine", 85); }
+    else if (id === "brush") { vbNoise(0, 0.17, 0.16, 2600); vbNoise(0.26, 0.17, 0.16, 2600); vbNoise(0.52, 0.17, 0.16, 2600); }
+    else if (id === "bell") { vbTone(1320, 0, 0.9, 0.15); vbTone(2640, 0, 0.45, 0.05); vbTone(1320, 0.42, 0.9, 0.13); vbTone(2640, 0.42, 0.45, 0.04); }
+    else if (id === "car") { vbTone(560, 0, 0.24, 0.13, "triangle"); vbTone(430, 0.27, 0.3, 0.13, "triangle"); }
+    else { vbTone(600, 0, 0.34, 0.1, "sawtooth", 1250); vbTone(600, 0.44, 0.34, 0.1, "sawtooth", 1250); }
+  }
+  function vbLevel(v) {
+    var host = $("endryuVerbHost");
+    if (host) host.style.setProperty("--vb-a", v);
+  }
+  function vbPhase(name) {
+    var host = $("endryuVerbHost");
+    if (!host || VB.ph === name) return;
+    if (VB.ph) host.classList.remove("ph-" + VB.ph);
+    VB.ph = name;
+    if (name) host.classList.add("ph-" + name);
+  }
+  function vbHitFx() {
+    var host = $("endryuVerbHost");
+    var t = host ? host.querySelector(".edx-vb__toy") : null;
+    if (!t) return;
+    t.classList.remove("is-hit");
+    void t.offsetWidth;
+    t.classList.add("is-hit");
+    window.setTimeout(function () { t.classList.remove("is-hit"); }, 320);
+  }
+  function vbWave(on) {
+    var host = $("endryuVerbHost");
+    if (host) host.classList[on ? "add" : "remove"]("w-on");
+  }
+  function vbEnvStop() {
+    if (VB.envT) { window.clearInterval(VB.envT); VB.envT = 0; }
+    var host = $("endryuVerbHost");
+    if (host) { host.classList.remove("is-voice"); host.style.setProperty("--vb-a", 0); }
+    vbPhase("");
+    vbWave(false);
+  }
+  function vbEnvStart() {
+    vbEnvStop();
+    var host = $("endryuVerbHost");
+    if (host) host.classList.add("is-voice");
+    VB.t0 = Date.now();
+    VB.hit = 0;
+    VB.envT = window.setInterval(function () {
+      var el = $("endryuVerbHost");
+      if (!el) { vbEnvStop(); return; }
+      var t = (Date.now() - VB.t0) / 1000;
+      vbLevel(Math.floor(t * 1000 / VB_ENV_STEP) < VB_ENV.length ? (+VB_ENV.charAt(Math.floor(t * 1000 / VB_ENV_STEP)) || 0) / 9 : 0);
+      var it = VB_ITEMS[VB.i];
+      if (it.tl) {
+        var ph = "";
+        for (var q = 0; q < it.tl.length; q++) if (t >= it.tl[q][0]) ph = it.tl[q][1];
+        if (ph !== VB.ph) {
+          vbPhase(ph);
+          vbWave(ph === "echo");
+          if (ph === "hand" && VB.step === "demo") { VB.step = "kid"; renderVerb(); }
+        }
+      }
+      if (it.hits) {
+        while (VB.hit < it.hits.length && it.hits[VB.hit] <= t) { VB.hit++; vbHitFx(); }
+      }
+    }, VB_ENV_STEP);
+  }
+  function vbStopVoice() {
+    if (VB.audio) { try { VB.audio.pause(); VB.audio.currentTime = 0; } catch (e) {} }
+    VB.playing = false;
+    vbEnvStop();
+  }
+  function vbPlayVoice(url) {
+    if (!VB.audio) {
+      VB.audio = new Audio();
+      VB.audio.addEventListener("ended", function () { VB.playing = false; vbEnvStop(); renderVerb(); });
+    }
+    try {
+      VB.audio.pause();
+      VB.audio.src = url;
+      VB.audio.currentTime = 0;
+      var p = VB.audio.play();
+      if (p && p.catch) p.catch(function () { vbPulse(2000); });
+      VB.playing = true;
+      vbEnvStart();
+    } catch (e) { VB.playing = false; vbEnvStop(); }
+  }
+  function vbPulse(ms) {
+    var host = $("endryuVerbHost");
+    if (!host) return;
+    VB.playing = true;
+    host.classList.add("is-voice");
+    vbWave(true);
+    var t0 = Date.now(), fired = 0, plan = [0.06, 0.34, 0.62];
+    if (VB.envT) window.clearInterval(VB.envT);
+    VB.envT = window.setInterval(function () {
+      var el = $("endryuVerbHost");
+      if (!el) { vbEnvStop(); return; }
+      var f = (Date.now() - t0) / ms;
+      vbLevel(f >= 1 ? 0 : (0.35 + 0.55 * Math.abs(Math.sin(f * 11 * Math.PI))) * (1 - f));
+      while (fired < plan.length && f >= plan[fired]) { fired++; vbHitFx(); }
+      if (f >= 1) { VB.playing = false; vbEnvStop(); renderVerb(); }
+    }, VB_ENV_STEP);
+  }
+  function vbSyl(txt) {
+    var host = $("endryuVerbHost");
+    if (!host) return;
+    var b = host.querySelector(".edx-vb__syl");
+    if (!b) return;
+    b.textContent = txt;
+    b.classList.remove("is-on");
+    void b.offsetWidth;
+    b.classList.add("is-on");
+  }
+  function vbHtml() {
+    var it = VB_ITEMS[VB.i], last = VB.i === VB_ITEMS.length - 1;
+    var h = '<div class="edx-vb__bar">' +
+      '<button type="button" class="edx-vb__note' + (VB.note ? " is-on" : "") + '" data-vb="note" aria-expanded="' + (VB.note ? "true" : "false") + '">' + VB_INFO + "<span>Памятка для родителей</span></button>" +
+      '<span class="edx-vb__count">Игрушка <b>' + (VB.step === "done" ? VB_ITEMS.length : VB.i + 1) + "</b> из " + VB_ITEMS.length + "</span></div>" +
+      '<div class="edx-vb__memo"' + (VB.note ? "" : " hidden") + ">Приготовьте дома эхофон и 5 предметов: игрушечный молоток, щетку, колокольчик, машинку и вещь с молнией.</div>";
+    var stage, say = "", kid = "", acts = "";
+    if (VB.step === "box") {
+      stage = '<div class="edx-vb__toybox"><img src="' + VB_BOXIMG + '" alt="Коробка с подарком" draggable="false"><span class="edx-vb__q">?</span></div>';
+      say = '<p class="edx-vb__say">В коробке спрятана игрушка. Посмотри, что там!</p>';
+      acts = '<button type="button" class="edx-vb__go" data-vb="take">Достать игрушку из коробки!</button>';
+    } else if (VB.step === "done") {
+      var mini = "";
+      for (var m = 0; m < VB_ITEMS.length; m++) mini += '<img src="' + VB_ITEMS[m].img + '" alt="' + esc(VB_ITEMS[m].cap) + '" draggable="false">';
+      stage = '<div class="edx-vb__done">' + mini + '<span class="edx-vb__bigstar">' + VB_STAR + "</span></div>";
+      say = '<p class="edx-vb__say">Ура! Все 5 игрушек достали и поиграли с эхофоном!</p>';
+      acts = '<button type="button" class="edx-vb__go" data-vb="again">Сыграть заново</button>';
+    } else {
+      stage = '<div class="edx-vb__scene">' +
+        '<div class="edx-vb__toy"><span class="edx-vb__hit">' + VB_HIT + "</span><img src=\"" + it.img + '" alt="' + esc(it.cap) + '" draggable="false"><span class="edx-vb__cap">' + esc(it.cap) + "</span></div>" +
+        '<div class="edx-vb__echo' + (VB.step === "kid" ? " is-need" : "") + '"><span class="edx-vb__waves"><i></i><i></i><i></i></span>' +
+        '<img src="' + VB_ECHO + '" alt="Эхофон" draggable="false">' +
+        '<button type="button" class="edx-vb__snd' + (VB.playing ? " is-play" : "") + '" data-vb="sound">' + VB_SPK + "<span>" + (VB.playing ? "Звук звучит, слушай" : "Послушать звук") + "</span></button></div>" +
+        "</div>";
+      say = '<p class="edx-vb__say' + (VB.step === "kid" ? " is-dim" : "") + '">' + esc(it.demo) + "</p>";
+      kid = '<div class="edx-vb__kid' + (VB.step === "kid" ? " is-on" : "") + '"><b>Ход малыша.</b> ' + esc(it.kid) + "</div>";
+      acts = VB.step === "demo"
+        ? '<button type="button" class="edx-vb__go" data-vb="kid">Теперь очередь малыша!</button>'
+        : '<button type="button" class="edx-vb__ok" data-vb="next">' + VB_CHECK + "<span>" + (last ? "Молодец! Хватит на сегодня" : "Молодец! Следующая из коробки!") + "</span></button>";
+    }
+    return h + '<div class="edx-vb__stage' + (VB.step === "box" ? " is-box" : "") + '">' + stage + '<span class="edx-vb__syl" aria-hidden="true"></span></div>' +
+      say + kid + '<div class="edx-vb__acts">' + acts + "</div>";
+  }
+  function renderVerb() {
+    var host = $("endryuVerbHost");
+    if (host) host.innerHTML = vbHtml();
   }
 
   watch();
