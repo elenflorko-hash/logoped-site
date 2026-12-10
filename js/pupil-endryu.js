@@ -910,13 +910,14 @@
     window.setTimeout(scrollToTasks, 30);
   }
 
-  var COG = { mode: "menu", order: [], round: 0, opts: [], correct: "", picked: "", wrong: [], timer: 0 };
+  var COG = { mode: "catalog", order: [], round: 0, opts: [], correct: "", picked: "", wrong: [], timer: 0 };
   var ODD = { round: 0, opts: [], correct: "", picked: "", wrongId: "", groupName: "" };
   var cogKey = function () { return "florko_endryu_cog_v1" + nsuf(); };
   function saveCog() { try { LS.setItem(cogKey(), COG.mode); } catch (e) {} }
   function loadCog() {
     try {
       var m = LS.getItem(cogKey()) || "";
+      if (m === "menu") m = "catalog";
       if (m === "catalog" || m === "toys" || m === "game" || m === "done" || m === "odd" || m === "oddDone" || m === "pairs" || m === "hid" || m === "hidDone" || m === "pat" || m === "patDone") COG.mode = m;
     } catch (e) {}
   }
@@ -2335,7 +2336,7 @@
     if (switched) {
       state.done = [false, false, false, false, false, false];
       ONTO_ANS = {}; ONTO_NOTE = {}; ONTO_AGE = "36";
-      COG.mode = "menu"; ODD.round = 0; ODD.picked = ""; ODD.wrongId = "";
+      COG.mode = "catalog"; ODD.round = 0; ODD.picked = ""; ODD.wrongId = "";
       HEAR.opts = { step: 8, shuf: false, set: 0 };
     }
     loadState();
