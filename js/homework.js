@@ -763,7 +763,7 @@ const HW_CALENDAR = [
       applyProgress();
       showTab(loadTab());
       renderDiary();
-      if (restoreView && loadView() === "tasks") showTasks(); else showDiary();
+      showTasks();
       if (window.HW_GAMES) window.HW_GAMES.onOpen(currentCode);
       if (window.FINGERS_HW) window.FINGERS_HW.onOpen(currentCode);
     } else {
