@@ -51,17 +51,26 @@ window.PUPILS_HW["СЕМЕН ЗАГРАЙ"] = window.SEMEN_HW || {
 };
 window.PUPILS_HW["СЕМЁН ЗАГРАЙ"] = window.PUPILS_HW["СЕМЕН ЗАГРАЙ"];
 
-/* ============ Дневник запуска речи (основной код ЗАПУСК РЕЧИ) ============
-   Профиль и 6 блоков живут в js/pupil-endryu.js (window.ENDRYU_HW).
-   Здесь только регистрация кодов в общей базе. pupil-endryu.js грузится ДО этого файла.
-   Вход по коду ЗАПУСК РЕЧИ (или ЗАПУСКРЕЧИ слитно), в любом регистре.
+/* ============ Дневники на базе общего дневника запуска речи ============
+   Профиль и 6 блоков живут в js/pupil-endryu.js (window.ENDRYU_HW + window.ENDRYU_DIARIES).
+   Здесь только регистрация всех кодов входа в общей базе. pupil-endryu.js грузится ДО этого файла.
+   Коды, заголовки и подписи настраиваются одной строкой в словаре DIARIES в начале js/pupil-endryu.js.
+   Вход по любому коду из DIARIES, в любом регистре и с любыми пробелами.
+   hwCode — основной код: по нему хранится прогресс и уходят отчёты логопеду.
    Если модуль почему-то не загрузился — используется резервная копия профиля ниже. */
-window.PUPILS_HW["ЗАПУСК РЕЧИ"] = window.ENDRYU_HW || {
-  name: "Дневник запуска речи",
-  goal: "Игровой тренажёр для малышей · Логопед-дефектолог Елена Николаевна Флорко",
-  hwId: "2026-12-05",
-  hwDate: "2026-12-05",
-  avatarIcon: "star",
-  hwGiven: true
-};
-window.PUPILS_HW["ЗАПУСКРЕЧИ"] = window.PUPILS_HW["ЗАПУСК РЕЧИ"];
+var END_DIARIES = window.ENDRYU_DIARIES || [
+  { codes: ["ЗАПУСК РЕЧИ", "ЗАПУСК", "ЗАПУСКРЕЧИ"], title: "Дневник запуска речи", sub: "Персональная программа домашних игр" }
+];
+var END_BASE = window.ENDRYU_HW || { hwId: "2026-12-05", hwDate: "2026-12-05", avatarIcon: "star" };
+END_DIARIES.forEach(function (d) {
+  var prof = {
+    name: d.title,
+    goal: d.sub,
+    hwCode: d.codes[0],
+    hwId: END_BASE.hwId,
+    hwDate: END_BASE.hwDate,
+    avatarIcon: END_BASE.avatarIcon,
+    hwGiven: true
+  };
+  d.codes.forEach(function (code) { window.PUPILS_HW[code] = prof; });
+});
