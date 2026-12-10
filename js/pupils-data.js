@@ -59,9 +59,6 @@ window.PUPILS_HW["СЕМЁН ЗАГРАЙ"] = window.PUPILS_HW["СЕМЕН ЗА�
 window.PUPILS_HW["ЗАПУСК РЕЧИ"] = window.ENDRYU_HW || {
   name: "Дневник запуска речи",
   goal: "Игровой тренажёр для малышей · Логопед-дефектолог Елена Николаевна Флорко",
-  birth: "2 года 10 месяцев",
-  mom: "Александра",
-  schedule: "он-лайн",
   hwId: "2026-12-05",
   hwDate: "2026-12-05",
   avatarIcon: "star",
