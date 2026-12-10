@@ -1644,8 +1644,7 @@
     setDiaryBtnShown(false);
     active = true;
     loadView();
-    view.open = true;
-    if (root) {
+    if (view.open && window.__hwRestoreView !== false && root) {
       $("hwDiary").hidden = true;
       root.hidden = false;
       setHeadHidden(true);

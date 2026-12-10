@@ -823,6 +823,7 @@ const HW_CALENDAR = [
     if (!pupil) return false;
     currentCode = pupil.hwCode ? normalize(pupil.hwCode) : normalize(code);
     currentPupil = pupil;
+    window.__hwRestoreView = !!restoreView;
     renderCabinet(pupil, !!restoreView);
     gateView.hidden = true;
     cabinetView.hidden = false;
