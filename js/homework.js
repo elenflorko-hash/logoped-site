@@ -788,7 +788,7 @@ const HW_CALENDAR = [
   function openCabinet(code, restoreView) {
     const pupil = findPupil(code);
     if (!pupil) return false;
-    currentCode = normalize(code);
+    currentCode = pupil.hwCode ? normalize(pupil.hwCode) : normalize(code);
     currentPupil = pupil;
     renderCabinet(pupil, !!restoreView);
     gateView.hidden = true;

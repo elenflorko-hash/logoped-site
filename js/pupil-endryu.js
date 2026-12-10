@@ -1,20 +1,36 @@
-/* «Дневник запуска речи» (код входа ЗАПУСК РЕЧИ). Самостоятельный модуль:
-   переиспользует готовые панели Амира #hwPanel1 (выдох) и #hwPanel3 (слух). */
+/* Общий игровой дневник для запуска речи (6 вкладок). Коды входа — в словаре DIARIES ниже.
+   Самостоятельный модуль: переиспользует готовые панели Амира #hwPanel1 (выдох) и #hwPanel3 (слух). */
 (function () {
   "use strict";
   var HW_ID = "2026-12-05";
 
+  // Сюда можно легко добавить нового ученика одной строкой, чтобы я могла сама дописывать новые коды.
+  // codes — коды входа (любой регистр и любые пробелы); первый код — основной, по нему идут отчёты логопеду.
+  // title — заголовок дневника в шапке, sub — подпись под заголовком, ns — ключ изоляции прогресса
+  // в localStorage (у всех кодов одного ребёнка ns должен быть одинаковым).
+  var DIARIES = [
+    { ns: "start", codes: ["ЗАПУСК РЕЧИ", "ЗАПУСК", "ЗАПУСКРЕЧИ"], title: "Дневник запуска речи", sub: "Персональная программа домашних игр" },
+    { ns: "andrew", codes: ["ЭНДРЮ САБЕР", "ЭНДРЮ"], title: "Дневник Эндрю", sub: "Персональная программа домашних игр для Эндрю" },
+    { ns: "sasha", codes: ["АЗОВ САША", "САША"], title: "Дневник Саши", sub: "Персональная программа домашних игр для Саши" }
+  ];
+  window.ENDRYU_DIARIES = DIARIES;
+  var diary = DIARIES[0];
+  var DIARY_BY_CODE = {};
+  for (var di = 0; di < DIARIES.length; di++) {
+    for (var dj = 0; dj < DIARIES[di].codes.length; dj++) DIARY_BY_CODE[norm(DIARIES[di].codes[dj])] = DIARIES[di];
+  }
+  function nsuf() { return diary.ns === "start" ? "" : "_" + diary.ns; }
+  function diaryTitle() { return diary.title; }
+
   window.ENDRYU_HW = {
-    name: "Дневник запуска речи",
+    name: DIARIES[0].title,
     goal: "Игровой тренажёр для малышей · Логопед-дефектолог Елена Николаевна Флорко",
     hwId: HW_ID,
     hwDate: HW_ID,
+    hwCode: DIARIES[0].codes[0],
     avatarIcon: "star",
     hwGiven: true
   };
-
-  var CODE = "ЗАПУСК РЕЧИ";
-  var LOGIN_CODES = ["ЗАПУСКРЕЧИ"];
   var BLOCKS = [
     { id: "breath", tab: "1. Выдох", short: "Речевой выдох" },
     { id: "hear", tab: "2. Слух", short: "Слух" },
@@ -466,7 +482,7 @@
   var ONTO_AGE = "36";
   var ONTO_ANS = {};
   var ONTO_NOTE = {};
-  var LSK_ONTO = (TEST ? "florko_test_endryu_onto_v1_" : "florko_endryu_onto_v1_") + HW_ID;
+  function ontoKey() { return (TEST ? "florko_test_endryu_onto_v1_" : "florko_endryu_onto_v1_") + nsuf() + HW_ID; }
   var SHADOW = [];
   var GAMES = [
     { id: "shadow", name: "Найди тень", sub: "Найди тень предмета", ready: true,
@@ -527,8 +543,8 @@
     norm(urlParam("pupil")) === "ELENA2026" ||
     norm(LS.getItem("florko_pupil_code") || "") === "ELENA2026";
 
-  var LSK_DONE = (TEST ? "florko_test_endryu_done_v1_" : "florko_endryu_done_v1_");
-  var LSK_VIEW = "florko_endryu_view_v1";
+  function doneKey() { return (TEST ? "florko_test_endryu_done_v1_" : "florko_endryu_done_v1_") + nsuf() + HW_ID; }
+  function viewKey() { return "florko_endryu_view_v1" + nsuf(); }
 
   var active = false, built = false, root = null, diaryBtn = null;
   var panel1OrigParent = null, panel3OrigParent = null, savedLabels = {};
@@ -647,20 +663,20 @@
     if (nav) nav.style.display = hide ? "none" : "";
   }
 
-  function saveView() { try { LS.setItem(LSK_VIEW, JSON.stringify(view)); } catch (e) {} }
+  function saveView() { try { LS.setItem(viewKey(), JSON.stringify(view)); } catch (e) {} }
   function loadView() {
     try {
-      var v = JSON.parse(LS.getItem(LSK_VIEW) || "null");
+      var v = JSON.parse(LS.getItem(viewKey()) || "null");
       if (v && typeof v === "object") view = { open: !!v.open, stab: v.stab || "breath" };
     } catch (e) {}
   }
   function loadState() {
     try {
-      var d = JSON.parse(LS.getItem(LSK_DONE + HW_ID) || "null");
+      var d = JSON.parse(LS.getItem(doneKey()) || "null");
       if (Array.isArray(d) && d.length === 6) state.done = d.map(Boolean);
     } catch (e) {}
   }
-  function saveDone() { try { LS.setItem(LSK_DONE + HW_ID, JSON.stringify(state.done)); } catch (e) {} sendCloud(); }
+  function saveDone() { try { LS.setItem(doneKey(), JSON.stringify(state.done)); } catch (e) {} sendCloud(); }
 
   function doneCount() {
     var n = 0;
@@ -701,8 +717,8 @@
         else tryArr.push(BLOCKS[i].short);
       }
       window.SITE_ANALYTICS.trackProgress({
-        code: CODE,
-        student: window.ENDRYU_HW.name,
+        code: diary.codes[0],
+        student: diaryTitle(),
         hwDate: HW_ID,
         assignmentId: HW_ID,
         done: n,
@@ -813,6 +829,12 @@
     $("hwDiaryList").appendChild(diaryBtn);
 
     built = true;
+    initBlocks();
+    bind();
+    updateDoneButtons();
+  }
+
+  function initBlocks() {
     ontoLoad();
     ontoRender();
     loadCog();
@@ -821,8 +843,6 @@
     if (COG.mode === "toys") tpStartGame();
     if (COG.mode === "odd") { ODD.round = 0; oddNewRound(); }
     renderCog();
-    bind();
-    updateDoneButtons();
   }
 
   function renderDiary() {
@@ -847,7 +867,7 @@
 
   function reportText() {
     var n = doneCount();
-    var lines = ["Домашнее задание · " + window.ENDRYU_HW.name, "Дата: 05.12.2026", "Блоки выполнены: " + n + " из 6"];
+    var lines = ["Домашнее задание · " + diaryTitle(), "Дата: 05.12.2026", "Блоки выполнены: " + n + " из 6"];
     for (var i = 0; i < BLOCKS.length; i++) lines.push((state.done[i] ? "✓" : "—") + " " + BLOCKS[i].short);
     return lines.join("\n");
   }
@@ -891,21 +911,21 @@
 
   var COG = { mode: "menu", order: [], round: 0, opts: [], correct: "", picked: "", wrong: [], timer: 0 };
   var ODD = { round: 0, opts: [], correct: "", picked: "", wrongId: "", groupName: "" };
-  var LSK_COG = "florko_endryu_cog_v1";
-  function saveCog() { try { LS.setItem(LSK_COG, COG.mode); } catch (e) {} }
+  var cogKey = function () { return "florko_endryu_cog_v1" + nsuf(); };
+  function saveCog() { try { LS.setItem(cogKey(), COG.mode); } catch (e) {} }
   function loadCog() {
     try {
-      var m = LS.getItem(LSK_COG) || "";
+      var m = LS.getItem(cogKey()) || "";
       if (m === "catalog" || m === "toys" || m === "game" || m === "done" || m === "odd" || m === "oddDone" || m === "pairs" || m === "hid" || m === "hidDone" || m === "pat" || m === "patDone") COG.mode = m;
     } catch (e) {}
   }
 
   function ontoSave() {
-    try { LS.setItem(LSK_ONTO, JSON.stringify({ a: ONTO_ANS, n: ONTO_NOTE, g: ONTO_AGE })); } catch (e) {}
+    try { LS.setItem(ontoKey(), JSON.stringify({ a: ONTO_ANS, n: ONTO_NOTE, g: ONTO_AGE })); } catch (e) {}
   }
   function ontoLoad() {
     try {
-      var d = JSON.parse(LS.getItem(LSK_ONTO) || "null");
+      var d = JSON.parse(LS.getItem(ontoKey()) || "null");
       if (d && typeof d === "object") {
         if (d.a && typeof d.a === "object") ONTO_ANS = d.a;
         if (d.n && typeof d.n === "object") ONTO_NOTE = d.n;
@@ -969,8 +989,8 @@
       var rt = ontoGamesReport(sid);
       if (!rt) return;
       window.SITE_ANALYTICS.trackProgress({
-        code: CODE,
-        student: window.ENDRYU_HW.name,
+        code: diary.codes[0],
+        student: diaryTitle(),
         hwDate: HW_ID,
         assignmentId: HW_ID,
         done: 0,
@@ -987,7 +1007,7 @@
     for (var L = 0; L < lists.length && !sec; L++)
       for (var i = 0; i < lists[L].length; i++) if (lists[L][i].id === sid) { sec = lists[L][i]; sheet = L === 0 ? "3–6 лет" : "0–3 года"; break; }
     if (!sec) return "";
-    var lines = ["Дневник запуска речи — Онтогенез. Запрос игр", "Лист: " + sheet, "Раздел: " + sec.title];
+    var lines = [diaryTitle() + " — Онтогенез. Запрос игр", "Лист: " + sheet, "Раздел: " + sec.title];
     var nos = [];
     for (var gr = 0; gr < sec.groups.length; gr++) {
       var g = sec.groups[gr];
@@ -1582,11 +1602,11 @@
     { id: "orange", fem: "оранжевая", accf: "оранжевую", inst: "оранжевой", hex: "#ef8a3c" },
     { id: "purple", fem: "фиолетовая", accf: "фиолетовую", inst: "фиолетовой", hex: "#9a5fc0" }
   ];
-  var LSK_TP = (TEST ? "florko_test_endryu_tp_v1_" : "florko_endryu_tp_v1_") + HW_ID;
+  var tpKey = function () { return (TEST ? "florko_test_endryu_tp_v1_" : "florko_endryu_tp_v1_") + nsuf() + HW_ID; };
   var TP = { lvl: 1, board: "toys", plan: [], text: "", done: 0, sel: -1, used: {}, placed: {}, over: false, msg: "", msgOk: true, wrongCell: "", wrongChip: -1, flash: false, timer: 0 };
   function tpRounds() {
     var v = NaN;
-    try { v = parseInt(LS.getItem(LSK_TP) || "", 10); } catch (e) {}
+    try { v = parseInt(LS.getItem(tpKey()) || "", 10); } catch (e) {}
     return isNaN(v) ? 0 : v;
   }
   function tpTone(freq, at, dur, vol) {
@@ -1777,7 +1797,7 @@
     tpTone(880, 0.13, 0.2, 0.13);
     if (st && TP.done >= TP.plan.length) {
       var r = tpRounds() + 1;
-      try { LS.setItem(LSK_TP, String(r)); } catch (e) {}
+      try { LS.setItem(tpKey(), String(r)); } catch (e) {}
       if (Object.keys(TP.placed).length >= items.length) {
         TP.over = true;
         TP.msg = "Ура! Все 12 предметов закрыты! Молодец!";
@@ -1863,7 +1883,7 @@
   }
 
   var HEAR_BASE = "assets/sounds/attn/";
-  var LSK_HEAR = (TEST ? "florko_test_endryu_hear_v1_" : "florko_endryu_hear_v1_") + HW_ID;
+  var hearKey = function () { return (TEST ? "florko_test_endryu_hear_v1_" : "florko_endryu_hear_v1_") + nsuf() + HW_ID; };
   var HEAR = { items: [], solved: {}, current: "", name: "", over: false, audio: null, ctx: null, timer: 0, range: [], setStart: 0, set: [], opts: { step: 8, shuf: false, set: 0 } };
   var HEAR_STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.5 5.4 5.9.6-4.4 4 1.2 5.8L12 15.9 6.8 18.8 8 13 3.6 9l5.9-.6z"/></svg>';
   var HEAR_SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2z"/><path d="M20 14a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2z"/></svg>';
@@ -1871,7 +1891,7 @@
 
   function hearBase() { return window.ATTN_SOUNDS || []; }
   function hearSaveOpts() {
-    try { LS.setItem(LSK_HEAR, JSON.stringify(HEAR.opts)); } catch (e) {}
+    try { LS.setItem(hearKey(), JSON.stringify(HEAR.opts)); } catch (e) {}
   }
   function hearNorm() {
     var o = HEAR.opts;
@@ -1880,7 +1900,7 @@
   }
   function hearLoadOpts() {
     try {
-      var o = JSON.parse(LS.getItem(LSK_HEAR) || "null");
+      var o = JSON.parse(LS.getItem(hearKey()) || "null");
       if (o && typeof o === "object") HEAR.opts = { step: o.step | 0 || 8, shuf: !!o.shuf, set: o.set | 0 };
     } catch (e) {}
     HEAR.opts.step = Math.min(Math.max(2, HEAR.opts.step), 8);
@@ -2300,11 +2320,26 @@
     }
   }
 
+  var lastDiary = null;
+
   function activate() {
     if (active) return;
+    var switched = built && lastDiary !== diary;
+    lastDiary = diary;
     ensureCss();
+    var pn = $("pupilName");
+    if (pn) pn.textContent = diary.title;
+    var pg = $("pupilGoal");
+    if (pg) pg.textContent = diary.sub;
+    if (switched) {
+      state.done = [false, false, false, false, false, false];
+      ONTO_ANS = {}; ONTO_NOTE = {}; ONTO_AGE = "36";
+      COG.mode = "menu"; ODD.round = 0; ODD.picked = ""; ODD.wrongId = "";
+      HEAR.opts = { step: 8, shuf: false, set: 0 };
+    }
     loadState();
     build();
+    if (switched) { initBlocks(); hearLoadOpts(); hearRebuild(); }
     var hw1 = $("hwPanel1");
     if (hw1) {
       panel1OrigParent = hw1.parentNode;
@@ -2405,11 +2440,10 @@
   function isEndryuLogin() {
     var code = "";
     try { code = LS.getItem("florko_pupil_code") || ""; } catch (e) {}
-    var nk = norm(code);
-    for (var i = 0; i < LOGIN_CODES.length; i++) {
-      if (nk === LOGIN_CODES[i]) return true;
-    }
-    return false;
+    var d = DIARY_BY_CODE[norm(code)];
+    if (!d) return false;
+    diary = d;
+    return true;
   }
 
   function guard(e) {
