@@ -32,10 +32,10 @@
     hwGiven: true
   };
   var BLOCKS = [
-    { id: "breath", tab: "1. Выдох", short: "Речевой выдох" },
-    { id: "hear", tab: "2. Слух", short: "Слух" },
+    { id: "breath", tab: "1. Речевой выдох", short: "Речевой выдох" },
+    { id: "hear", tab: "2. Неречевой слух", short: "Слух" },
     { id: "verb", tab: "3. Глагольный тренинг", short: "Глагольный тренинг" },
-    { id: "cog", tab: "4. Когнитивка", short: "Когнитивка" },
+    { id: "cog", tab: "4. Когнитивные игры", short: "Когнитивка" },
     { id: "art", tab: "5. Онтогенез", short: "Онтогенез" },
     { id: "mom", tab: "6. Информация для мамы", short: "Информация для мамы" }
   ];
@@ -567,9 +567,12 @@
       "radial-gradient(7px at 34% 68%,rgba(240,144,106,.35) 35%,transparent 65%)," +
       "radial-gradient(6px at 52% 12%,rgba(201,160,220,.35) 35%,transparent 65%)," +
       "radial-gradient(8px at 90% 52%,rgba(127,201,180,.30) 35%,transparent 65%)}" +
-      "#endryuRoot .hw-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}" +
-      "#endryuRoot .hw-tab{font-weight:600;flex:0 0 auto;min-width:max-content}" +
-      "@media (max-width:700px){#endryuRoot .hw-tabs{gap:6px;margin:2px 0 12px}#endryuRoot .hw-tab{padding:8px 11px;font-size:12.5px}}" +
+      "#endryuRoot .hw-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}" +
+      "#endryuRoot .hw-tab{flex:0 0 auto;min-width:max-content;display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:1.5px solid #d5ccb8;background:#fffdf8;color:#3a422e;font-weight:500;font-size:14px;line-height:1;border-radius:999px;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,border-color .2s,box-shadow .2s}" +
+      "#endryuRoot .hw-tab:hover{background:#fff;border-color:#c8bda3;color:#2f3527}" +
+      "#endryuRoot .hw-tab.is-active{background:#55643c;border-color:#4a5733;color:#fff;box-shadow:0 4px 12px rgba(85,100,60,.26)}" +
+      "#endryuRoot .hw-tab.is-active.is-done::after{color:#d9ecc6}" +
+      "@media (max-width:700px){#endryuRoot .hw-tabs{gap:6px;margin-bottom:12px}#endryuRoot .hw-tab{padding:7px 12px;font-size:12.5px}}" +
       "@media (max-width:700px){#endryuRoot .edx-gamecard--pic{grid-column:auto;grid-row:auto}}" +
       "#endryuRoot .edx-card{background:radial-gradient(circle at 94% 2%,rgba(244,187,66,.16),transparent 46%),radial-gradient(circle at 4% 98%,rgba(141,214,121,.13),transparent 42%),radial-gradient(9px at 14% 20%,rgba(111,182,221,.32) 35%,transparent 65%),radial-gradient(7px at 86% 76%,rgba(201,160,220,.32) 35%,transparent 65%),radial-gradient(5px at 68% 10%,rgba(240,144,106,.34) 35%,transparent 65%),#fffdf8;border:1.5px solid rgba(158,148,112,.45);border-radius:18px;padding:14px 18px;box-shadow:0 0 0 4px rgba(232,220,192,.30),0 6px 18px rgba(90,60,10,.08)}" +
       "#endryuRoot .attn-stage{background:radial-gradient(circle at 90% 6%,rgba(111,168,220,.12),transparent 45%),#fbfdff;border:1px solid rgba(111,168,220,.5);border-radius:16px;box-shadow:0 12px 28px rgba(35,70,120,.14)}" +
