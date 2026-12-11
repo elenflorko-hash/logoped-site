@@ -1377,7 +1377,7 @@
       '<span class="edx-prs__score">Раунд <b>' + (PAT.round + 1) + "</b> из 6</span>" +
       '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="catalog">К играм</button></div>';
     var row = '<div class="edx-pat__row' + (PAT.fill >= PAT.tail.length ? " is-done" : "") + '">';
-    for (var i = 0; i < 6; i++) {
+    for (var i = 0; i < 3 + PAT.tail.length; i++) {
       if (i < 3) {
         var b = PAT.beads[i];
         row += '<div class="edx-pat__bead"><img src="' + b.c + '" alt="' + esc(b.name) + '" draggable="false"></div>';
