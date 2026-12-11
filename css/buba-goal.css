@@ -1,0 +1,60 @@
+/* Игра «Задуй гол» с Бубой — профиль Эндрю, вкладка «1. Выдох */
+.bg-wrap{margin:14px 0;padding:14px;border-radius:18px;background:linear-gradient(180deg,#eef6ff,#fdf6ec);border:1px solid #dbe7f3}
+.bg-title{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:19px;font-weight:700;color:#1e3a5f}
+.bg-score{margin-left:auto;font-size:16px;font-weight:700;color:#0f766e;background:#fff;border:1px solid #d5e5d8;border-radius:999px;padding:5px 14px}
+.bg-hint{font-size:17px;font-weight:600;color:#7c3aed;background:#f5edff;border:1px solid #e4d5fb;border-radius:12px;padding:8px 12px;margin:0 0 8px;text-align:center}
+.bg-stage{position:relative;height:min(62vh,520px);min-height:340px;overflow:hidden;border-radius:16px;background:url(../assets/img/buba/bg-night.png) center/cover no-repeat,#1e2a5e}
+.bg-sun,.bg-glade{display:none}
+.bg-sun{position:absolute;top:-34px;left:24px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#fff6c8,#ffd75e 55%,rgba(255,215,94,0) 72%)}
+.bg-glade{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:118%;height:30%;border-radius:50% 50% 0 0;background:radial-gradient(60% 80% at 50% 100%,#ffd66b 0,#ffe9ad 45%,rgba(255,233,173,0) 78%)}
+.bg-shadow{position:absolute;right:120px;bottom:10%;width:150px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,45,10,.28),rgba(60,45,10,0));z-index:1}
+.bg-buba{position:absolute;bottom:1.5%;right:2%;transform:none;height:min(340px,68%);z-index:2;filter:drop-shadow(0 6px 10px rgba(30,58,95,.18));transition:transform .25s}
+.bg-buba--cheer{animation:bg-jump .6s cubic-bezier(.3,.9,.4,1.1)}
+@keyframes bg-jump{0%{transform:translateY(0) rotate(0) scale(1,1)}25%{transform:translateY(-24px) rotate(-3deg) scale(1.04,.96)}50%{transform:translateY(0) rotate(3deg) scale(.96,1.05)}70%{transform:translateY(-10px) rotate(-2deg)}100%{transform:translateY(0) rotate(0)}}
+/* мини-пушка (PNG), широкое дуло смотрит вправо-вверх на рот Бубы */
+.bg-cannon{position:absolute;left:32%;bottom:4%;width:254px;height:230px;z-index:2}
+.bg-cannon__svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 8px rgba(20,10,40,.4))}
+.bg-cannon--fire{filter:drop-shadow(0 0 14px rgba(255,180,60,.65))}
+/* огонь вырывается сзади пушки */
+.bg-cannon__flash{position:absolute;left:10px;bottom:40px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#fff7c8 0,#ffb02e 30%,#ff5a1f 55%,rgba(255,90,31,0) 75%);opacity:0;transform:scale(.6)}
+/* небольшой дымок сзади */
+.bg-cannon__smoke{position:absolute;left:-6px;bottom:80px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,rgba(215,215,225,.75) 0,rgba(200,200,212,.35) 55%,rgba(200,200,212,0) 78%);opacity:0}
+.bg-cannon--shot .bg-cannon__flash{animation:bg-backblast .45s ease-out}
+.bg-cannon--shot .bg-cannon__smoke{animation:bg-backsmoke .9s ease-out}
+@keyframes bg-backblast{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:1;transform:translate(-12px,2px) scale(1.15)}55%{opacity:.55;transform:translate(-22px,-2px) scale(.8)}100%{opacity:0;transform:translate(-30px,-6px) scale(.5)}}
+@keyframes bg-backsmoke{0%{opacity:0;transform:translate(0,0) scale(.5)}25%{opacity:.8}100%{opacity:0;transform:translate(-26px,-36px) scale(1.5)}}
+.bg-cannon--shot{animation:bg-recoil .4s}
+@keyframes bg-recoil{0%{transform:translate(0,0)}30%{transform:translate(-13px,8px) scale(.98)}100%{transform:translate(0,0)}}
+/* метеорит в стволе: всегда 78px, садится в широкое нутро дула */
+.bg-cannon__ball{position:absolute;left:68%;top:30%;transform:translate(-50%,-50%);z-index:4;animation:bg-dip .35s ease-out}
+@keyframes bg-dip{0%{transform:translate(calc(-50% + 8px),calc(-50% - 12px))}55%{transform:translate(calc(-50% - 2px),calc(-50% + 3px))}100%{transform:translate(-50%,-50%)}}
+.bg-cannon__hit{position:absolute;left:150px;right:-30px;top:-10px;bottom:120px}
+.bg-cannon__lbl{position:absolute;left:50%;transform:translateX(-50%);bottom:-14px;width:max-content;font-size:12px;font-weight:700;color:#ffd9a0}
+/* куча-горка больших метеоритов у пушки */
+.bg-pile{position:absolute;left:1%;bottom:6%;width:424px;height:120px;z-index:4;transform:scale(.8);transform-origin:left bottom}
+.bg-ball{position:absolute;padding:0;background:none;border:0;cursor:grab;touch-action:none;transition:transform .18s,opacity .25s}
+.bg-ball svg,.bg-ball img{display:block;pointer-events:none;transform:rotate(var(--rot,0deg));filter:drop-shadow(0 5px 6px rgba(60,45,10,.3))}
+.bg-ball--cur{animation:bg-pulse 1.1s infinite}
+@keyframes bg-pulse{50%{transform:scale(1.18)}}
+.bg-ball--used{opacity:0;pointer-events:none}
+.bg-ball--fly{position:fixed;z-index:30;pointer-events:none;transition:none}
+.bg-ball--shot{position:absolute;z-index:9;transition:transform .35s cubic-bezier(.3,.9,.4,1.1);pointer-events:none}
+.bg-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin:10px 4px 2px}
+.bg-blow{position:relative;border:0;border-radius:999px;padding:12px 26px;font-size:17px;font-weight:700;color:#fff;background:#94a3b8;cursor:not-allowed;overflow:hidden}
+.bg-blow--on{background:linear-gradient(180deg,#38bdf8,#0284c7);cursor:pointer;box-shadow:0 4px 12px rgba(2,132,199,.35)}
+.bg-blow--on:active{background:#0369a1}
+.bg-blow__fill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.45);transition:width .1s linear}
+.bg-blow__txt{position:relative}
+.bg-mic{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#334155;background:#fff;border:1px solid #dbe7f3;border-radius:12px;padding:7px 10px}
+.bg-mic input[type=range]{width:96px}
+.bg-stars{position:absolute;left:50%;top:34%;width:0;height:0;z-index:8;pointer-events:none}
+.bg-star{position:absolute;width:22px;height:22px;animation:bg-star .8s ease-out forwards}
+@keyframes bg-star{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.15);opacity:0}}
+.bg-smoke{position:absolute;width:0;height:0;z-index:9;pointer-events:none}
+.bg-puff{position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e5e7eb,#9ca3af 70%);opacity:.85;animation:bg-puff 1.4s ease-out forwards}
+@keyframes bg-puff{0%{transform:translate(0,0) scale(.4);opacity:.85}100%{transform:translate(var(--sx),-70px) scale(2.2);opacity:0}}
+.bg-shout{position:absolute;left:50%;top:6%;transform:translate(-50%,0) scale(.3);opacity:0;font-size:44px;font-weight:900;color:#fff;-webkit-text-stroke:2px #f59e0b;text-shadow:0 4px 0 #b45309,0 8px 18px rgba(0,0,0,.3);z-index:9;pointer-events:none;letter-spacing:1px}
+.bg-shout--on{animation:bg-shout 1s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes bg-shout{0%{transform:translate(-50%,0) scale(.3) rotate(-6deg);opacity:0}30%{transform:translate(-50%,-14px) scale(1.15) rotate(3deg);opacity:1}60%{transform:translate(-50%,-8px) scale(1) rotate(-2deg);opacity:1}100%{transform:translate(-50%,-30px) scale(1.05);opacity:0}}
+.bg-done{margin-top:10px;text-align:center;font-size:18px;font-weight:800;color:#15803d}
+@media(max-width:640px){.bg-pile{left:1.5%;bottom:4%;transform:scale(.55);transform-origin:left bottom}.bg-buba{height:235px;right:0}.bg-cannon{left:28%;transform:scale(.62);transform-origin:left bottom}.bg-hint{font-size:15px}.bg-shout{font-size:32px}}

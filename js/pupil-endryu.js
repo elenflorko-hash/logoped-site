@@ -8,11 +8,20 @@
   // codes — коды входа (любой регистр и любые пробелы); первый код — основной, по нему идут отчёты логопеду.
   // title — заголовок дневника в шапке, sub — подпись под заголовком, ns — ключ изоляции прогресса
   // в localStorage (у всех кодов одного ребёнка ns должен быть одинаковым).
+  // games — разрешённые игры блока «Выдох» (id из реестра BREATH_GAMES ниже). Если поля нет — показываем все игры.
   var DIARIES = [
     { ns: "start", codes: ["ЗАПУСК РЕЧИ", "ЗАПУСК", "ЗАПУСКРЕЧИ"], title: "Дневник запуска речи", sub: "Персональная программа домашних игр" },
-    { ns: "andrew", codes: ["ЭНДРЮ САБЕР", "ЭНДРЮ"], title: "Дневник Эндрю", sub: "Персональная программа домашних игр для Эндрю" },
-    { ns: "sasha", codes: ["АЗОВ САША", "САША"], title: "Дневник Саши", sub: "Персональная программа домашних игр для Саши" }
+    { ns: "andrew", codes: ["ЭНДРЮ САБЕР", "ЭНДРЮ"], title: "Дневник Эндрю", sub: "Персональная программа домашних игр для Эндрю", games: ["wind", "hide"] },
+    { ns: "sasha", codes: ["АЗОВ САША", "САША"], title: "Дневник Саши", sub: "Персональная программа домашних игр для Саши", games: ["wind", "hide"] },
+    { ns: "molchun", codes: ["МОЛЧУН"], title: "Каталог игр — неговорящие", sub: "Стенд всех игр стадии «неговорящие» — только для логопеда", games: ["wind", "buba", "hide"] }
   ];
+  // Гейт по хосту: на рабочем сайте (не file:// и не localhost) каталог «МОЛЧУН» недоступен (правило agents.md).
+  var IS_PROD_SITE = !(location.protocol === "file:" || location.hostname === "" ||
+    /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname));
+  if (IS_PROD_SITE) {
+    for (var dx = DIARIES.length - 1; dx >= 0; dx--) if (DIARIES[dx].ns === "molchun") DIARIES.splice(dx, 1);
+  }
+  window.FLORKO_PROD_HOST = IS_PROD_SITE;
   window.ENDRYU_DIARIES = DIARIES;
   var diary = DIARIES[0];
   var DIARY_BY_CODE = {};
@@ -21,6 +30,13 @@
   }
   function nsuf() { return diary.ns === "start" ? "" : "_" + diary.ns; }
   function diaryTitle() { return diary.title; }
+  /* Плашка «чей дневник» в шапке — показываем только в режиме блоков (как в homework.js). */
+  function setDiaryTag(shown) {
+    var t = document.getElementById("logoDiary");
+    if (!t) return;
+    t.hidden = !shown;
+    t.style.display = shown ? "" : "none";
+  }
 
   window.ENDRYU_HW = {
     name: DIARIES[0].title,
@@ -39,6 +55,31 @@
     { id: "art", tab: "5. Онтогенез", short: "Онтогенез" },
     { id: "mom", tab: "6. Информация для мамы", short: "Информация для мамы" }
   ];
+  // Реестр игр блока «Выдох»: id, подпись в селекторе, id div-хоста.
+  // Дневник показывает и монтирует только игры из своего поля games (см. DIARIES выше).
+  var BREATH_GAMES = [
+    { id: "wind", title: "Игра «Плавный ветерок»", hostId: "endryuP1Host" },
+    { id: "buba", title: "Игра «Задуй гол Бубе»", hostId: "endryuBubaHost" },
+    { id: "hide", title: "Игра «Кто спрятался?»", hostId: "endryuHideHost" }
+  ];
+  function allowedGames() {
+    var list = [];
+    for (var gi = 0; gi < BREATH_GAMES.length; gi++) {
+      if (IS_PROD_SITE && BREATH_GAMES[gi].id === "buba") continue;
+      if (!diary.games || diary.games.indexOf(BREATH_GAMES[gi].id) >= 0) list.push(BREATH_GAMES[gi]);
+    }
+    return list;
+  }
+  var breathSel = null, breathBound = false;
+  function showBreathGame() {
+    if (!breathSel) return;
+    var okg = {}, list = allowedGames(), i;
+    for (i = 0; i < list.length; i++) okg[list[i].id] = true;
+    for (i = 0; i < BREATH_GAMES.length; i++) {
+      var hh = $(BREATH_GAMES[i].hostId);
+      if (hh) hh.hidden = !okg[BREATH_GAMES[i].id] || breathSel.value !== BREATH_GAMES[i].id;
+    }
+  }
   var NOTES = {};
   var ONTO = [
     { id: "motor", title: "Общая моторика и координация", groups: [
@@ -549,7 +590,7 @@
   var active = false, built = false, root = null, diaryBtn = null;
   var panel1OrigParent = null, panel3OrigParent = null, savedLabels = {};
   var state = { done: [false, false, false, false, false, false] };
-  var view = { open: false, stab: "breath" };
+  var view = { open: false, stab: "breath", game: "wind" };
 
   function ensureCss() {
     if ($("edxStyle")) return;
@@ -573,6 +614,11 @@
       "@media (max-width:700px){#endryuRoot .edx-gamecard--pic{grid-column:auto;grid-row:auto}}" +
       "#endryuRoot .edx-card{background:radial-gradient(circle at 94% 2%,rgba(244,187,66,.16),transparent 46%),radial-gradient(circle at 4% 98%,rgba(141,214,121,.13),transparent 42%),radial-gradient(9px at 14% 20%,rgba(111,182,221,.32) 35%,transparent 65%),radial-gradient(7px at 86% 76%,rgba(201,160,220,.32) 35%,transparent 65%),radial-gradient(5px at 68% 10%,rgba(240,144,106,.34) 35%,transparent 65%),#fffdf8;border:1.5px solid rgba(158,148,112,.45);border-radius:18px;padding:14px 18px;box-shadow:0 0 0 4px rgba(232,220,192,.30),0 6px 18px rgba(90,60,10,.08)}" +
       "#endryuRoot .attn-stage{background:radial-gradient(circle at 90% 6%,rgba(111,168,220,.12),transparent 45%),#fbfdff;border:1px solid rgba(111,168,220,.5);border-radius:16px;box-shadow:0 12px 28px rgba(35,70,120,.14)}" +
+      "#endryuRoot .attn-stage.is-full{position:fixed;inset:0;z-index:9999;border-radius:0;overflow:auto;box-shadow:none;justify-content:flex-start;padding:24px 18px 32px}" +
+      "#endryuRoot .attn-stage.is-full::before{display:none}" +
+      "#endryuRoot .edx-fsbtn{position:absolute;top:10px;right:10px;z-index:6;width:38px;height:38px;padding:0;border-radius:50%;border:1.5px solid rgba(85,103,63,.55);background:rgba(255,253,248,.88);color:#55673f;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(44,42,36,.22)}" +
+      "#endryuRoot .edx-fsbtn svg{width:18px;height:18px}" +
+      "#endryuRoot .attn-stage .edx-sg__bar{padding-right:46px}" +
       "#endryuRoot .star-game::before,#endryuRoot .attn-stage::before{content:\"\";position:absolute;inset:-9px;border:1.5px dashed rgba(111,168,220,.55);border-radius:24px;pointer-events:none}" +
       "#endryuRoot .star-game.is-fs::before{display:none}" +
       "#endryuRoot .edx-note{color:#7a6541;margin:8px 0 0}" +
@@ -611,8 +657,9 @@
       "#endryuRoot .edx-sg{margin-top:12px;padding:16px 14px;position:relative}" +
       "#endryuRoot .edx-sg__bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}" +
       "#endryuRoot .hw-block__head{flex-wrap:wrap}" +
+      "#endryuRoot .edx-gsel{font:600 14px Inter,sans-serif;color:#1e3a5f;background:#fffdf8;border:1.5px solid rgba(158,148,112,.45);border-radius:10px;padding:7px 10px;cursor:pointer}" +
       "#endryuRoot .hw-block__head .edx-sg__bar{margin:0 0 0 6px}" +
-      "#endryuRoot .edx-sg__bar b{color:#3f6a86}" +
+      "#endryuRoot .edx-sg__bar b{color:#3f6a86;display:inline-flex;align-items:center;white-space:nowrap;flex:0 0 auto}" +
       "#endryuRoot .edx-bar__pic{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 2px rgba(244,211,94,.45),0 0 9px rgba(244,211,94,.55);vertical-align:middle;margin-right:8px}" +
       "#endryuRoot .edx-sg__q{text-align:center;font-weight:800;color:#4a3b26;font-size:1.05rem;margin:2px 0 12px}" +
       "#endryuRoot .edx-sg__who{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}" +
@@ -628,6 +675,34 @@
       "#endryuRoot .edx-sg__done{text-align:center}" +
       "#endryuRoot .edx-sg__done svg{width:74px;height:74px;color:#f4bb42}" +
       "#endryuRoot .edx-sg__done p{font-size:1.15rem;font-weight:800;color:#4a3b26;margin:8px 0 14px}" +
+      "#endryuRoot .hg{max-width:640px;margin:8px auto 4px;text-align:center}" +
+      "#endryuRoot .hg-hint{min-height:42px;font-weight:700;color:#4a3b26;font-size:.95rem;margin:2px 10px 6px;line-height:1.35}" +
+      "#endryuRoot .hg-stage{--ref:100%;position:relative;width:min(700px,100%);aspect-ratio:19/16;margin:0 auto;border-radius:26px;background:url(assets/img/hide/field-winter.png) center/cover no-repeat;box-shadow:0 10px 24px rgba(60,70,90,.22)}" +
+      "#endryuRoot .hg-card{position:absolute;left:50%;top:50%;z-index:1;width:calc(.54*var(--ref));aspect-ratio:1;transform:translate(-50%,-50%);border-radius:20px;border:3px solid #fff;background:#fff;object-fit:contain;box-shadow:0 0 0 3px rgba(244,211,94,.45),0 8px 18px rgba(90,60,10,.28)}" +
+      "#endryuRoot .hg-card--jump{animation:hgJump .62s ease 2}" +
+      "@keyframes hgJump{0%,100%{transform:translate(-50%,-50%)}42%{transform:translate(-50%,calc(-50% - 26px)) scale(1.06)}}" +
+      "#endryuRoot .hg-leaf{position:absolute;left:calc(50% + var(--xf)*var(--ref));top:calc(50% + var(--yf)*var(--ref));z-index:2;width:calc(var(--wf)*var(--ref));transform:translate(-50%,-50%) rotate(var(--r)) scaleX(var(--fx));filter:drop-shadow(0 6px 8px rgba(90,50,10,.35))}" +
+      "#endryuRoot .hg-leaf--fly{z-index:5;animation:hgFly 1s ease-in forwards}" +
+      "@keyframes hgFly{to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--rr)) scaleX(var(--fx))}}" +
+      "#endryuRoot .hg-stars{position:absolute;left:50%;top:50%;z-index:6;pointer-events:none}" +
+      "#endryuRoot .hg-star{position:absolute;width:22px;height:22px;color:#f4bb42;animation:hgStar .9s ease-out forwards}" +
+      "#endryuRoot .hg-star svg{width:100%;height:100%}" +
+      "@keyframes hgStar{from{opacity:1;transform:translate(0,0) scale(.5)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.25)}}" +
+      "#endryuRoot .hg-ctrl{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;margin:6px 10px 2px}" +
+      "#endryuRoot .hg-blow{padding:9px 16px;border-radius:999px;border:none;background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.25),transparent 45%),linear-gradient(180deg,#8dd679,#5faf4e);color:#1e3b16;font-family:inherit;font-weight:800;font-size:.92rem;cursor:pointer;box-shadow:0 0 0 4px rgba(141,214,121,.18),0 6px 14px rgba(60,110,40,.25);touch-action:none}" +
+      "#endryuRoot .hg-mic{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:700;color:#3f6a86;border:1.5px solid #dbe7f3;border-radius:999px;padding:6px 10px;cursor:pointer;user-select:none}" +
+      "#endryuRoot .hg-mic.is-on{border-color:#0ea5e9}" +
+      "#endryuRoot .hg-mic input[type=range]{width:56px}" +
+      "#endryuRoot .hg-bar{width:90px;height:11px;border-radius:999px;background:rgba(111,168,220,.18);border:1.5px solid rgba(111,168,220,.45);overflow:hidden}" +
+      "#endryuRoot .hg-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8dd679,#f4bb42);border-radius:999px}" +
+      "#endryuRoot .hg-next{margin:0;padding:9px 15px;border-radius:999px;border:1px solid rgba(88,100,63,.55);background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.20),transparent 45%),radial-gradient(circle at 12% 88%,rgba(20,28,12,.22),transparent 50%),linear-gradient(180deg,#79805f,#58643f);color:#fdfbf3;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;box-shadow:0 0 0 4px rgba(121,128,95,.14),0 6px 16px rgba(76,84,60,.28)}" +
+      "#endryuRoot .hg-fs{position:absolute;right:10px;top:10px;z-index:9;width:38px;height:38px;padding:0;border:none;border-radius:10px;background:rgba(40,30,12,.72);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}" +
+      "#endryuRoot .hg-fs svg{width:20px;height:20px}" +
+      "#endryuRoot .hg-stage.is-full{--ref:min(84vw,82vh);position:fixed;inset:0;width:100vw;height:100vh;max-width:none;aspect-ratio:auto;border-radius:0;z-index:9999}" +
+      "#endryuRoot .hg-stage.is-full .hg-card{width:calc(.5*var(--ref))}" +
+      "#endryuRoot .hg-stage.is-full + .hg-ctrl{position:fixed;left:0;right:0;bottom:18px;z-index:10000;margin:0}" +
+      "#endryuRoot .hg-hint:has(+ .hg-stage.is-full){position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:10000;width:min(92vw,720px);margin:0;padding:11px 18px;border-radius:14px;background:rgba(255,253,248,.92);box-shadow:0 4px 16px rgba(20,30,50,.30);text-align:center;font-size:1.05rem}" +
+      "@media (max-width:640px){#endryuRoot .hg-ctrl{flex-wrap:wrap}}" +
       "#endryuRoot .hw-block__head{display:flex;justify-content:space-between;align-items:center;gap:10px}" +
       "#edxDiary .edx-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}" +
       "#edxDiary .edx-btn{padding:11px 18px;border-radius:999px;border:1px solid rgba(88,100,63,.55);background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.20),transparent 45%),radial-gradient(circle at 12% 88%,rgba(20,28,12,.22),transparent 50%),linear-gradient(180deg,#79805f,#58643f);color:#fdfbf3;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 0 4px rgba(121,128,95,.14),0 6px 16px rgba(76,84,60,.28)}" +
@@ -668,7 +743,7 @@
   function loadView() {
     try {
       var v = JSON.parse(LS.getItem(viewKey()) || "null");
-      if (v && typeof v === "object") view = { open: !!v.open, stab: v.stab || "breath" };
+      if (v && typeof v === "object") view = { open: !!v.open, stab: v.stab || "breath", game: (v.game === "buba" || v.game === "hide") ? v.game : "wind" };
     } catch (e) {}
   }
   function loadState() {
@@ -747,8 +822,13 @@
       html += '<button type="button" class="hw-tab' + (BLOCKS[i].id === curStab ? " is-active" : "") + '" data-stab="' + BLOCKS[i].id + '" role="tab" aria-selected="' + (BLOCKS[i].id === curStab) + '">' + BLOCKS[i].tab + "</button>";
     }
     html += "</nav>";
+    var gopts = "", ghosts = "";
+    for (var gg = 0; gg < BREATH_GAMES.length; gg++) {
+      gopts += '<option value="' + BREATH_GAMES[gg].id + '">' + BREATH_GAMES[gg].title + "</option>";
+      ghosts += '<div id="' + BREATH_GAMES[gg].hostId + '"></div>';
+    }
     html += '<section class="edx-panel" data-spanel="breath"' + (curStab === "breath" ? "" : " hidden") +
-      '><div class="edx-card"><div class="hw-block__head"><h3>Речевой выдох</h3><button type="button" class="hw-done" data-edone="0" aria-pressed="false">Отметить выполненным</button></div></div><div id="endryuP1Host"></div></section>';
+      '><div class="edx-card"><div class="hw-block__head"><h3>Речевой выдох</h3><select class="edx-gsel" id="endryuGameSel" aria-label="Выбор игры">' + gopts + '</select><button type="button" class="hw-done" data-edone="0" aria-pressed="false">Отметить выполненным</button></div></div>' + ghosts + '</section>';
     html += '<section class="edx-panel" data-spanel="hear"' + (curStab === "hear" ? "" : " hidden") +
       '><div class="edx-card"><div class="hw-block__head"><h3>Слух: неречевой слух</h3><button type="button" class="hw-done" data-edone="1" aria-pressed="false">Отметить выполненным</button></div></div><div id="endryuHearHost"></div></section>';
     var mi = function (n, s) { return '<div class="edx-memo__item"><b>' + n + "</b><span>" + s + "</span></div>"; };
@@ -900,6 +980,7 @@
   function openTasks(stab) {
     $("hwDiary").hidden = true;
     root.hidden = false;
+    setDiaryTag(true);
     view.open = true;
     view.stab = stab || view.stab || "breath";
     saveView();
@@ -1235,7 +1316,7 @@
     }
     grid += "</div>";
     var slot = '<div class="edx-prs__slot" aria-live="polite">' + (PRS.over ? prsOverPlate() : "") + "</div>";
-    return '<div class="attn-stage" style="position:relative;padding:14px 14px 18px">' + bar + grid + slot + "</div>";
+    return cogStageCls("14px 14px 18px") + bar + grid + slot + "</div>";
   }
   var HID = { round: 0, n: 3, phase: "mem", items: [], hiddenIdx: 0, opts: [], sel: "", wrongId: "", timer: 0 };
   var HID_STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.5 5.4 5.9.6-4.4 4 1.2 5.8L12 15.9 6.8 18.8 8 13 3.6 9l5.9-.6z"/></svg>';
@@ -1323,7 +1404,7 @@
       low = "";
     }
     var curtain = HID.phase === "curtain" ? '<div class="edx-hid__curtain"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.5 5.4 5.9.6-4.4 4 1.2 5.8L12 15.9 6.8 18.8 8 13 3.6 9l5.9-.6z"/></svg></div>' : "";
-    return '<div class="attn-stage" style="position:relative;padding:14px 14px 18px">' + bar + table + low + curtain + "</div>";
+    return cogStageCls("14px 14px 18px") + bar + table + low + curtain + "</div>";
   }
   var PAT = { round: 0, simple: true, beads: [], tail: [], fill: 0, opts: [], sel: "", wrongId: "", timer: 0 };
   function patNewRound() {
@@ -1397,7 +1478,12 @@
     }
     var hint = '<p class="edx-sg__q edx-pat__hint">Посмотри, как идут картинки по порядку. Какая картинка должна встать следующей?</p>';
     var low = '<div class="edx-sg__opts">' + oo + "</div>";
-    return '<div class="attn-stage" style="position:relative;padding:14px 14px 18px">' + bar + hint + row + low + "</div>";
+    return cogStageCls("14px 14px 18px") + bar + hint + row + low + "</div>";
+  }
+  var COGFS = false;
+  function cogStageCls(pad) {
+    return '<div class="attn-stage' + (COGFS ? " is-full" : "") + '" style="padding:' + pad + '">' +
+      '<button type="button" class="edx-fsbtn" data-cog="fs" aria-label="' + (COGFS ? "Выйти из полного экрана" : "Полный экран") + '">' + (COGFS ? TP_FSX : TP_FS) + "</button>";
   }
   function renderCog() {
     var host = $("endryuCogHost");
@@ -1433,7 +1519,7 @@
           '<img src="' + it.c + '" alt="' + esc(it.name) + '" draggable="false"></button>';
       }
       var omsg = ODD.picked ? "Все три — это «" + esc(ODD.groupName) + "». Молодец!" : "";
-      h = '<div class="attn-stage" style="position:relative;padding:16px 14px">' +
+      h = cogStageCls("16px 14px") +
         '<div class="edx-sg__bar"><b><img class="edx-bar__pic" src="assets/img/games/cat-odd.png?v=4" alt="" draggable="false">Что лишнее?</b><span>Раунд ' + (ODD.round + 1) + " из 6</span>" +
         '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="catalog">К играм</button></div>' +
         '<p class="edx-sg__q">Посмотри, три картинки дружат, а одна попала не сюда. Покажи пальчиком, что лишнее?</p>' +
@@ -1477,7 +1563,7 @@
           (COG.picked ? " disabled" : "") + '><img class="edx-sg__shadow" src="' + op.c + '" alt="тень" draggable="false"></button>';
       }
       var msg = COG.picked ? "Это " + pair.name + "! Молодец!" : "";
-      h = '<div class="attn-stage" style="position:relative;padding:16px 14px">' +
+      h = cogStageCls("16px 14px") +
         '<div class="edx-sg__bar"><b><img class="edx-bar__pic" src="assets/img/games/cat-shadow.png?v=2" alt="" draggable="false">Найди тень</b><span>Раунд ' + (COG.round + 1) + " из " + COG.order.length + "</span>" +
         '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="catalog">К играм</button></div>' +
         '<p class="edx-sg__q">Где тень этого предмета?</p>' +
@@ -1495,12 +1581,7 @@
     }
     host.innerHTML = h;
     var head = host.parentNode ? host.parentNode.querySelector(".hw-block__head") : null;
-    var oldBar = head ? head.querySelector(".edx-sg__bar") : null;
-    if (oldBar) oldBar.remove();
-    if (COG.mode === "toys") {
-      var bar = host.querySelector(".edx-sg__bar");
-      if (bar && head) head.insertBefore(bar, head.querySelector(".hw-done") || null);
-    }
+    if (head) head.classList.toggle("is-merged", COG.mode === "toys");
   }
 
   var TP_BOARDS = [
@@ -1605,7 +1686,9 @@
     { id: "purple", fem: "фиолетовая", accf: "фиолетовую", inst: "фиолетовой", hex: "#9a5fc0" }
   ];
   var tpKey = function () { return (TEST ? "florko_test_endryu_tp_v1_" : "florko_endryu_tp_v1_") + nsuf() + HW_ID; };
-  var TP = { lvl: 1, board: "toys", plan: [], text: "", done: 0, sel: -1, used: {}, placed: {}, over: false, msg: "", msgOk: true, wrongCell: "", wrongChip: -1, flash: false, timer: 0 };
+  var TP = { lvl: 1, board: "toys", plan: [], text: "", done: 0, sel: -1, used: {}, placed: {}, over: false, msg: "", msgOk: true, wrongCell: "", wrongChip: -1, flash: false, timer: 0, fs: false };
+  var TP_FS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/><path d="M15 20h5v-5"/></svg>';
+  var TP_FSX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>';
   function tpRounds() {
     var v = NaN;
     try { v = parseInt(LS.getItem(tpKey()) || "", 10); } catch (e) {}
@@ -1831,7 +1914,7 @@
     bs += "</select>";
     var lv = "";
     for (var l = 1; l <= 4; l++) {
-      lv += '<button type="button" class="edx-tp__lvl' + (TP.lvl === l ? " is-on" : "") + '" data-cog="tplevel" data-lv="' + l + '">' + l + " ступень</button>";
+      lv += '<button type="button" class="edx-tp__lvl' + (TP.lvl === l ? " is-on" : "") + '" data-cog="tplevel" data-lv="' + l + '" aria-label="Ступень ' + l + '">' + l + "</button>";
     }
     var cells = "";
     var items = tpBoard().items;
@@ -1842,7 +1925,8 @@
       for (var q2 = 0; q2 < TP_COLORS.length; q2++) if (TP_COLORS[q2].id === ph) hex = TP_COLORS[q2].hex;
       var cls = "edx-tp__cell" + (ph ? " is-ok" : "") + (TP.wrongCell === t.id ? " is-wrong" : "");
       cells += '<button type="button" class="' + cls + '" data-cog="tpcell" data-toy="' + t.id + '">' +
-        '<img src="assets/homework/boards/' + TP.board + "/" + t.id + '.png" alt="' + esc(t.nom) + '" loading="lazy" draggable="false">' +
+        '<span class="edx-tp__bubble"><img src="assets/homework/boards/' + TP.board + "/" + t.id + '.png" alt="' + esc(t.nom) + '" loading="lazy" draggable="false"></span>' +
+        '<span class="edx-tp__name">' + esc(t.nom) + "</span>" +
         (ph ? '<span class="edx-tp__fchip" style="--chipf:' + hex + '"></span>' : "") +
         "</button>";
     }
@@ -1865,19 +1949,13 @@
     return '<div class="edx-tp' + (TP.flash ? " is-flash" : "") + '">' +
       '<div class="edx-sg__bar">' +
       '<b><img class="edx-bar__pic" src="assets/img/games/cat-toys.png?v=4" alt="" draggable="false">Закрой игрушку</b>' +
-      '<div class="edx-tp__act">' +
-      '<button type="button" class="edx-play" data-cog="tpnew">Новое задание</button>' +
-      '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="tprp">Повторить инструкцию</button>' +
+      bs +
+      '<span class="edx-tp__lvlbox"><span class="edx-tp__lv">' + lv + '</span><span class="edx-tp__lvlcap">&mdash; ступенчатая инструкция</span></span>' +
+      '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none;margin-left:auto" data-cog="catalog">К играм</button>' +
       "</div>" +
-      '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="catalog">К играм</button></div>' +
-      '<p class="edx-tp__note">Выбери поле и ступень (чем выше — тем длиннее инструкция). <b>Прочитай ребёнку задание один раз спокойно.</b> Он берёт фишку и закрывает нужный предмет. Ошибся — фишка вернётся, просто скажи: «Это не то, давай ещё раз».</p>' +
-      '<div class="edx-tp__boards">' + bs + "</div>" +
-      '<div class="edx-tp__lv">' + lv + "</div>" +
-      '<div class="edx-tp__hud">' +
-      '<button type="button" class="edx-play" data-cog="tpnew">Новое задание</button>' +
-      '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="tprp">Повторить инструкцию</button>' +
-      "</div>" +
-      '<div class="edx-tp__field"><div class="edx-tp__board">' + cells + "</div>" +
+      '<div class="edx-tp__note"><span><b>Прочитай ребёнку задание один раз спокойно.</b> Он закрывает фишкой названный предмет; ошибся — фишка вернётся.</span></div>' +
+      '<div class="edx-tp__field' + (TP.fs ? " is-fs" : "") + '">' +
+      '<div class="edx-tp__board">' + cells + "</div>" +
       '<div class="edx-tp__scatter">' + chips + "</div></div>" +
       '<div class="edx-tp__task"><span class="edx-tp__cap">Скажи ребёнку:</span><span class="edx-tp__text">' + esc(TP.text) + "</span>" +
       '<div class="edx-tp__steps">' + pips + "</div>" + fb + "</div>" +
@@ -2218,13 +2296,15 @@
         else if (act === "patpick") patPick(cb.getAttribute("data-oid"));
         else if (act === "tplevel") { TP.lvl = parseInt(cb.getAttribute("data-lv"), 10) || 1; tpStartGame(); renderCog(); }
         else if (act === "tpnew") { tpStartGame(); renderCog(); }
+        else if (act === "fs") { COGFS = !COGFS; renderCog(); }
         else if (act === "tprp") {
           TP.msg = "Прочитай инструкцию ещё раз медленно, с паузами.";
           TP.msgOk = true;
           TP.flash = true;
           renderCog();
           TP.flash = false;
-        } else if (act === "tpchip") tpPickChip(parseInt(cb.getAttribute("data-ci"), 10));
+        }
+        else if (act === "tpchip") tpPickChip(parseInt(cb.getAttribute("data-ci"), 10));
         else if (act === "tpcell") tpPickCell(cb.getAttribute("data-toy"));
       }
       var vb = el.closest ? el.closest("[data-vb]") : null;
@@ -2316,6 +2396,7 @@
         saveView();
         root.hidden = true;
         $("hwDiary").hidden = false;
+        setDiaryTag(false);
         setHeadHidden(false);
         try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e2) { window.scrollTo(0, 0); }
       });
@@ -2342,14 +2423,47 @@
     loadState();
     build();
     if (switched) { initBlocks(); hearLoadOpts(); hearRebuild(); }
-    var hw1 = $("hwPanel1");
-    if (hw1) {
-      panel1OrigParent = hw1.parentNode;
-      $("endryuP1Host").appendChild(hw1);
-      hw1.hidden = false;
-      setNavHidden(hw1, true);
-      var d1 = $("hwDone1");
-      if (d1) d1.hidden = true;
+    var allowed = allowedGames(), okg = {}, ag, g, host, hw1 = null;
+    for (ag = 0; ag < allowed.length; ag++) okg[allowed[ag].id] = true;
+    if (!okg[view.game]) view.game = allowed.length ? allowed[0].id : "";
+    var gsel = $("endryuGameSel");
+    if (gsel) {
+      gsel.innerHTML = "";
+      for (ag = 0; ag < allowed.length; ag++) {
+        var op = document.createElement("option");
+        op.value = allowed[ag].id;
+        op.textContent = allowed[ag].title;
+        gsel.appendChild(op);
+      }
+      gsel.hidden = allowed.length === 0;
+      gsel.value = view.game;
+    }
+    for (ag = 0; ag < allowed.length; ag++) {
+      g = allowed[ag];
+      host = $(g.hostId);
+      if (!host) continue;
+      if (g.id === "wind") {
+        hw1 = $("hwPanel1");
+        if (hw1 && hw1.parentNode !== host) {
+          panel1OrigParent = hw1.parentNode;
+          host.appendChild(hw1);
+          setNavHidden(hw1, true);
+          var d1 = $("hwDone1");
+          if (d1) d1.hidden = true;
+        }
+        if (hw1) hw1.hidden = false;
+      } else if (!host.firstChild) {
+        if (g.id === "buba" && window.BubaGoal) window.BubaGoal.mount(host);
+        else if (g.id === "hide") mountHideGame(host);
+      }
+    }
+    if (gsel) {
+      breathSel = gsel;
+      if (!breathBound) {
+        breathBound = true;
+        gsel.addEventListener("change", function () { view.game = gsel.value; saveView(); showBreathGame(); });
+      }
+      showBreathGame();
     }
     var hw3 = $("hwPanel3");
     if (hw3) {
@@ -2392,6 +2506,7 @@
     if (view.open && window.__hwRestoreView !== false && root) {
       $("hwDiary").hidden = true;
       root.hidden = false;
+      setDiaryTag(true);
       setHeadHidden(true);
       setDiaryBtnShown(true);
       window.setTimeout(scrollToTasks, 30);
@@ -2420,6 +2535,7 @@
     }
     hearStop();
     if (root) root.hidden = true;
+    setDiaryTag(false);
     var hp = document.querySelector(".pupil-head__progress");
     if (hp && savedLabels.hpHidden) hp.hidden = true;
     var rn = document.querySelector(".pupil-info__row--name > span");
@@ -2681,6 +2797,210 @@
   function renderVerb() {
     var host = $("endryuVerbHost");
     if (host) host.innerHTML = vbHtml();
+  }
+
+  var HIDE_ITEMS = [
+    { cap: "собачка", img: "assets/img/hide/hide-dog.png", snd: "a059.mp3", say: "Ав-ав!" },
+    { cap: "кошечка", img: "assets/img/hide/hide-cat.png", snd: "a054.mp3", say: "Мяу-мяу!" },
+    { cap: "коровка", img: "assets/img/hide/hide-cow2.png", snd: "a053.mp3", say: "Му-у!" },
+    { cap: "паровоз", img: "assets/img/hide/hide-train.png", snd: "a032.mp3", say: "Ту-ту! Чух-чух!" },
+    { cap: "машинка", img: "assets/img/hide/hide-car.png", snd: "a030.mp3", say: "Би-би!" },
+    { cap: "свинка", img: "assets/img/hide/hide-pig.png", snd: "a058.mp3", say: "Хрю-хрю!" },
+    { cap: "козочка", img: "assets/img/hide/hide-goat.png", snd: "a051.mp3", say: "Бе-е!" },
+    { cap: "лошадка", img: "assets/img/hide/hide-horse.png", snd: "a056.mp3", say: "И-го-го!" },
+    { cap: "гусь", img: "assets/img/hide/hide-goose.png", snd: "a076.mp3", say: "Га-га-га!" },
+    { cap: "ослик", img: "assets/img/hide/hide-donkey.png", snd: "a062.mp3", say: "И-а-а!" },
+    { cap: "курочка", img: "assets/img/hide/hide-hen.png", snd: "a055.mp3", say: "Ко-ко!" },
+    { cap: "мишка", img: "assets/img/hide/hide-bear.png", snd: "a064.mp3", say: "Ыы-ыы!" },
+    { cap: "волчок", img: "assets/img/hide/hide-wolf.png", snd: "a063.mp3", say: "У-у-у!" },
+    { cap: "самолётик", img: "assets/img/hide/hide-plane.png", snd: "a036.mp3", say: "У-у-у!" },
+    { cap: "велик", img: "assets/img/hide/hide-bike.png", snd: "a021.mp3", say: "Динь-динь!" }
+  ];
+  var HG_LEAVES = [
+    { f: "leaf-fir", x: -2.1, y: -24.4, r: 6, w: 39.5, fx: 1 },
+    { f: "leaf-rowan", x: 13.7, y: -10.6, r: 30, w: 36.8, fx: 1 },
+    { f: "leaf-holly", x: -19.5, y: -6.9, r: -28, w: 32.1, fx: 1 },
+    { f: "leaf-orange", x: 16.3, y: 10.6, r: 44, w: 31.1, fx: -1 },
+    { f: "leaf-fir", x: -12.1, y: 13.8, r: -60, w: 36.3, fx: -1 },
+    { f: "leaf-rowan", x: -3.7, y: 25.6, r: 16, w: 35.3, fx: -1 },
+    { f: "leaf-holly", x: 7.9, y: 30, r: 60, w: 30.5, fx: -1 },
+    { f: "leaf-orange", x: -23.2, y: 18.8, r: 12, w: 30, fx: 1 }
+  ];
+  var HG_HINT = "Скажите малышу: Ой, кто там под листиками спрятался? Подуй плавно, не надувая щёки!";
+  function hgAudio() {
+    if (!actxG) actxG = new (window.AudioContext || window.webkitAudioContext)();
+    if (actxG.state === "suspended") actxG.resume();
+    return actxG;
+  }
+  var actxG = null;
+  var hgCtl = null;
+  function mountHideGame(host) {
+    var idx = -1, bag = [], blown = 0, phase = "hide", power = 0, last = 0, holding = false;
+    var micOn = false, stream = null, analyser = null, dataArr = null, leafEls = [], sndEl = null;
+    if (hgCtl) hgCtl.abort();
+    hgCtl = new AbortController();
+    var sig = hgCtl.signal;
+    function stopMic() {
+      if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); }
+      stream = null; analyser = null; micOn = false;
+      if (micCb) micCb.checked = false;
+      if (mic) mic.style.borderColor = "#dbe7f3";
+    }
+    function stopAll() {
+      if (sndEl) { try { sndEl.pause(); sndEl.currentTime = 0; } catch (e) {} }
+      if (actxG && actxG.state === "running") { try { actxG.suspend(); } catch (e) {} }
+      holding = false;
+    }
+    host.innerHTML = '<div class="hg">' +
+      '<p class="hg-hint" id="hgHint">' + HG_HINT + "</p>" +
+      '<div class="hg-stage" id="hgStage"><button type="button" class="hg-fs" id="hgFs" aria-label="Во весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><img class="hg-card" id="hgCard" alt="Кто спрятался?" draggable="false"><span class="hg-stars" id="hgStars"></span></div>' +
+      '<div class="hg-ctrl"><button type="button" class="hg-blow" id="hgBlow">Дуть ветерком</button>' +
+      '<label class="hg-mic" id="hgMic">Микрофон<input type="checkbox" id="hgMicCb"><input type="range" id="hgSens" min="0" max="100" value="55" aria-label="Чувствительность микрофона"></label>' +
+      '<div class="hg-bar"><i id="hgFill"></i></div>' +
+      '<button type="button" class="hg-next" id="hgNext" hidden>Следующий →</button></div>' +
+      "</div>";
+    var hint = $("hgHint"), stage = $("hgStage"), card = $("hgCard"), stars = $("hgStars");
+    var fill = $("hgFill"), mic = $("hgMic"), micCb = $("hgMicCb"), sens = $("hgSens");
+    var next = $("hgNext"), blow = $("hgBlow"), fs = $("hgFs");
+    function pickBag() {
+      if (!bag.length) {
+        for (var i = 0; i < HIDE_ITEMS.length; i++) bag.push(i);
+        for (var j = bag.length - 1; j > 0; j--) {
+          var k = Math.floor(Math.random() * (j + 1)), t = bag[j]; bag[j] = bag[k]; bag[k] = t;
+        }
+        if (bag[0] === idx && bag.length > 1) bag.push(bag.shift());
+      }
+      idx = bag.pop();
+    }
+    function placeCard() { pickBag(); card.src = HIDE_ITEMS[idx].img; }
+    function spawnLeaves() {
+      for (var i = 0; i < leafEls.length; i++) leafEls[i].remove();
+      leafEls = [];
+      for (var j = 0; j < HG_LEAVES.length; j++) {
+        var L = HG_LEAVES[j], im = document.createElement("img");
+        im.className = "hg-leaf";
+        im.src = "assets/img/leaves/" + L.f + ".png";
+        im.alt = "";
+        im.draggable = false;
+        im.style.setProperty("--wf", L.w / 100);
+        im.style.setProperty("--xf", L.x / 100);
+        im.style.setProperty("--yf", L.y / 100);
+        im.style.setProperty("--r", L.r + "deg");
+        im.style.setProperty("--fx", L.fx);
+        stage.appendChild(im);
+        leafEls.push(im);
+      }
+    }
+    function flyLeaf() {
+      if (!leafEls.length) return;
+      var k = Math.floor(Math.random() * leafEls.length);
+      var el = leafEls.splice(k, 1)[0];
+      var a = Math.random() * Math.PI * 2;
+      el.style.setProperty("--dx", Math.round(Math.cos(a) * (170 + Math.random() * 110)) + "px");
+      el.style.setProperty("--dy", Math.round(Math.sin(a) * 150 - 70) + "px");
+      el.style.setProperty("--rr", Math.round(Math.random() * 520 - 260) + "deg");
+      el.classList.add("hg-leaf--fly");
+      el.addEventListener("animationend", function () { el.remove(); }, { once: true });
+      blown++;
+      fill.style.width = (blown / HG_LEAVES.length * 100) + "%";
+      if (!leafEls.length) reveal();
+    }
+    function burstStars() {
+      for (var i = 0; i < 12; i++) {
+        var s = document.createElement("span");
+        s.className = "hg-star";
+        s.innerHTML = HID_STAR;
+        var a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 90;
+        s.style.setProperty("--dx", Math.round(Math.cos(a) * d) + "px");
+        s.style.setProperty("--dy", Math.round(Math.sin(a) * d - 30) + "px");
+        stars.appendChild(s);
+        s.addEventListener("animationend", function () { this.remove(); }, { once: true });
+      }
+    }
+    function reveal() {
+      phase = "found";
+      card.classList.add("hg-card--jump");
+      burstStars();
+      try { if (sndEl) sndEl.pause(); sndEl = new Audio("assets/sounds/attn/" + HIDE_ITEMS[idx].snd); sndEl.play(); } catch (e) {}
+      hint.textContent = "Ура, это " + HIDE_ITEMS[idx].cap + "! Повтори вместе с малышом: " + HIDE_ITEMS[idx].say;
+      next.hidden = false;
+    }
+    function tick(ts) {
+      requestAnimationFrame(tick);
+      if (phase !== "hide") { last = 0; return; }
+      var dt = last ? Math.min(50, ts - last) : 16;
+      last = ts;
+      if (holding) power += dt * 0.00011;
+      if (micOn && analyser) {
+        analyser.getByteTimeDomainData(dataArr);
+        var sum = 0;
+        for (var i = 0; i < dataArr.length; i++) { var v = (dataArr[i] - 128) / 128; sum += v * v; }
+        var level = Math.sqrt(sum / dataArr.length);
+        var thr = 0.26 - (sens.value / 100) * 0.24;
+        if (level > thr) power += (level - thr) * dt * 0.004;
+      }
+      if (power >= 0.12) { power = 0; flyLeaf(); }
+    }
+    requestAnimationFrame(tick);
+    blow.addEventListener("pointerdown", function () {
+      if (phase !== "hide") return;
+      hgAudio();
+      holding = true;
+    });
+    window.addEventListener("pointerup", function () { holding = false; });
+    mic.addEventListener("click", function (e) {
+      if (e.target.tagName === "INPUT") return;
+      e.preventDefault();
+      if (micOn) {
+        micOn = false;
+        if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+        stream = null;
+        analyser = null;
+        micCb.checked = false;
+        mic.style.borderColor = "#dbe7f3";
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+        stream = s;
+        var ac = hgAudio();
+        analyser = ac.createAnalyser();
+        analyser.fftSize = 1024;
+        dataArr = new Uint8Array(analyser.fftSize);
+        ac.createMediaStreamSource(s).connect(analyser);
+        micOn = true;
+        micCb.checked = true;
+        mic.style.borderColor = "#0ea5e9";
+      }).catch(function () {});
+    });
+    var FS_IN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>';
+    var FS_OUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
+    fs.addEventListener("click", function () {
+      var full = stage.classList.toggle("is-full");
+      fs.innerHTML = full ? FS_IN : FS_OUT;
+      fs.setAttribute("aria-label", full ? "Свернуть" : "Во весь экран");
+    });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) stopAll(); }, { signal: sig });
+    window.addEventListener("pagehide", stopAll, { signal: sig });
+    var mo = null;
+    sig.addEventListener("abort", function () { stopAll(); stopMic(); if (mo) mo.disconnect(); });
+    var hroot = (host.closest ? host.closest("#endryuRoot") : null) || host;
+    mo = new MutationObserver(function () {
+      if (!stage.isConnected || !stage.getClientRects().length) { stopAll(); stopMic(); }
+    });
+    mo.observe(hroot, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    next.addEventListener("click", function () {
+      stopAll();
+      blown = 0; power = 0; phase = "hide";
+      card.classList.remove("hg-card--jump");
+      fill.style.width = "0";
+      next.hidden = true;
+      hint.textContent = HG_HINT;
+      placeCard();
+      spawnLeaves();
+    });
+    placeCard();
+    spawnLeaves();
   }
 
   watch();

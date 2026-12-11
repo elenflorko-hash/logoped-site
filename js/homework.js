@@ -19,7 +19,7 @@ const HW_CALENDAR = [
 
 (function () {
   const STORAGE_KEY = "florko_pupil_code";
-  const BLOCK_COUNT = 7;
+  const BLOCK_COUNT = 9;
 
   const ADMIN_CODE = "ELENA2026";
   const ADMIN_PUPIL = {
@@ -58,8 +58,8 @@ const HW_CALENDAR = [
   const pupilHead = document.querySelector(".pupil-head");
   const doneButtons = [1, 2, 3, 4, 5, 6, 7].map(function (n) { return document.getElementById("hwDone" + n); });
   const tabButtons = Array.prototype.slice.call(document.querySelectorAll("#hwNav .hw-tab"));
-  const panels = [1, 2, 3, 4, 5, 6, 7].map(function (n) { return document.getElementById("hwPanel" + n); });
-  const REST_BLOCKS = panels.map(function (panel) { return !!(panel && panel.querySelector(".hw-break")); });
+  const panels = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return document.getElementById("hwPanel" + n); });
+  const REST_BLOCKS = panels.map(function (panel) { return !!(panel && (panel.querySelector(".hw-break") || panel.classList.contains("hw-panel--boltun"))); });
   let activeTab = 1;
 
   let currentCode = "";
@@ -161,8 +161,32 @@ const HW_CALENDAR = [
   // Порядок чипов прогресса = порядок верхних вкладок: Выдох, Пальчиковая, Слух,
   // Артикуляция, Звук, Лексика, Когнитивка (индексы блоков 1,2,3,5,6,7,4).
   // Блоки «Отдыхаем!» не участвуют в дневнике, прогрессе и отчётах.
-  const BLOCK_DIARY_ORDER = [0, 1, 2, 4, 5, 6, 3].filter(function (i) { return !REST_BLOCKS[i]; });
+  const BLOCK_TAB_ORDER = [0, 1, 2, 4, 5, 6, 3];
+  const BLOCK_DIARY_ORDER = BLOCK_TAB_ORDER.filter(function (i) { return !REST_BLOCKS[i]; });
   const ACTIVE_COUNT = BLOCK_DIARY_ORDER.length;
+  const BLOCK_ICONS = ["cloud", "paw", "ear", "star", "volume", "headphones", "book"];
+
+  function isBoltun() { return normalize(currentCode) === "БОЛТУН"; }
+
+  /* Каталог «Болтун»: показываем boltun-только вкладки/панели и снимаем серую подсветку «Отдыхаем!». */
+  function applyBoltunView() {
+    var on = isBoltun();
+    document.body.classList.toggle("hw-is-boltun", on);
+    tabButtons.forEach(function (tab) {
+      if (!tab) return;
+      if (on) {
+        tab.classList.remove("is-rest");
+        tab.removeAttribute("title");
+        return;
+      }
+      const idx = Number(tab.getAttribute("data-tab")) - 1;
+      const panel = panels[idx];
+      if (panel && panel.querySelector(".hw-break")) {
+        tab.classList.add("is-rest");
+        tab.title = "Режим отдыха: блок сейчас не выполняется";
+      }
+    });
+  }
 
   function assignmentStatus(done) {
     if (done <= 0) return "Задание выдано";
@@ -313,6 +337,7 @@ const HW_CALENDAR = [
 
   function showTab(n) {
     activeTab = Math.min(BLOCK_COUNT, Math.max(1, n));
+    if (!isBoltun() && activeTab > 7) activeTab = 7;
     panels.forEach(function (panel, i) { if (panel) panel.hidden = (i + 1) !== activeTab; });
     window.dispatchEvent(new Event("resize"));
     tabButtons.forEach(function (tab) {
@@ -625,7 +650,7 @@ const HW_CALENDAR = [
 
         const left = document.createElement("div");
         left.className = "hw-diary__left";
-        left.appendChild(top);
+        if (!isBoltun()) left.appendChild(top);
 
         const open = document.createElement("button");
         open.type = "button";
@@ -655,7 +680,7 @@ const HW_CALENDAR = [
         bar.appendChild(fill);
         prog.appendChild(progText);
         prog.appendChild(bar);
-        if (!stamped) left.appendChild(prog);
+        if (!isBoltun() && !stamped) left.appendChild(prog);
 
         const actions = document.createElement("div");
         actions.className = "hw-diary__actions";
@@ -671,7 +696,7 @@ const HW_CALENDAR = [
           sendReport.addEventListener("click", openReportModal);
         }
         actions.appendChild(sendReport);
-        if (!stamped) left.appendChild(actions);
+        if (!isBoltun() && !stamped) left.appendChild(actions);
         if (stamped) {
           const note = document.createElement("p");
           note.className = "hw-closed-note";
@@ -685,6 +710,29 @@ const HW_CALENDAR = [
 
         const right = document.createElement("div");
         right.className = "hw-diary__marks";
+        if (isBoltun()) {
+          // Каталог «Болтун»: вместо отметок показываем сразу все блоки игр — активные, без серого.
+          right.className = "hw-diary__marks hw-diary__marks--blocks";
+          card.classList.add("hw-diary__entry--boltun");
+          BLOCK_TAB_ORDER.forEach(function (i) {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "hw-diary__sticker";
+            chip.innerHTML = (window.ICON ? window.ICON.get(BLOCK_ICONS[i], { color: "#5c634d" }) : "") + '<span class="hw-diary__sticker-text"></span>';
+            chip.querySelector(".hw-diary__sticker-text").textContent = BLOCK_SHORT_NAMES[i];
+            chip.addEventListener("click", function () { jumpToTab(i + 1); });
+            right.appendChild(chip);
+          });
+          [[7, "Дисграфия", "pencil"], [8, "Работа с текстом", "doc"]].forEach(function (e) {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "hw-diary__sticker";
+            chip.innerHTML = (window.ICON ? window.ICON.get(e[2], { color: "#5c634d" }) : "") + '<span class="hw-diary__sticker-text"></span>';
+            chip.querySelector(".hw-diary__sticker-text").textContent = e[1];
+            chip.addEventListener("click", function () { jumpToTab(e[0] + 1); });
+            right.appendChild(chip);
+          });
+        } else {
         const half = Math.ceil(BLOCK_DIARY_ORDER.length / 2);
         [[0, half], [half, BLOCK_DIARY_ORDER.length]].forEach(function (range) {
           const slice = BLOCK_DIARY_ORDER.slice(range[0], range[1]);
@@ -710,6 +758,7 @@ const HW_CALENDAR = [
           });
           right.appendChild(col);
         });
+        }
 
         spread.appendChild(left);
         spread.appendChild(right);
@@ -791,6 +840,7 @@ const HW_CALENDAR = [
     setShown(hwNav, false);
     setShown(hwContent, false);
     setShown(headProgress, false);
+    setShown(document.getElementById("logoDiary"), false);
   }
 
   function showTasks() {
@@ -802,6 +852,7 @@ const HW_CALENDAR = [
     setShown(hwBackToDiary, true);
     setShown(hwNav, true);
     setShown(hwContent, true);
+    setShown(document.getElementById("logoDiary"), !!currentPupil);
   }
 
   if (hwBackToDiary) {
@@ -822,6 +873,12 @@ const HW_CALENDAR = [
   function renderCabinet(pupil, restoreView) {
     renderAvatar(pupil);
     document.getElementById("pupilName").textContent = pupil.name;
+    var logoDiary = document.getElementById("logoDiary");
+    var logoDiaryName = document.getElementById("logoDiaryName");
+    if (logoDiary && logoDiaryName) {
+      var dname = String(pupil.name || "");
+      logoDiaryName.textContent = dname ? (/^дневник/i.test(dname) ? dname : "Дневник: " + dname) : "";
+    }
     setPupilInfoRow("rowBirth", "pupilBirth", pupil.birth);
     setPupilInfoRow("rowMom", "pupilMom", pupil.mom);
     setPupilInfoRow("rowSchedule", "pupilSchedule", pupil.schedule);
@@ -854,6 +911,7 @@ const HW_CALENDAR = [
       setShown(hwNav, false);
       setShown(hwContent, false);
       setShown(headProgress, false);
+      setShown(logoDiary, false);
       }
   }
 
@@ -903,6 +961,7 @@ const HW_CALENDAR = [
     if (!pupil) return false;
     currentCode = pupil.hwCode ? normalize(pupil.hwCode) : normalize(code);
     currentPupil = pupil;
+    applyBoltunView();
     window.__hwRestoreView = !!restoreView;
     renderCabinet(pupil, !!restoreView);
     gateView.hidden = true;
@@ -946,6 +1005,9 @@ const HW_CALENDAR = [
     codeInput.value = "";
     currentCode = "";
     currentPupil = null;
+    document.body.classList.remove("hw-is-boltun");
+    var ld = document.getElementById("logoDiary");
+    if (ld) setShown(ld, false);
     if (navPupilLink) {
       navPupilLink.classList.remove("is-active");
       navPupilLink.removeAttribute("aria-current");

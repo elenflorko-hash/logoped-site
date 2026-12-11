@@ -549,6 +549,13 @@
     if (allq) markDone(3);
   }
 
+  /* Плашка «чей дневник» в шапке — показываем только в режиме блоков (как в homework.js). */
+  function setDiaryTag(shown) {
+    var t = document.getElementById("logoDiary");
+    if (!t) return;
+    t.hidden = !shown;
+    t.style.display = shown ? "" : "none";
+  }
   function hwSemenStamp() {
     if (window.HW_NO_STAMPS || TEST) return null;
     if (window.HW_SCHEDULE) return HW_SCHEDULE.stampState(SEMEN_HW, "СЕМЕН");
@@ -1559,6 +1566,7 @@
         if (hwSemenStamp()) { renderDiary(); return; }
         $("hwDiary").hidden = true;
         root.hidden = false;
+        setDiaryTag(true);
         view.open = true;
         if (!view.stab) view.stab = "exhale";
         saveView();
@@ -1574,6 +1582,7 @@
       if (srow) {
         $("hwDiary").hidden = true;
         root.hidden = false;
+        setDiaryTag(true);
         view.open = true;
         view.stab = srow.getAttribute("data-srow") || "exhale";
         saveView();
@@ -1598,6 +1607,7 @@
         saveView();
         root.hidden = true;
         $("hwDiary").hidden = false;
+        setDiaryTag(false);
         setHeadHidden(false);
         try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e2) { window.scrollTo(0, 0); }
       });
@@ -1683,6 +1693,7 @@
     if (view.open && window.__hwRestoreView !== false && root) {
       $("hwDiary").hidden = true;
       root.hidden = false;
+      setDiaryTag(true);
       setHeadHidden(true);
       setDiaryBtnShown(true);
       window.setTimeout(scrollToTasks, 30);
@@ -1704,6 +1715,7 @@
       if (d1) d1.hidden = false;
     }
     if (root) root.hidden = true;
+    setDiaryTag(false);
     var rs = $("rowSchedule");
     if (rs) {
       var sp = rs.querySelector("span");
