@@ -548,6 +548,22 @@ body.hw-has-cabinet .sp-mini { display: none; }
 
 .hw-diary__list { display: grid; gap: 18px; }
 .hw-diary__entry { position: relative; background: #fcfbf7; border: 1px solid #dcd8cc; border-radius: 20px; padding: 22px 26px 22px 34px; box-shadow: 0 8px 22px rgba(44, 42, 36, 0.05); background-image: repeating-linear-gradient(180deg, transparent, transparent 27px, #eceadb 27px, #eceadb 28px); background-clip: padding-box; }
+
+/* Штамп дневника: «Выполнено» / «Отправлено логопеду» / «Задание закрыто» */
+.hw-stamp { position: absolute; right: 26px; top: 50%; transform: translateY(-50%) rotate(-8deg); display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 10px 22px 9px; border: 3px double #b3402f; border-radius: 12px; color: #b3402f; font-weight: 900; text-transform: uppercase; opacity: 0.86; mix-blend-mode: multiply; pointer-events: none; z-index: 3; }
+.hw-stamp::after { content: ""; position: absolute; inset: 3px; border: 1px solid rgba(179, 64, 47, 0.55); border-radius: 8px; }
+.hw-stamp__word { font-size: 1.35rem; letter-spacing: 0.08em; line-height: 1.05; }
+.hw-stamp__meta { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.14em; }
+.hw-stamp svg { width: 16px; height: 16px; margin-top: 2px; }
+.hw-stamp--sent { border-color: #5c634d; color: #5c634d; }
+.hw-stamp--sent::after { border-color: rgba(92, 99, 77, 0.55); }
+.hw-stamp--closed { border-color: #8b8e7e; color: #8b8e7e; }
+.hw-stamp--closed::after { border-color: rgba(139, 142, 126, 0.55); }
+.hw-diary__open--closed { background: #e8e6de; color: #8b8e7e; box-shadow: none; cursor: not-allowed; display: inline-flex; align-items: center; gap: 8px; }
+.hw-diary__open--closed svg { width: 15px; height: 15px; }
+.hw-closed-note { margin: 8px 0 0; font-size: 0.85rem; color: #8b8e7e; }
+#semenDiary .semen-btn[disabled] { background: #e8e6de; color: #8b8e7e; box-shadow: none; cursor: not-allowed; }
+@media (max-width: 640px) { .hw-stamp { right: 14px; top: 16px; transform: rotate(-8deg); padding: 8px 16px 7px; } .hw-stamp__word { font-size: 1.1rem; } }
 .hw-diary__entry::before { content: ""; position: absolute; top: 0; bottom: 0; left: 22px; width: 2px; background: #d98c6a; opacity: 0.65; border-radius: 2px; }
 .hw-diary__entry.is-current { border-color: var(--olive); box-shadow: 0 10px 26px rgba(76, 84, 60, 0.14), 0 0 0 3px rgba(107, 112, 92, 0.12); }
 
@@ -586,6 +602,7 @@ body.hw-has-cabinet .sp-mini { display: none; }
 .hw-report__btn--copy { background: #fffdf6; border: 1px solid var(--olive); color: var(--olive-dark); }
 .hw-report__btn--wa { display: inline-flex; align-items: center; background: linear-gradient(180deg, #3faa52, #2c8c40); color: #fff; text-decoration: none; box-shadow: 0 6px 16px rgba(44, 140, 64, 0.3); }
 .hw-report__btn--close { background: #f1eee3; color: var(--ink-soft); }
+.hw-report__btn--sent { display: inline-flex; align-items: center; background: linear-gradient(180deg, #6a7358, #5c634d); color: #fff; box-shadow: 0 6px 16px rgba(92, 99, 77, 0.3); }
 .hw-report__btn:hover { filter: brightness(1.05); }
 
 .hw-diary__body { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }

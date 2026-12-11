@@ -28,7 +28,8 @@ window.PUPILS_HW = {
     hwDate: "2026-12-05",
     avatarIcon: "rocket",
     hwGiven: true,
-    restBlocks: ["Когнитивка", "Лексика"]
+    restBlocks: ["Когнитивка", "Лексика"],
+    hwDoneStamp: "2026-12-11"  // красный штамп «Выполнено» и закрытый вход в задания. Удали строку, чтобы снова открыть.
   }
 };
 window.PUPILS_HW["ДЕМО"] = window.PUPILS_HW["АМИР"];

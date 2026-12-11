@@ -533,6 +533,19 @@ const HW_CALENDAR = [
     close.addEventListener("click", closeReportModal);
     btns.appendChild(copy);
     btns.appendChild(wa);
+    const hwId = currentPupil && (currentPupil.hwId || currentPupil.hwDate);
+    if (hwId && window.HW_SCHEDULE && HW_SCHEDULE.deadline(currentPupil)) {
+      const sent = document.createElement("button");
+      sent.type = "button";
+      sent.className = "hw-report__btn hw-report__btn--sent";
+      sent.textContent = "Я отправил(а) отчёт";
+      sent.addEventListener("click", function () {
+        HW_SCHEDULE.markSent(hwStateCode(), hwId);
+        closeReportModal();
+        renderDiary();
+      });
+      btns.appendChild(sent);
+    }
     btns.appendChild(close);
     box.appendChild(title);
     box.appendChild(pre);
@@ -543,6 +556,20 @@ const HW_CALENDAR = [
     });
     document.addEventListener("keydown", onReportKey);
     document.body.appendChild(reportOverlay);
+  }
+
+  function hwStateCode() {
+    return window.SEMEN_HW && currentPupil === window.SEMEN_HW ? "СЕМЕН" : currentCode;
+  }
+
+  function hwStampState() {
+    if (!window.HW_SCHEDULE) return currentPupil && currentPupil.hwDoneStamp ? "manual" : null;
+    return HW_SCHEDULE.stampState(currentPupil, hwStateCode());
+  }
+
+  function hwDeadlineLabel() {
+    if (!window.HW_SCHEDULE || !currentPupil) return "";
+    return HW_SCHEDULE.fmtDl(HW_SCHEDULE.deadline(currentPupil));
   }
 
   function renderDiary() {
@@ -570,6 +597,24 @@ const HW_CALENDAR = [
       if (isCurrent) {
         const cur = entry.info || diaryAssignmentInfo();
         if (!cur) return;
+        const st = hwStampState();
+        const stamped = !!st;
+        if (stamped) {
+          const stamp = document.createElement("div");
+          stamp.className = "hw-stamp" + (st === "sent" ? " hw-stamp--sent" : st === "closed" ? " hw-stamp--closed" : "");
+          stamp.setAttribute("aria-hidden", "true");
+          if (st === "manual") {
+            const sd = String(currentPupil.hwDoneStamp).split("-");
+            stamp.innerHTML = '<span class="hw-stamp__word">Выполнено</span><span class="hw-stamp__meta">' + cur.done + " из " + cur.total + " · " + (sd.length === 3 ? sd[2] + "." + sd[1] + "." + sd[0] : currentPupil.hwDoneStamp) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+          } else {
+            const word = st === "sent" ? "Отправлено логопеду" : st === "closed" ? "Задание закрыто" : "";
+            const icon = st === "sent"
+              ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'
+              : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+            stamp.innerHTML = '<span class="hw-stamp__word">' + word + '</span><span class="hw-stamp__meta">' + HW_SCHEDULE.stampMeta(st, currentPupil, hwStateCode()) + '</span>' + icon;
+          }
+          card.appendChild(stamp);
+        }
         const spread = document.createElement("div");
         spread.className = "hw-diary__spread";
 
@@ -579,8 +624,14 @@ const HW_CALENDAR = [
 
         const open = document.createElement("button");
         open.type = "button";
-        open.className = "hw-diary__open";
-        open.textContent = "Открыть задания →";
+        if (stamped) {
+          open.className = "hw-diary__open hw-diary__open--closed";
+          open.disabled = true;
+          open.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>' + (st === "sent" ? "Отчёт отправлен" : st === "closed" ? "Задание закрыто" : "Задания закрыты") + '</span>';
+        } else {
+          open.className = "hw-diary__open";
+          open.textContent = "Открыть задания →";
+        }
         open.addEventListener("click", function () {
           showTasks();
           showTab(loadTab());
@@ -611,6 +662,16 @@ const HW_CALENDAR = [
         sendReport.addEventListener("click", openReportModal);
         actions.appendChild(sendReport);
         left.appendChild(actions);
+        if (stamped) {
+          const note = document.createElement("p");
+          note.className = "hw-closed-note";
+          note.textContent = st === "sent"
+            ? "Молодец! Отчёт у логопеда. Задания откроются после следующего занятия."
+            : st === "closed"
+              ? "Недельное задание не принято к занятию (" + hwDeadlineLabel() + "). Новые задания появятся после выдачи."
+              : "Недельное задание принято и выполнено. Новые задания откроются после следующего занятия.";
+          left.appendChild(note);
+        }
 
         const right = document.createElement("div");
         right.className = "hw-diary__marks";
@@ -715,6 +776,7 @@ const HW_CALENDAR = [
   }
 
   function showTasks() {
+    if (hwStampState()) return;
     saveView("tasks");
     setShown(navPupilLink, false);
     setShown(pupilHead, false);
@@ -763,7 +825,7 @@ const HW_CALENDAR = [
       applyProgress();
       showTab(loadTab());
       renderDiary();
-      if (restoreView && loadView() === "tasks") showTasks(); else showDiary();
+      if (restoreView && loadView() === "tasks" && !hwStampState()) showTasks(); else showDiary();
       if (window.HW_GAMES) window.HW_GAMES.onOpen(currentCode);
       if (window.FINGERS_HW) window.FINGERS_HW.onOpen(currentCode);
     } else {

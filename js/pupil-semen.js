@@ -69,7 +69,8 @@
     hwId: HW_ID,
     hwDate: "2026-12-07",
     avatarIcon: "saturn",
-    hwGiven: true
+    hwGiven: true,
+    hwDoneStamp: "2026-12-11" // красный штамп «Выполнено» и закрытый вход в задания. Удали строку, чтобы снова открыть.
   };
 
   var CODE = "СЕМЕН";
@@ -341,6 +342,7 @@
       ".semen-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}" +
       ".semen-btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;background:#3f6d4e;color:#fff}" +
        ".semen-btn--ghost{background:#efe7d2;color:#5a4a2a}" +
+       ".semen-btn--sent{background:#5c634d}" +
        ".semen-row .hw-diary__open{margin-top:0}" +
        ".semen-row .hw-diary__open--report{padding:9px 18px}" +
     ".semen-poems{margin:12px 0 4px;padding:0 14px;background:#fffdf8 repeating-linear-gradient(180deg,transparent 0,transparent 31px,#c8d7ea 31px,#c8d7ea 32px)}" +
@@ -546,13 +548,32 @@
     if (allq) markDone(3);
   }
 
+  function hwSemenStamp() {
+    if (window.HW_SCHEDULE) return HW_SCHEDULE.stampState(SEMEN_HW, "СЕМЕН");
+    return SEMEN_HW.hwDoneStamp ? "manual" : null;
+  }
+  function semenDlLabel() {
+    if (!window.HW_SCHEDULE) return "";
+    return HW_SCHEDULE.fmtDl(HW_SCHEDULE.deadline(SEMEN_HW));
+  }
   function renderDiary() {
     var list = $("hwDiaryList");
     if (!list || !diaryBtn) return;
     list.innerHTML = "";
     list.appendChild(diaryBtn);
     var n = doneCount();
-    var status = n === 0 ? "Задание выдано" : n === 5 ? "Выполнено учеником" : "Начато";
+    var st = hwSemenStamp();
+    var stamped = !!st;
+    var status = st === "sent" ? "Отчёт отправлен" : st === "closed" ? "Задание закрыто" : stamped ? "Выполнено учеником" : n === 0 ? "Задание выдано" : n === 5 ? "Выполнено учеником" : "Начато";
+    var stampHtml = "";
+    if (stamped) {
+      var word = st === "sent" ? "Отправлено логопеду" : st === "closed" ? "Задание закрыто" : "Выполнено";
+      var meta = st === "manual" ? n + " из 5 · " + String(SEMEN_HW.hwDoneStamp).split("-").reverse().join(".") : HW_SCHEDULE.stampMeta(st, SEMEN_HW, "СЕМЕН");
+      var sIcon = st === "closed"
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+      stampHtml = '<div class="hw-stamp' + (st === "sent" ? " hw-stamp--sent" : st === "closed" ? " hw-stamp--closed" : "") + '" aria-hidden="true"><span class="hw-stamp__word">' + word + '</span><span class="hw-stamp__meta">' + meta + '</span>' + sIcon + "</div>";
+    }
     var rowsA = "", rowsB = "";
     var half = Math.ceil(BLOCKS.length / 2);
     for (var i = 0; i < BLOCKS.length; i++) {
@@ -560,12 +581,16 @@
         '</span><span class="semen-drow__cell">' + (state.done[i] ? "✓" : "—") + "</span></button>";
       if (i < half) rowsA += r; else rowsB += r;
     }
-    diaryBtn.innerHTML = '<div class="semen-diary"><div class="semen-diary__spread">' +
+    diaryBtn.innerHTML = '<div class="semen-diary">' + stampHtml + '<div class="semen-diary__spread">' +
       '<div class="semen-diary__left"><p class="semen-diary__status"><b>Текущее задание · 07.12.2026.</b> ' + status +
       " · <b>" + n + " из 5</b> · " + (n * 20) + "%" +
       (TEST ? ' <span style="color:#8a6d3b">· тест логопеда: прогресс не уходит в облако</span>' : "") + "</p>" +
-      '<div class="semen-row"><button type="button" class="semen-btn" data-sopen>Открыть задания ' + pic("arrow") + "</button>" +
-      '<button type="button" class="hw-diary__open hw-diary__open--report" data-sreport>Отправить отчёт логопеду</button></div></div>' +
+      '<div class="semen-row">' + (stamped
+        ? '<button type="button" class="semen-btn" disabled>' + (st === "sent" ? "Отчёт отправлен" : st === "closed" ? "Задание закрыто" : "Задания закрыты") + "</button>"
+        : '<button type="button" class="semen-btn" data-sopen>Открыть задания ' + pic("arrow") + "</button>") +
+      '<button type="button" class="hw-diary__open hw-diary__open--report" data-sreport>Отправить отчёт логопеду</button></div>' +
+      (stamped ? '<p class="hw-closed-note">' + (st === "sent" ? "Молодец! Отчёт у логопеда. Задания откроются после следующего занятия." : st === "closed" ? "Недельное задание не принято к занятию (" + semenDlLabel() + "). Новые задания появятся после выдачи." : "Недельное задание принято и выполнено. Новые задания откроются после следующего занятия.") + "</p>" : "") +
+      "</div>" +
       '<div class="semen-diary__marks"><div class="semen-dmarkcol">' + rowsA + "</div><div class=\"semen-dmarkcol\">" + rowsB + "</div></div>" +
       "</div></div>";
   }
@@ -684,6 +709,7 @@
     ov.innerHTML = '<div class="semen-modal__box"><h3 style="margin:0 0 10px">Отчёт логопеду</h3>' +
       "<textarea id=\"semenReportText\" rows=\"10\">" + esc(reportText()) + "</textarea>" +
       '<div class="semen-row"><a class="semen-btn" id="semenWaLink" target="_blank" rel="noopener" href="#">Отправить в WhatsApp</a>' +
+      '<button type="button" class="semen-btn semen-btn--sent" id="semenReportSent">Я отправил(а) отчёт</button>' +
       '<button type="button" class="semen-btn semen-btn--ghost" id="semenReportClose">Закрыть</button></div></div>';
     document.body.appendChild(ov);
     var upd = function () {
@@ -691,6 +717,11 @@
     };
     $("semenReportText").addEventListener("input", upd);
     upd();
+    $("semenReportSent").addEventListener("click", function () {
+      if (window.HW_SCHEDULE) HW_SCHEDULE.markSent("СЕМЕН", HW_ID);
+      ov.remove();
+      renderDiary();
+    });
     $("semenReportClose").addEventListener("click", function () { ov.remove(); });
     ov.addEventListener("click", function (e) { if (e.target === ov) ov.remove(); });
   }
@@ -1522,6 +1553,7 @@
     diaryBtn.addEventListener("click", function (e) {
       var el = e.target;
       if (el.closest && el.closest("[data-sopen]")) {
+        if (hwSemenStamp()) { renderDiary(); return; }
         $("hwDiary").hidden = true;
         root.hidden = false;
         view.open = true;
@@ -1535,6 +1567,7 @@
         return;
       }
       var srow = el.closest ? el.closest("[data-srow]") : null;
+      if (srow && hwSemenStamp()) return;
       if (srow) {
         $("hwDiary").hidden = true;
         root.hidden = false;
