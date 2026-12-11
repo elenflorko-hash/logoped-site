@@ -588,7 +588,7 @@
       '<div class="semen-row">' + (stamped
         ? '<button type="button" class="semen-btn" disabled>' + (st === "sent" ? "Отчёт отправлен" : st === "closed" ? "Задание закрыто" : "Задания закрыты") + "</button>"
         : '<button type="button" class="semen-btn" data-sopen>Открыть задания ' + pic("arrow") + "</button>") +
-      '<button type="button" class="hw-diary__open hw-diary__open--report" data-sreport>Отправить отчёт логопеду</button></div>' +
+      '<button type="button" class="hw-diary__open hw-diary__open--report' + (stamped ? " hw-diary__open--closed" : "") + '" data-sreport' + (stamped ? " disabled" : "") + '>Отправить отчёт логопеду</button></div>' +
       (stamped ? '<p class="hw-closed-note">' + (st === "sent" ? "Молодец! Отчёт у логопеда. Задания откроются после следующего занятия." : st === "closed" ? "Недельное задание не принято к занятию (" + semenDlLabel() + "). Новые задания появятся после выдачи." : "Недельное задание принято и выполнено. Новые задания откроются после следующего занятия.") + "</p>" : "") +
       "</div>" +
       '<div class="semen-diary__marks"><div class="semen-dmarkcol">' + rowsA + "</div><div class=\"semen-dmarkcol\">" + rowsB + "</div></div>" +

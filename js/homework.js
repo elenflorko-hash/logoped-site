@@ -659,7 +659,12 @@ const HW_CALENDAR = [
         sendReport.type = "button";
         sendReport.className = "hw-diary__open hw-diary__open--report";
         sendReport.textContent = "Отправить отчёт логопеду";
-        sendReport.addEventListener("click", openReportModal);
+        if (stamped) {
+          sendReport.disabled = true;
+          sendReport.classList.add("hw-diary__open--closed");
+        } else {
+          sendReport.addEventListener("click", openReportModal);
+        }
         actions.appendChild(sendReport);
         left.appendChild(actions);
         if (stamped) {
