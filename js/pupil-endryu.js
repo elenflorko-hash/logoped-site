@@ -15,6 +15,13 @@
     { ns: "sasha", codes: ["АЗОВ САША", "САША"], title: "Дневник Саши", sub: "Персональная программа домашних игр для Саши", games: ["wind", "hide"] },
     { ns: "molchun", codes: ["МОЛЧУН"], title: "Каталог игр — неговорящие", sub: "Стенд всех игр стадии «неговорящие» — только для логопеда", games: ["wind", "buba", "hide"] }
   ];
+  // Гейт по хосту: на рабочем сайте (не file:// и не localhost) каталог «МОЛЧУН» недоступен (правило agents.md).
+  var IS_PROD_SITE = !(location.protocol === "file:" || location.hostname === "" ||
+    /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname));
+  if (IS_PROD_SITE) {
+    for (var dx = DIARIES.length - 1; dx >= 0; dx--) if (DIARIES[dx].ns === "molchun") DIARIES.splice(dx, 1);
+  }
+  window.FLORKO_PROD_HOST = IS_PROD_SITE;
   window.ENDRYU_DIARIES = DIARIES;
   var diary = DIARIES[0];
   var DIARY_BY_CODE = {};
@@ -58,6 +65,7 @@
   function allowedGames() {
     var list = [];
     for (var gi = 0; gi < BREATH_GAMES.length; gi++) {
+      if (IS_PROD_SITE && BREATH_GAMES[gi].id === "buba") continue;
       if (!diary.games || diary.games.indexOf(BREATH_GAMES[gi].id) >= 0) list.push(BREATH_GAMES[gi]);
     }
     return list;
@@ -606,6 +614,11 @@
       "@media (max-width:700px){#endryuRoot .edx-gamecard--pic{grid-column:auto;grid-row:auto}}" +
       "#endryuRoot .edx-card{background:radial-gradient(circle at 94% 2%,rgba(244,187,66,.16),transparent 46%),radial-gradient(circle at 4% 98%,rgba(141,214,121,.13),transparent 42%),radial-gradient(9px at 14% 20%,rgba(111,182,221,.32) 35%,transparent 65%),radial-gradient(7px at 86% 76%,rgba(201,160,220,.32) 35%,transparent 65%),radial-gradient(5px at 68% 10%,rgba(240,144,106,.34) 35%,transparent 65%),#fffdf8;border:1.5px solid rgba(158,148,112,.45);border-radius:18px;padding:14px 18px;box-shadow:0 0 0 4px rgba(232,220,192,.30),0 6px 18px rgba(90,60,10,.08)}" +
       "#endryuRoot .attn-stage{background:radial-gradient(circle at 90% 6%,rgba(111,168,220,.12),transparent 45%),#fbfdff;border:1px solid rgba(111,168,220,.5);border-radius:16px;box-shadow:0 12px 28px rgba(35,70,120,.14)}" +
+      "#endryuRoot .attn-stage.is-full{position:fixed;inset:0;z-index:9999;border-radius:0;overflow:auto;box-shadow:none;justify-content:flex-start;padding:24px 18px 32px}" +
+      "#endryuRoot .attn-stage.is-full::before{display:none}" +
+      "#endryuRoot .edx-fsbtn{position:absolute;top:10px;right:10px;z-index:6;width:38px;height:38px;padding:0;border-radius:50%;border:1.5px solid rgba(85,103,63,.55);background:rgba(255,253,248,.88);color:#55673f;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(44,42,36,.22)}" +
+      "#endryuRoot .edx-fsbtn svg{width:18px;height:18px}" +
+      "#endryuRoot .attn-stage .edx-sg__bar{padding-right:46px}" +
       "#endryuRoot .star-game::before,#endryuRoot .attn-stage::before{content:\"\";position:absolute;inset:-9px;border:1.5px dashed rgba(111,168,220,.55);border-radius:24px;pointer-events:none}" +
       "#endryuRoot .star-game.is-fs::before{display:none}" +
       "#endryuRoot .edx-note{color:#7a6541;margin:8px 0 0}" +
@@ -646,7 +659,7 @@
       "#endryuRoot .hw-block__head{flex-wrap:wrap}" +
       "#endryuRoot .edx-gsel{font:600 14px Inter,sans-serif;color:#1e3a5f;background:#fffdf8;border:1.5px solid rgba(158,148,112,.45);border-radius:10px;padding:7px 10px;cursor:pointer}" +
       "#endryuRoot .hw-block__head .edx-sg__bar{margin:0 0 0 6px}" +
-      "#endryuRoot .edx-sg__bar b{color:#3f6a86}" +
+      "#endryuRoot .edx-sg__bar b{color:#3f6a86;display:inline-flex;align-items:center;white-space:nowrap;flex:0 0 auto}" +
       "#endryuRoot .edx-bar__pic{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 2px rgba(244,211,94,.45),0 0 9px rgba(244,211,94,.55);vertical-align:middle;margin-right:8px}" +
       "#endryuRoot .edx-sg__q{text-align:center;font-weight:800;color:#4a3b26;font-size:1.05rem;margin:2px 0 12px}" +
       "#endryuRoot .edx-sg__who{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}" +
@@ -1303,7 +1316,7 @@
     }
     grid += "</div>";
     var slot = '<div class="edx-prs__slot" aria-live="polite">' + (PRS.over ? prsOverPlate() : "") + "</div>";
-    return '<div class="attn-stage" style="position:relative;padding:14px 14px 18px">' + bar + grid + slot + "</div>";
+    return cogStageCls("14px 14px 18px") + bar + grid + slot + "</div>";
   }
   var HID = { round: 0, n: 3, phase: "mem", items: [], hiddenIdx: 0, opts: [], sel: "", wrongId: "", timer: 0 };
   var HID_STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.5 5.4 5.9.6-4.4 4 1.2 5.8L12 15.9 6.8 18.8 8 13 3.6 9l5.9-.6z"/></svg>';
@@ -1391,7 +1404,7 @@
       low = "";
     }
     var curtain = HID.phase === "curtain" ? '<div class="edx-hid__curtain"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3 2.5 5.4 5.9.6-4.4 4 1.2 5.8L12 15.9 6.8 18.8 8 13 3.6 9l5.9-.6z"/></svg></div>' : "";
-    return '<div class="attn-stage" style="position:relative;padding:14px 14px 18px">' + bar + table + low + curtain + "</div>";
+    return cogStageCls("14px 14px 18px") + bar + table + low + curtain + "</div>";
   }
   var PAT = { round: 0, simple: true, beads: [], tail: [], fill: 0, opts: [], sel: "", wrongId: "", timer: 0 };
   function patNewRound() {
@@ -1465,7 +1478,12 @@
     }
     var hint = '<p class="edx-sg__q edx-pat__hint">Посмотри, как идут картинки по порядку. Какая картинка должна встать следующей?</p>';
     var low = '<div class="edx-sg__opts">' + oo + "</div>";
-    return '<div class="attn-stage" style="position:relative;padding:14px 14px 18px">' + bar + hint + row + low + "</div>";
+    return cogStageCls("14px 14px 18px") + bar + hint + row + low + "</div>";
+  }
+  var COGFS = false;
+  function cogStageCls(pad) {
+    return '<div class="attn-stage' + (COGFS ? " is-full" : "") + '" style="padding:' + pad + '">' +
+      '<button type="button" class="edx-fsbtn" data-cog="fs" aria-label="' + (COGFS ? "Выйти из полного экрана" : "Полный экран") + '">' + (COGFS ? TP_FSX : TP_FS) + "</button>";
   }
   function renderCog() {
     var host = $("endryuCogHost");
@@ -1501,7 +1519,7 @@
           '<img src="' + it.c + '" alt="' + esc(it.name) + '" draggable="false"></button>';
       }
       var omsg = ODD.picked ? "Все три — это «" + esc(ODD.groupName) + "». Молодец!" : "";
-      h = '<div class="attn-stage" style="position:relative;padding:16px 14px">' +
+      h = cogStageCls("16px 14px") +
         '<div class="edx-sg__bar"><b><img class="edx-bar__pic" src="assets/img/games/cat-odd.png?v=4" alt="" draggable="false">Что лишнее?</b><span>Раунд ' + (ODD.round + 1) + " из 6</span>" +
         '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="catalog">К играм</button></div>' +
         '<p class="edx-sg__q">Посмотри, три картинки дружат, а одна попала не сюда. Покажи пальчиком, что лишнее?</p>' +
@@ -1545,7 +1563,7 @@
           (COG.picked ? " disabled" : "") + '><img class="edx-sg__shadow" src="' + op.c + '" alt="тень" draggable="false"></button>';
       }
       var msg = COG.picked ? "Это " + pair.name + "! Молодец!" : "";
-      h = '<div class="attn-stage" style="position:relative;padding:16px 14px">' +
+      h = cogStageCls("16px 14px") +
         '<div class="edx-sg__bar"><b><img class="edx-bar__pic" src="assets/img/games/cat-shadow.png?v=2" alt="" draggable="false">Найди тень</b><span>Раунд ' + (COG.round + 1) + " из " + COG.order.length + "</span>" +
         '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="catalog">К играм</button></div>' +
         '<p class="edx-sg__q">Где тень этого предмета?</p>' +
@@ -1563,12 +1581,7 @@
     }
     host.innerHTML = h;
     var head = host.parentNode ? host.parentNode.querySelector(".hw-block__head") : null;
-    var oldBar = head ? head.querySelector(".edx-sg__bar") : null;
-    if (oldBar) oldBar.remove();
-    if (COG.mode === "toys") {
-      var bar = host.querySelector(".edx-sg__bar");
-      if (bar && head) head.insertBefore(bar, head.querySelector(".hw-done") || null);
-    }
+    if (head) head.classList.toggle("is-merged", COG.mode === "toys");
   }
 
   var TP_BOARDS = [
@@ -1673,7 +1686,9 @@
     { id: "purple", fem: "фиолетовая", accf: "фиолетовую", inst: "фиолетовой", hex: "#9a5fc0" }
   ];
   var tpKey = function () { return (TEST ? "florko_test_endryu_tp_v1_" : "florko_endryu_tp_v1_") + nsuf() + HW_ID; };
-  var TP = { lvl: 1, board: "toys", plan: [], text: "", done: 0, sel: -1, used: {}, placed: {}, over: false, msg: "", msgOk: true, wrongCell: "", wrongChip: -1, flash: false, timer: 0 };
+  var TP = { lvl: 1, board: "toys", plan: [], text: "", done: 0, sel: -1, used: {}, placed: {}, over: false, msg: "", msgOk: true, wrongCell: "", wrongChip: -1, flash: false, timer: 0, fs: false };
+  var TP_FS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/><path d="M15 20h5v-5"/></svg>';
+  var TP_FSX = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>';
   function tpRounds() {
     var v = NaN;
     try { v = parseInt(LS.getItem(tpKey()) || "", 10); } catch (e) {}
@@ -1899,7 +1914,7 @@
     bs += "</select>";
     var lv = "";
     for (var l = 1; l <= 4; l++) {
-      lv += '<button type="button" class="edx-tp__lvl' + (TP.lvl === l ? " is-on" : "") + '" data-cog="tplevel" data-lv="' + l + '">' + l + " ступень</button>";
+      lv += '<button type="button" class="edx-tp__lvl' + (TP.lvl === l ? " is-on" : "") + '" data-cog="tplevel" data-lv="' + l + '" aria-label="Ступень ' + l + '">' + l + "</button>";
     }
     var cells = "";
     var items = tpBoard().items;
@@ -1910,7 +1925,8 @@
       for (var q2 = 0; q2 < TP_COLORS.length; q2++) if (TP_COLORS[q2].id === ph) hex = TP_COLORS[q2].hex;
       var cls = "edx-tp__cell" + (ph ? " is-ok" : "") + (TP.wrongCell === t.id ? " is-wrong" : "");
       cells += '<button type="button" class="' + cls + '" data-cog="tpcell" data-toy="' + t.id + '">' +
-        '<img src="assets/homework/boards/' + TP.board + "/" + t.id + '.png" alt="' + esc(t.nom) + '" loading="lazy" draggable="false">' +
+        '<span class="edx-tp__bubble"><img src="assets/homework/boards/' + TP.board + "/" + t.id + '.png" alt="' + esc(t.nom) + '" loading="lazy" draggable="false"></span>' +
+        '<span class="edx-tp__name">' + esc(t.nom) + "</span>" +
         (ph ? '<span class="edx-tp__fchip" style="--chipf:' + hex + '"></span>' : "") +
         "</button>";
     }
@@ -1933,19 +1949,13 @@
     return '<div class="edx-tp' + (TP.flash ? " is-flash" : "") + '">' +
       '<div class="edx-sg__bar">' +
       '<b><img class="edx-bar__pic" src="assets/img/games/cat-toys.png?v=4" alt="" draggable="false">Закрой игрушку</b>' +
-      '<div class="edx-tp__act">' +
-      '<button type="button" class="edx-play" data-cog="tpnew">Новое задание</button>' +
-      '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="tprp">Повторить инструкцию</button>' +
+      bs +
+      '<span class="edx-tp__lvlbox"><span class="edx-tp__lv">' + lv + '</span><span class="edx-tp__lvlcap">&mdash; ступенчатая инструкция</span></span>' +
+      '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none;margin-left:auto" data-cog="catalog">К играм</button>' +
       "</div>" +
-      '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="catalog">К играм</button></div>' +
-      '<p class="edx-tp__note">Выбери поле и ступень (чем выше — тем длиннее инструкция). <b>Прочитай ребёнку задание один раз спокойно.</b> Он берёт фишку и закрывает нужный предмет. Ошибся — фишка вернётся, просто скажи: «Это не то, давай ещё раз».</p>' +
-      '<div class="edx-tp__boards">' + bs + "</div>" +
-      '<div class="edx-tp__lv">' + lv + "</div>" +
-      '<div class="edx-tp__hud">' +
-      '<button type="button" class="edx-play" data-cog="tpnew">Новое задание</button>' +
-      '<button type="button" class="edx-play" style="background:#efe6d2;color:#6b4f1d;box-shadow:none" data-cog="tprp">Повторить инструкцию</button>' +
-      "</div>" +
-      '<div class="edx-tp__field"><div class="edx-tp__board">' + cells + "</div>" +
+      '<div class="edx-tp__note"><span><b>Прочитай ребёнку задание один раз спокойно.</b> Он закрывает фишкой названный предмет; ошибся — фишка вернётся.</span></div>' +
+      '<div class="edx-tp__field' + (TP.fs ? " is-fs" : "") + '">' +
+      '<div class="edx-tp__board">' + cells + "</div>" +
       '<div class="edx-tp__scatter">' + chips + "</div></div>" +
       '<div class="edx-tp__task"><span class="edx-tp__cap">Скажи ребёнку:</span><span class="edx-tp__text">' + esc(TP.text) + "</span>" +
       '<div class="edx-tp__steps">' + pips + "</div>" + fb + "</div>" +
@@ -2286,13 +2296,15 @@
         else if (act === "patpick") patPick(cb.getAttribute("data-oid"));
         else if (act === "tplevel") { TP.lvl = parseInt(cb.getAttribute("data-lv"), 10) || 1; tpStartGame(); renderCog(); }
         else if (act === "tpnew") { tpStartGame(); renderCog(); }
+        else if (act === "fs") { COGFS = !COGFS; renderCog(); }
         else if (act === "tprp") {
           TP.msg = "Прочитай инструкцию ещё раз медленно, с паузами.";
           TP.msgOk = true;
           TP.flash = true;
           renderCog();
           TP.flash = false;
-        } else if (act === "tpchip") tpPickChip(parseInt(cb.getAttribute("data-ci"), 10));
+        }
+        else if (act === "tpchip") tpPickChip(parseInt(cb.getAttribute("data-ci"), 10));
         else if (act === "tpcell") tpPickCell(cb.getAttribute("data-toy"));
       }
       var vb = el.closest ? el.closest("[data-vb]") : null;
