@@ -674,7 +674,7 @@ const HW_CALENDAR = [
         bar.appendChild(fill);
         prog.appendChild(progText);
         prog.appendChild(bar);
-        if (!isBoltun()) left.appendChild(prog);
+        if (!isBoltun() && !stamped) left.appendChild(prog);
 
         const actions = document.createElement("div");
         actions.className = "hw-diary__actions";
@@ -690,7 +690,7 @@ const HW_CALENDAR = [
           sendReport.addEventListener("click", openReportModal);
         }
         actions.appendChild(sendReport);
-        if (!isBoltun()) left.appendChild(actions);
+        if (!isBoltun() && !stamped) left.appendChild(actions);
         if (stamped) {
           const note = document.createElement("p");
           note.className = "hw-closed-note";
