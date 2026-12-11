@@ -611,7 +611,6 @@
       "#endryuRoot .edx-sg{margin-top:12px;padding:16px 14px;position:relative}" +
       "#endryuRoot .edx-sg__bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}" +
       "#endryuRoot .hw-block__head{flex-wrap:wrap}" +
-      "#endryuRoot .edx-gsel{font:600 14px Inter,sans-serif;color:#1e3a5f;background:#fffdf8;border:1.5px solid rgba(158,148,112,.45);border-radius:10px;padding:7px 10px;cursor:pointer}" +
       "#endryuRoot .hw-block__head .edx-sg__bar{margin:0 0 0 6px}" +
       "#endryuRoot .edx-sg__bar b{color:#3f6a86}" +
       "#endryuRoot .edx-bar__pic{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 0 0 2px rgba(244,211,94,.45),0 0 9px rgba(244,211,94,.55);vertical-align:middle;margin-right:8px}" +
@@ -749,7 +748,7 @@
     }
     html += "</nav>";
     html += '<section class="edx-panel" data-spanel="breath"' + (curStab === "breath" ? "" : " hidden") +
-      '><div class="edx-card"><div class="hw-block__head"><h3>Речевой выдох</h3><select class="edx-gsel" id="endryuGameSel" aria-label="Выбор игры"><option value="wind">Игра «Плавный ветерок»</option><option value="buba">Игра «Задуй гол Бубе»</option></select><button type="button" class="hw-done" data-edone="0" aria-pressed="false">Отметить выполненным</button></div></div><div id="endryuP1Host"></div><div id="endryuBubaHost"></div></section>';
+      '><div class="edx-card"><div class="hw-block__head"><h3>Речевой выдох</h3><button type="button" class="hw-done" data-edone="0" aria-pressed="false">Отметить выполненным</button></div></div><div id="endryuP1Host"></div></section>';
     html += '<section class="edx-panel" data-spanel="hear"' + (curStab === "hear" ? "" : " hidden") +
       '><div class="edx-card"><div class="hw-block__head"><h3>Слух: неречевой слух</h3><button type="button" class="hw-done" data-edone="1" aria-pressed="false">Отметить выполненным</button></div></div><div id="endryuHearHost"></div></section>';
     var mi = function (n, s) { return '<div class="edx-memo__item"><b>' + n + "</b><span>" + s + "</span></div>"; };
@@ -2351,17 +2350,6 @@
       setNavHidden(hw1, true);
       var d1 = $("hwDone1");
       if (d1) d1.hidden = true;
-    }
-    var bubaHost = $("endryuBubaHost");
-    if (bubaHost && window.BubaGoal) window.BubaGoal.mount(bubaHost);
-    var gsel = $("endryuGameSel");
-    if (gsel) {
-      var showGame = function () {
-        if (hw1) hw1.hidden = gsel.value !== "wind";
-        if (bubaHost) bubaHost.hidden = gsel.value !== "buba";
-      };
-      gsel.addEventListener("change", showGame);
-      showGame();
     }
     var hw3 = $("hwPanel3");
     if (hw3) {
