@@ -139,17 +139,18 @@
   function urlParam(name) {
     try { return new URLSearchParams(window.location.search).get(name) || ""; } catch (e) { return ""; }
   }
-  // Тестовый режим логопеда: ?mode=teacher или код ELENA2026 — весь прогресс пишется
-  // только в изолированные ключи florko_test_... и не уходит в облако.
-  var TEST = urlParam("mode") === "teacher" ||
-    norm(urlParam("pupil")) === "ELENA2026" ||
+  // Тестовый режим логопеда: ?mode=teacher или код ELENA2026 — без штампов и блокировок.
+  // Комната ELENA2026 (ISOLATE) дополнительно пишет прогресс только в изолированные
+  // ключи florko_test_... и не уходит в облако; mode=teacher — в реальные ключи ученика.
+  var ISOLATE = norm(urlParam("pupil")) === "ELENA2026" ||
     norm(LS.getItem("florko_pupil_code") || "") === "ELENA2026";
+  var TEST = urlParam("mode") === "teacher" || ISOLATE;
 
-  var LSK_DONE = (TEST ? "florko_test_semen_done_v1_" : "florko_semen_done_v1_");
-  var LSK_TRACK = (TEST ? "florko_test_semen_track_v1_" : "florko_semen_track_v1_");
-  var LSK_PHON = (TEST ? "florko_test_semen_phon_v1_" : "florko_semen_phon_v1_");
-  var LSK_PHLETS = (TEST ? "florko_test_semen_phlets_v1_" : "florko_semen_phlets_v1_");
-  var MEM_PFX = TEST ? "florko_test_hw_semen_mem_" : "florko_hw_semen_mem_";
+  var LSK_DONE = (ISOLATE ? "florko_test_semen_done_v1_" : "florko_semen_done_v1_");
+  var LSK_TRACK = (ISOLATE ? "florko_test_semen_track_v1_" : "florko_semen_track_v1_");
+  var LSK_PHON = (ISOLATE ? "florko_test_semen_phon_v1_" : "florko_semen_phon_v1_");
+  var LSK_PHLETS = (ISOLATE ? "florko_test_semen_phlets_v1_" : "florko_semen_phlets_v1_");
+  var MEM_PFX = ISOLATE ? "florko_test_hw_semen_mem_" : "florko_hw_semen_mem_";
   var LSK_VIEW = "florko_semen_view_v1";
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -211,7 +212,7 @@
 
   // Отправка прогресса и разбора «Удалось!/Тренируемся» в облако (для панели логопеда)
   function sendCloud() {
-    if (TEST) return;
+    if (ISOLATE) return;
     try {
       if (!window.SITE_ANALYTICS || typeof window.SITE_ANALYTICS.trackProgress !== "function") return;
       var tags = ["Выдох", "Слух", "Звук [Л]", "Дисграфия", "Текст"];
@@ -549,6 +550,7 @@
   }
 
   function hwSemenStamp() {
+    if (window.HW_NO_STAMPS || TEST) return null;
     if (window.HW_SCHEDULE) return HW_SCHEDULE.stampState(SEMEN_HW, "СЕМЕН");
     return SEMEN_HW.hwDoneStamp ? "manual" : null;
   }
@@ -584,7 +586,7 @@
     diaryBtn.innerHTML = '<div class="semen-diary">' + stampHtml + '<div class="semen-diary__spread">' +
       '<div class="semen-diary__left"><p class="semen-diary__status"><b>Текущее задание · 07.12.2026.</b> ' + status +
       " · <b>" + n + " из 5</b> · " + (n * 20) + "%" +
-      (TEST ? ' <span style="color:#8a6d3b">· тест логопеда: прогресс не уходит в облако</span>' : "") + "</p>" +
+      (ISOLATE ? ' <span style="color:#8a6d3b">· тест логопеда: прогресс не уходит в облако</span>' : "") + "</p>" +
       '<div class="semen-row">' + (stamped
         ? '<button type="button" class="semen-btn" disabled>' + (st === "sent" ? "Отчёт отправлен" : st === "closed" ? "Задание закрыто" : "Задания закрыты") + "</button>"
         : '<button type="button" class="semen-btn" data-sopen>Открыть задания ' + pic("arrow") + "</button>") +
@@ -709,7 +711,7 @@
     ov.innerHTML = '<div class="semen-modal__box"><h3 style="margin:0 0 10px">Отчёт логопеду</h3>' +
       "<textarea id=\"semenReportText\" rows=\"10\">" + esc(reportText()) + "</textarea>" +
       '<div class="semen-row"><a class="semen-btn" id="semenWaLink" target="_blank" rel="noopener" href="#">Отправить в WhatsApp</a>' +
-      '<button type="button" class="semen-btn semen-btn--sent" id="semenReportSent">Я отправил(а) отчёт</button>' +
+      ((window.HW_NO_STAMPS || TEST) ? "" : '<button type="button" class="semen-btn semen-btn--sent" id="semenReportSent">Я отправил(а) отчёт</button>') +
       '<button type="button" class="semen-btn semen-btn--ghost" id="semenReportClose">Закрыть</button></div></div>';
     document.body.appendChild(ov);
     var upd = function () {
@@ -717,7 +719,8 @@
     };
     $("semenReportText").addEventListener("input", upd);
     upd();
-    $("semenReportSent").addEventListener("click", function () {
+    var sentBtn = $("semenReportSent");
+    if (sentBtn) sentBtn.addEventListener("click", function () {
       if (window.HW_SCHEDULE) HW_SCHEDULE.markSent("СЕМЕН", HW_ID);
       ov.remove();
       renderDiary();
@@ -1299,7 +1302,7 @@
         : "Хорошее начало — потренируемся ещё разок!") + "</span>";
     $("semenPhonResult").hidden = false;
     $("semenPhonAgain").hidden = false;
-    if (!TEST) {
+    if (!ISOLATE) {
       state.phon = { ok: phon.ok, total: phon.total, level: phon.level };
       savePhon();
     }
