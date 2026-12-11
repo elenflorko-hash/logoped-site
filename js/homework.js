@@ -645,7 +645,7 @@ const HW_CALENDAR = [
 
         const left = document.createElement("div");
         left.className = "hw-diary__left";
-        left.appendChild(top);
+        if (!isBoltun()) left.appendChild(top);
 
         const open = document.createElement("button");
         open.type = "button";
@@ -707,6 +707,7 @@ const HW_CALENDAR = [
         if (isBoltun()) {
           // Каталог «Болтун»: вместо отметок показываем сразу все блоки игр — активные, без серого.
           right.className = "hw-diary__marks hw-diary__marks--blocks";
+          card.classList.add("hw-diary__entry--boltun");
           BLOCK_TAB_ORDER.forEach(function (i) {
             const chip = document.createElement("button");
             chip.type = "button";

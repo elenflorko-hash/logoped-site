@@ -586,7 +586,12 @@ body.hw-is-boltun .hw-next.hw-boltun-only { display: inline-block; }
 .hw-diary__marks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: none; min-width: 0; }
 .hw-diary__markcol { display: flex; flex-direction: column; min-width: 0; }
 .hw-diary__marks--blocks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-content: start; }
-.hw-diary__marks--blocks .hw-diary__sticker { display: flex; align-items: center; gap: 8px; border-style: solid; border-color: #c8d2b4; background: #f3f6ea; color: var(--olive-dark); }
+.hw-diary__marks--blocks .hw-diary__sticker { display: flex; align-items: center; justify-content: center; gap: 8px; border-style: solid; border-color: #c8d2b4; background: #f3f6ea; color: var(--olive-dark); }
+.hw-diary__entry--boltun .hw-diary__left { display: none; }
+.hw-diary__entry--boltun .hw-diary__spread { grid-template-columns: 1fr; }
+.hw-diary__entry--boltun .hw-diary__marks--blocks { gap: 16px 18px; align-content: center; height: 100%; }
+.hw-diary__entry--boltun .hw-diary__marks--blocks .hw-diary__sticker { width: 100%; padding: 11px 14px; }
+.hw-diary__entry--boltun .hw-diary__marks--blocks .hw-diary__sticker:last-child { grid-column: 1 / -1; }
 .hw-diary__mrow { display: flex; align-items: center; height: 28px; padding: 0 8px; border: 0; background: none; font-family: inherit; font-style: normal; font-size: 13.5px; color: var(--ink); text-align: left; cursor: pointer; border-radius: 6px; }
 .hw-diary__mrow:hover { background: rgba(107, 112, 92, 0.08); }
 .hw-diary__mlesson { flex: 1; min-width: 0; }
