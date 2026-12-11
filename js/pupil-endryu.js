@@ -8,10 +8,12 @@
   // codes — коды входа (любой регистр и любые пробелы); первый код — основной, по нему идут отчёты логопеду.
   // title — заголовок дневника в шапке, sub — подпись под заголовком, ns — ключ изоляции прогресса
   // в localStorage (у всех кодов одного ребёнка ns должен быть одинаковым).
+  // games — разрешённые игры блока «Выдох» (id из реестра BREATH_GAMES ниже). Если поля нет — показываем все игры.
   var DIARIES = [
     { ns: "start", codes: ["ЗАПУСК РЕЧИ", "ЗАПУСК", "ЗАПУСКРЕЧИ"], title: "Дневник запуска речи", sub: "Персональная программа домашних игр" },
-    { ns: "andrew", codes: ["ЭНДРЮ САБЕР", "ЭНДРЮ"], title: "Дневник Эндрю", sub: "Персональная программа домашних игр для Эндрю" },
-    { ns: "sasha", codes: ["АЗОВ САША", "САША"], title: "Дневник Саши", sub: "Персональная программа домашних игр для Саши" }
+    { ns: "andrew", codes: ["ЭНДРЮ САБЕР", "ЭНДРЮ"], title: "Дневник Эндрю", sub: "Персональная программа домашних игр для Эндрю", games: ["wind", "hide"] },
+    { ns: "sasha", codes: ["АЗОВ САША", "САША"], title: "Дневник Саши", sub: "Персональная программа домашних игр для Саши", games: ["wind", "hide"] },
+    { ns: "molchun", codes: ["МОЛЧУН"], title: "Каталог игр — неговорящие", sub: "Стенд всех игр стадии «неговорящие» — только для логопеда", games: ["wind", "buba", "hide"] }
   ];
   window.ENDRYU_DIARIES = DIARIES;
   var diary = DIARIES[0];
@@ -21,6 +23,13 @@
   }
   function nsuf() { return diary.ns === "start" ? "" : "_" + diary.ns; }
   function diaryTitle() { return diary.title; }
+  /* Плашка «чей дневник» в шапке — показываем только в режиме блоков (как в homework.js). */
+  function setDiaryTag(shown) {
+    var t = document.getElementById("logoDiary");
+    if (!t) return;
+    t.hidden = !shown;
+    t.style.display = shown ? "" : "none";
+  }
 
   window.ENDRYU_HW = {
     name: DIARIES[0].title,
@@ -39,6 +48,30 @@
     { id: "art", tab: "5. Онтогенез", short: "Онтогенез" },
     { id: "mom", tab: "6. Информация для мамы", short: "Информация для мамы" }
   ];
+  // Реестр игр блока «Выдох»: id, подпись в селекторе, id div-хоста.
+  // Дневник показывает и монтирует только игры из своего поля games (см. DIARIES выше).
+  var BREATH_GAMES = [
+    { id: "wind", title: "Игра «Плавный ветерок»", hostId: "endryuP1Host" },
+    { id: "buba", title: "Игра «Задуй гол Бубе»", hostId: "endryuBubaHost" },
+    { id: "hide", title: "Игра «Кто спрятался?»", hostId: "endryuHideHost" }
+  ];
+  function allowedGames() {
+    var list = [];
+    for (var gi = 0; gi < BREATH_GAMES.length; gi++) {
+      if (!diary.games || diary.games.indexOf(BREATH_GAMES[gi].id) >= 0) list.push(BREATH_GAMES[gi]);
+    }
+    return list;
+  }
+  var breathSel = null, breathBound = false;
+  function showBreathGame() {
+    if (!breathSel) return;
+    var okg = {}, list = allowedGames(), i;
+    for (i = 0; i < list.length; i++) okg[list[i].id] = true;
+    for (i = 0; i < BREATH_GAMES.length; i++) {
+      var hh = $(BREATH_GAMES[i].hostId);
+      if (hh) hh.hidden = !okg[BREATH_GAMES[i].id] || breathSel.value !== BREATH_GAMES[i].id;
+    }
+  }
   var NOTES = {};
   var ONTO = [
     { id: "motor", title: "Общая моторика и координация", groups: [
@@ -776,8 +809,13 @@
       html += '<button type="button" class="hw-tab' + (BLOCKS[i].id === curStab ? " is-active" : "") + '" data-stab="' + BLOCKS[i].id + '" role="tab" aria-selected="' + (BLOCKS[i].id === curStab) + '">' + BLOCKS[i].tab + "</button>";
     }
     html += "</nav>";
+    var gopts = "", ghosts = "";
+    for (var gg = 0; gg < BREATH_GAMES.length; gg++) {
+      gopts += '<option value="' + BREATH_GAMES[gg].id + '">' + BREATH_GAMES[gg].title + "</option>";
+      ghosts += '<div id="' + BREATH_GAMES[gg].hostId + '"></div>';
+    }
     html += '<section class="edx-panel" data-spanel="breath"' + (curStab === "breath" ? "" : " hidden") +
-      '><div class="edx-card"><div class="hw-block__head"><h3>Речевой выдох</h3><select class="edx-gsel" id="endryuGameSel" aria-label="Выбор игры"><option value="wind">Игра «Плавный ветерок»</option><option value="buba">Игра «Задуй гол Бубе»</option><option value="hide">Игра «Кто спрятался?»</option></select><button type="button" class="hw-done" data-edone="0" aria-pressed="false">Отметить выполненным</button></div></div><div id="endryuP1Host"></div><div id="endryuBubaHost"></div><div id="endryuHideHost"></div></section>';
+      '><div class="edx-card"><div class="hw-block__head"><h3>Речевой выдох</h3><select class="edx-gsel" id="endryuGameSel" aria-label="Выбор игры">' + gopts + '</select><button type="button" class="hw-done" data-edone="0" aria-pressed="false">Отметить выполненным</button></div></div>' + ghosts + '</section>';
     html += '<section class="edx-panel" data-spanel="hear"' + (curStab === "hear" ? "" : " hidden") +
       '><div class="edx-card"><div class="hw-block__head"><h3>Слух: неречевой слух</h3><button type="button" class="hw-done" data-edone="1" aria-pressed="false">Отметить выполненным</button></div></div><div id="endryuHearHost"></div></section>';
     var mi = function (n, s) { return '<div class="edx-memo__item"><b>' + n + "</b><span>" + s + "</span></div>"; };
@@ -929,6 +967,7 @@
   function openTasks(stab) {
     $("hwDiary").hidden = true;
     root.hidden = false;
+    setDiaryTag(true);
     view.open = true;
     view.stab = stab || view.stab || "breath";
     saveView();
@@ -2345,6 +2384,7 @@
         saveView();
         root.hidden = true;
         $("hwDiary").hidden = false;
+        setDiaryTag(false);
         setHeadHidden(false);
         try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e2) { window.scrollTo(0, 0); }
       });
@@ -2371,29 +2411,47 @@
     loadState();
     build();
     if (switched) { initBlocks(); hearLoadOpts(); hearRebuild(); }
-    var hw1 = $("hwPanel1");
-    if (hw1) {
-      panel1OrigParent = hw1.parentNode;
-      $("endryuP1Host").appendChild(hw1);
-      hw1.hidden = false;
-      setNavHidden(hw1, true);
-      var d1 = $("hwDone1");
-      if (d1) d1.hidden = true;
-    }
-    var bubaHost = $("endryuBubaHost");
-    if (bubaHost && window.BubaGoal) window.BubaGoal.mount(bubaHost);
-    var hideHost = $("endryuHideHost");
-    if (hideHost) mountHideGame(hideHost);
+    var allowed = allowedGames(), okg = {}, ag, g, host, hw1 = null;
+    for (ag = 0; ag < allowed.length; ag++) okg[allowed[ag].id] = true;
+    if (!okg[view.game]) view.game = allowed.length ? allowed[0].id : "";
     var gsel = $("endryuGameSel");
     if (gsel) {
+      gsel.innerHTML = "";
+      for (ag = 0; ag < allowed.length; ag++) {
+        var op = document.createElement("option");
+        op.value = allowed[ag].id;
+        op.textContent = allowed[ag].title;
+        gsel.appendChild(op);
+      }
+      gsel.hidden = allowed.length === 0;
       gsel.value = view.game;
-      var showGame = function () {
-        if (hw1) hw1.hidden = gsel.value !== "wind";
-        if (bubaHost) bubaHost.hidden = gsel.value !== "buba";
-        if (hideHost) hideHost.hidden = gsel.value !== "hide";
-      };
-      gsel.addEventListener("change", function () { view.game = gsel.value; saveView(); showGame(); });
-      showGame();
+    }
+    for (ag = 0; ag < allowed.length; ag++) {
+      g = allowed[ag];
+      host = $(g.hostId);
+      if (!host) continue;
+      if (g.id === "wind") {
+        hw1 = $("hwPanel1");
+        if (hw1 && hw1.parentNode !== host) {
+          panel1OrigParent = hw1.parentNode;
+          host.appendChild(hw1);
+          setNavHidden(hw1, true);
+          var d1 = $("hwDone1");
+          if (d1) d1.hidden = true;
+        }
+        if (hw1) hw1.hidden = false;
+      } else if (!host.firstChild) {
+        if (g.id === "buba" && window.BubaGoal) window.BubaGoal.mount(host);
+        else if (g.id === "hide") mountHideGame(host);
+      }
+    }
+    if (gsel) {
+      breathSel = gsel;
+      if (!breathBound) {
+        breathBound = true;
+        gsel.addEventListener("change", function () { view.game = gsel.value; saveView(); showBreathGame(); });
+      }
+      showBreathGame();
     }
     var hw3 = $("hwPanel3");
     if (hw3) {
@@ -2436,6 +2494,7 @@
     if (view.open && window.__hwRestoreView !== false && root) {
       $("hwDiary").hidden = true;
       root.hidden = false;
+      setDiaryTag(true);
       setHeadHidden(true);
       setDiaryBtnShown(true);
       window.setTimeout(scrollToTasks, 30);
@@ -2464,6 +2523,7 @@
     }
     hearStop();
     if (root) root.hidden = true;
+    setDiaryTag(false);
     var hp = document.querySelector(".pupil-head__progress");
     if (hp && savedLabels.hpHidden) hp.hidden = true;
     var rn = document.querySelector(".pupil-info__row--name > span");

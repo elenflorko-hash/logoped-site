@@ -2,51 +2,37 @@
 window.BubaGoal = (function () {
   "use strict";
   var COLORS = [
-    { ru: "красный", c: "#ef4444" },
-    { ru: "синий", c: "#3b82f6" },
-    { ru: "жёлтый", c: "#facc15" },
-    { ru: "зелёный", c: "#22c55e" },
-    { ru: "оранжевый", c: "#f97316" }
+    { ru: "жёлтый", f: "yellow" },
+    { ru: "красный", f: "red" },
+    { ru: "синий", f: "blue" },
+    { ru: "зелёный", f: "green" },
+    { ru: "коричневый", f: "brown" },
+    { ru: "чёрный", f: "black" },
+    { ru: "белый", f: "white" },
+    { ru: "розовый", f: "pink" },
+    { ru: "голубой", f: "cyan" },
+    { ru: "фиолетовый", f: "purple" },
+    { ru: "оранжевый", f: "orange" }
   ];
-  var TOTAL = 10;
+  var TOTAL = 11;
   var MIC_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
   var STAR_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="#fbbf24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>';
   var DEFS_SVG = '<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="bgMtail" x1="0" x2="1"><stop offset="0" stop-color="rgba(147,197,253,0)"/><stop offset=".55" stop-color="#93c5fd"/><stop offset="1" stop-color="#fb923c"/></linearGradient></defs></svg>';
 
-  function meteorSVG(c, w) {
-    w = w || 46;
-    return '<svg viewBox="0 0 64 40" width="' + w + '" height="' + Math.round(w * 0.62) + '">' +
-      '<path d="M4 20 Q24 8 42 15 L42 25 Q24 32 4 20 Z" fill="url(#bgMtail)"/>' +
-      '<circle cx="47" cy="20" r="13" fill="' + c + '"/>' +
-      '<circle cx="42" cy="15" r="3.4" fill="rgba(255,255,255,.5)"/></svg>';
+  function meteorIMG(f, w) {
+    w = w || 78;
+    return '<img src="assets/img/meteors/m-' + f + '.png" width="' + w + '" alt="Метеорит" draggable="false">';
   }
 
-  var CANNON_SVG = '<svg class="bg-cannon__svg" viewBox="0 0 130 140" aria-label="Мини-пушка">' +
-    '<defs>' +
-    '<linearGradient id="bgBarrel" x1="0" x2="1"><stop offset="0" stop-color="#1e293b"/><stop offset=".42" stop-color="#64748b"/><stop offset=".58" stop-color="#cbd5e1"/><stop offset=".8" stop-color="#475569"/><stop offset="1" stop-color="#1e293b"/></linearGradient>' +
-    '<linearGradient id="bgGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fcd34d"/><stop offset="1" stop-color="#b45309"/></linearGradient>' +
-    '<radialGradient id="bgWood" cx=".38" cy=".34"><stop offset="0" stop-color="#a9744a"/><stop offset=".62" stop-color="#6b4423"/><stop offset="1" stop-color="#4a2c12"/></radialGradient>' +
-    '</defs>' +
-    '<g class="bg-cannon__fire"><ellipse cx="65" cy="102" rx="21" ry="15" fill="#fbbf24"/><ellipse cx="65" cy="104" rx="12" ry="9" fill="#fb923c"/><ellipse cx="65" cy="106" rx="6" ry="5" fill="#fff7c8"/></g>' +
-    '<circle class="bg-cannon__flash" cx="65" cy="12" r="16" fill="#ffe27a"/>' +
-    '<rect x="50" y="12" width="30" height="84" rx="15" fill="url(#bgBarrel)"/>' +
-    '<ellipse cx="65" cy="14" rx="11" ry="5" fill="#0f172a"/>' +
-    '<rect x="45" y="54" width="40" height="11" rx="5" fill="url(#bgGold)"/>' +
-    '<rect x="45" y="85" width="40" height="9" rx="4" fill="url(#bgGold)"/>' +
-    '<rect x="36" y="98" width="58" height="15" rx="7" fill="#475569"/>' +
-    '<circle cx="44" cy="123" r="15" fill="url(#bgWood)" stroke="#3f2a10" stroke-width="3"/>' +
-    '<line x1="36" y1="115" x2="52" y2="131" stroke="#4a2c12" stroke-width="3"/>' +
-    '<line x1="52" y1="115" x2="36" y2="131" stroke="#4a2c12" stroke-width="3"/>' +
-    '<circle cx="44" cy="123" r="5" fill="#d9b98a"/>' +
-    '<circle cx="86" cy="123" r="15" fill="url(#bgWood)" stroke="#3f2a10" stroke-width="3"/>' +
-    '<line x1="78" y1="115" x2="94" y2="131" stroke="#4a2c12" stroke-width="3"/>' +
-    '<line x1="94" y1="115" x2="78" y2="131" stroke="#4a2c12" stroke-width="3"/>' +
-    '<circle cx="86" cy="123" r="5" fill="#d9b98a"/></svg>';
+  var CANNON_HTML = '<img class="bg-cannon__svg" src="assets/img/buba/cannon.png" alt="Мини-пушка" draggable="false">' +
+    '<span class="bg-cannon__flash"></span>' +
+    '<span class="bg-cannon__smoke"></span>' +
+    '<div class="bg-cannon__hit"></div><span class="bg-cannon__lbl">пушка</span>';
 
   function mount(host) {
     if (!host || host.dataset.bgOn) return;
     host.dataset.bgOn = "1";
-    var idx = 0, scored = 0, phase = "pick", power = 0, last = 0, holding = false;
+    var scored = 0, loadedFile = "", phase = "pick", power = 0, last = 0, holding = false;
     var stream = null, analyser = null, dataArr = null, micOn = false, actx = null;
 
     function audio() {
@@ -66,19 +52,18 @@ window.BubaGoal = (function () {
       o.start(ac.currentTime + t0);
       o.stop(ac.currentTime + t0 + dur + 0.05);
     }
-    function sndLoad() { tone(300, 0, 0.12, "triangle", 0.25); tone(220, 0.08, 0.15, "triangle", 0.25); }
+    function sndLoad() { tone(340, 0, 0.1, "triangle", 0.25); tone(240, 0.07, 0.12, "triangle", 0.25); tone(160, 0.15, 0.18, "sine", 0.3); }
     function sndBoom() { tone(70, 0, 0.3, "sawtooth", 0.5); tone(140, 0, 0.12, "square", 0.3); }
     function sndGoal() { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.09, 0.32, "triangle", 0.28); }); tone(1319, 0.38, 0.4, "triangle", 0.3); }
 
     host.innerHTML = DEFS_SVG +
       '<div class="bg-wrap"><div class="bg-title">Задуй гол Бубе' +
-      '<span class="bg-score" id="bgScore">Забито: 0 из 10!</span></div>' +
+      '<span class="bg-score" id="bgScore">Забито: 0 из ' + TOTAL + '!</span></div>' +
       '<div class="bg-hint" id="bgHint"></div>' +
       '<div class="bg-stage" id="bgStage"><div class="bg-sun"></div><div class="bg-glade"></div>' +
       '<div class="bg-shadow"></div>' +
-      '<img class="bg-buba" id="bgBuba" src="assets/img/buba.png" alt="Буба с открытым ртом">' +
-      '<div class="bg-cannon" id="bgCannon">' + CANNON_SVG +
-      '<div class="bg-cannon__hit"></div><span class="bg-cannon__lbl">пушка</span></div>' +
+      '<img class="bg-buba" id="bgBuba" src="assets/img/buba/buba-open.png" alt="Буба с открытым ртом">' +
+      '<div class="bg-cannon" id="bgCannon">' + CANNON_HTML + "</div>" +
       '<div class="bg-stars" id="bgStars"></div>' +
       '<div class="bg-smoke" id="bgSmokeL"></div><div class="bg-smoke" id="bgSmokeR"></div>' +
       '<div class="bg-shout" id="bgShout">АМ! ГОЛ!</div>' +
@@ -90,7 +75,6 @@ window.BubaGoal = (function () {
 
     var stage = host.querySelector("#bgStage"), pile = host.querySelector("#bgPile"),
       cannon = host.querySelector("#bgCannon"), hit = cannon.querySelector(".bg-cannon__hit"),
-      flash = cannon.querySelector(".bg-cannon__flash"),
       buba = host.querySelector("#bgBuba"),
       hint = host.querySelector("#bgHint"), score = host.querySelector("#bgScore"),
       blow = host.querySelector("#bgBlow"), fill = host.querySelector("#bgFill"),
@@ -99,7 +83,8 @@ window.BubaGoal = (function () {
       shout = host.querySelector("#bgShout"),
       smokeL = host.querySelector("#bgSmokeL"), smokeR = host.querySelector("#bgSmokeR");
     var balls = [], loaded = null;
-    var PILE = [[2,70],[50,92],[102,68],[146,94],[20,28],[66,46],[116,22],[158,42],[42,58],[128,56]];
+    var PILE = [[0,40],[86,40],[172,40],[258,40],[344,40],[43,-8],[129,-8],[215,-8],[301,-8],[100,-54],[215,-54]];
+    var ROT = [-14,9,-6,13,-10,7,-15,11,-8,16,-5];
     for (var i = 0; i < TOTAL; i++) {
       var b = document.createElement("button");
       b.type = "button";
@@ -107,19 +92,14 @@ window.BubaGoal = (function () {
       b.dataset.i = i;
       b.style.left = PILE[i][0] + "px";
       b.style.top = PILE[i][1] + "px";
-      b.innerHTML = meteorSVG(COLORS[i % COLORS.length].c);
+      b.style.setProperty("--rot", ROT[i] + "deg");
+      b.innerHTML = meteorIMG(COLORS[i].f, 78);
       pile.appendChild(b);
       balls.push(b);
     }
 
-    function cur() { return balls[idx]; }
-    function curColor() { return COLORS[idx % COLORS.length]; }
-
     function refresh() {
-      for (var j = 0; j < balls.length; j++) {
-        balls[j].className = "bg-ball" + (j === idx ? " bg-ball--cur" : " bg-ball--dim");
-      }
-      if (phase === "pick") hint.textContent = "Скажите малышу: «Возьми " + curColor().ru + " метеорит и положи в пушку!»";
+      if (phase === "pick") hint.textContent = "Выбери любой метеорит и положи в пушку!";
       if (phase === "ready") hint.textContent = "Метеорит в пушке, огонь горит! Дуй сильнее — выстрелим Бубе в рот!";
     }
 
@@ -128,24 +108,28 @@ window.BubaGoal = (function () {
       blow.querySelector(".bg-blow__txt").textContent = on ? "Дуть (удерживай)" : "Сначала положи метеорит";
     }
 
-    function loadBall() {
+    function loadBall(b) {
       if (phase !== "pick") return;
-      var from = cur().getBoundingClientRect(), st = stage.getBoundingClientRect(),
+      phase = "fly";
+      b.classList.add("bg-ball--used");
+      var f = COLORS[+b.dataset.i].f;
+      loadedFile = f;
+      var from = b.getBoundingClientRect(), st = stage.getBoundingClientRect(),
         to = hit.getBoundingClientRect();
       var fly = document.createElement("span");
       fly.className = "bg-ball--shot";
-      fly.innerHTML = meteorSVG(curColor().c);
+      fly.innerHTML = meteorIMG(f, 78);
       fly.style.left = (from.left - st.left) + "px";
       fly.style.top = (from.top - st.top) + "px";
       stage.appendChild(fly);
       requestAnimationFrame(function () {
-        fly.style.transform = "translate(" + (to.left + to.width / 2 - 34 - from.left) + "px," + (to.top + 2 - from.top) + "px)";
+        fly.style.transform = "translate(" + (to.left + to.width / 2 - 39 - from.left) + "px," + (to.top + to.height / 2 - 39 - from.top) + "px)";
       });
       fly.addEventListener("transitionend", function () {
         fly.remove();
         loaded = document.createElement("span");
         loaded.className = "bg-cannon__ball";
-        loaded.innerHTML = meteorSVG(curColor().c, 40);
+        loaded.innerHTML = meteorIMG(f, 78);
         cannon.appendChild(loaded);
         cannon.classList.add("bg-cannon--fire");
         sndLoad();
@@ -156,10 +140,10 @@ window.BubaGoal = (function () {
       }, { once: true });
     }
 
-    /* клик и перетаскивание метеорита на пушку */
+    /* клик и перетаскивание любого метеорита на пушку */
     pile.addEventListener("pointerdown", function (e) {
       var b = e.target.closest(".bg-ball");
-      if (!b || +b.dataset.i !== idx || phase !== "pick") return;
+      if (!b || phase !== "pick" || b.classList.contains("bg-ball--used")) return;
       var moved = false, x0 = e.clientX, y0 = e.clientY,
         ox = b.style.left, oy = b.style.top;
       b.setPointerCapture(e.pointerId);
@@ -171,8 +155,8 @@ window.BubaGoal = (function () {
         if (!moved && Math.abs(ev.clientX - x0) + Math.abs(ev.clientY - y0) < 10) return;
         moved = true;
         b.classList.add("bg-ball--fly");
-        b.style.left = ev.clientX - 30 + "px";
-        b.style.top = ev.clientY - 14 + "px";
+        b.style.left = ev.clientX - 39 + "px";
+        b.style.top = ev.clientY - 39 + "px";
       }
       function up(ev) {
         b.removeEventListener("pointermove", mv);
@@ -180,9 +164,9 @@ window.BubaGoal = (function () {
         if (moved) {
           b.classList.remove("bg-ball--fly");
           b.style.left = ox; b.style.top = oy;
-          if (overCannon(ev)) loadBall();
+          if (overCannon(ev)) loadBall(b);
         } else {
-          loadBall();
+          loadBall(b);
         }
       }
       b.addEventListener("pointermove", mv);
@@ -195,27 +179,27 @@ window.BubaGoal = (function () {
       setBlow(false);
       if (loaded) { loaded.remove(); loaded = null; }
       cannon.classList.remove("bg-cannon--fire");
+      cannon.classList.remove("bg-cannon--shot");
+      void cannon.offsetWidth;
       cannon.classList.add("bg-cannon--shot");
-      flash.style.transition = "none";
-      flash.style.opacity = "1";
-      requestAnimationFrame(function () {
-        flash.style.transition = "opacity .3s";
-        flash.style.opacity = "0";
-      });
       sndBoom();
       setTimeout(sndGoal, 260);
       var st = stage.getBoundingClientRect(), hb = hit.getBoundingClientRect(), bb = buba.getBoundingClientRect();
       var fly = document.createElement("span");
       fly.className = "bg-ball--shot";
-      fly.innerHTML = meteorSVG(curColor().c, 40);
-      fly.style.left = (hb.left - st.left + hb.width / 2 - 20) + "px";
-      fly.style.top = (hb.top - st.top + 2) + "px";
+      fly.innerHTML = meteorIMG(loadedFile, 78);
+      fly.style.left = (hb.left - st.left + hb.width / 2 - 39) + "px";
+      fly.style.top = (hb.top - st.top + hb.height / 2 - 48) + "px";
       stage.appendChild(fly);
       requestAnimationFrame(function () {
         fly.style.transitionDuration = ".4s";
-        fly.style.transform = "translate(" + (bb.left + bb.width / 2 - hb.left - hb.width / 2) + "px," + (bb.top + bb.height * 0.5 - hb.top) + "px) scale(.5)";
+        fly.style.transform = "translate(" + (bb.left + bb.width * 0.42 - hb.left - hb.width / 2) + "px," + (bb.top + bb.height * 0.42 - hb.top + 14) + "px)";
       });
-      burstStars(bb.left + bb.width / 2 - st.left, bb.top + bb.height * 0.5 - st.top);
+      fly.addEventListener("transitionend", function () {
+        fly.remove();
+        buba.src = "assets/img/buba/buba-closed.png";
+      }, { once: true });
+      burstStars(bb.left + bb.width * 0.45 - st.left, bb.top + bb.height * 0.45 - st.top);
       puffSmoke(smokeL, bb.left + bb.width * 0.10 - st.left, bb.top + bb.height * 0.26 - st.top);
       puffSmoke(smokeR, bb.left + bb.width * 0.90 - st.left, bb.top + bb.height * 0.26 - st.top);
       shout.classList.remove("bg-shout--on");
@@ -225,22 +209,22 @@ window.BubaGoal = (function () {
         buba.classList.add("bg-buba--cheer");
       }, 380);
       setTimeout(function () {
-        fly.remove();
+        buba.src = "assets/img/buba/buba-open.png";
         buba.classList.remove("bg-buba--cheer");
         cannon.classList.remove("bg-cannon--shot");
         scored++;
-        idx++;
-        score.textContent = "Забито: " + scored + " из 10!";
+        score.textContent = "Забито: " + scored + " из " + TOTAL + "!";
         power = 0;
         fill.style.width = "0";
-        if (idx >= TOTAL) {
+        if (scored >= TOTAL) {
           phase = "done";
-          hint.textContent = "Ура! Все 10 голов забиты!";
+          hint.textContent = "Ура! Все " + TOTAL + " голов забиты!";
           done.hidden = false;
           done.innerHTML = "Комната! Буба в восторге! <button type='button' class='bg-blow bg-blow--on' id='bgAgain'>Играть ещё</button>";
           done.querySelector("#bgAgain").addEventListener("click", function () {
-            idx = 0; scored = 0; phase = "pick"; power = 0;
-            score.textContent = "Забито: 0 из 10!";
+            scored = 0; loadedFile = ""; phase = "pick"; power = 0;
+            for (var rb = 0; rb < balls.length; rb++) balls[rb].classList.remove("bg-ball--used");
+            score.textContent = "Забито: 0 из " + TOTAL + "!";
             done.hidden = true;
             refresh();
           });

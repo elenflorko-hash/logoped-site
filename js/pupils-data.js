@@ -28,7 +28,8 @@ window.PUPILS_HW = {
     hwDate: "2026-12-05",
     avatarIcon: "rocket",
     hwGiven: true,
-    restBlocks: ["Когнитивка", "Лексика"]
+    restBlocks: ["Когнитивка", "Лексика"],
+    hwDoneStamp: "2026-12-11"  // красный штамп «Выполнено» и закрытый вход в задания. Удали строку, чтобы снова открыть.
   }
 };
 window.PUPILS_HW["ДЕМО"] = window.PUPILS_HW["АМИР"];
@@ -50,6 +51,19 @@ window.PUPILS_HW["СЕМЕН ЗАГРАЙ"] = window.SEMEN_HW || {
   hwGiven: true
 };
 window.PUPILS_HW["СЕМЁН ЗАГРАЙ"] = window.PUPILS_HW["СЕМЕН ЗАГРАЙ"];
+
+/* ============ Каталог «Болтун» (стадия «говорящие») ============
+    Код входа БОЛТУН (любой регистр и пробелы). Экран — кабинет Амира: все 7 блоков активны
+    (restBlocks не задан). Блоки Семёна подключаются отдельно в js/pupil-semen.js.
+    Не входит в DIARIES движка pupil-endryu.js, чтобы тот не перехватывал экран. */
+window.PUPILS_HW["БОЛТУН"] = {
+  name: "Каталог игр — Болтун",
+  goal: "Стенд всех игр стадии «говорящие».",
+  hwId: "2026-12-05",
+  hwDate: "2026-12-05",
+  avatarIcon: "star",
+  hwGiven: true
+};
 
 /* ============ Дневники на базе общего дневника запуска речи ============
    Профиль и 6 блоков живут в js/pupil-endryu.js (window.ENDRYU_HW + window.ENDRYU_DIARIES).
