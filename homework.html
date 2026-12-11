@@ -1003,7 +1003,7 @@
   <script src="js/attn-sounds.js?v=4"></script>
   <script src="js/attn-images.js?v=2"></script>
   <script src="js/homework-games.js?v=68"></script>
-  <script>window.HW_NO_STAMPS = true;</script>
+  <script>window.HW_NO_STAMPS = (location.protocol === "file:" || location.hostname === "" || /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname));</script>
   <script src="js/hw-schedule.js?v=2"></script>
   <script src="js/pupil-semen.js?v=42"></script>
   <script src="js/buba-goal.js?v=15"></script>
