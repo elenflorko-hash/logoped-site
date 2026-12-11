@@ -559,7 +559,7 @@ const HW_CALENDAR = [
     btns.appendChild(copy);
     btns.appendChild(wa);
     const hwId = currentPupil && (currentPupil.hwId || currentPupil.hwDate);
-    if (hwId && window.HW_SCHEDULE && HW_SCHEDULE.deadline(currentPupil)) {
+    if (stampsEnabled() && hwId && window.HW_SCHEDULE && HW_SCHEDULE.deadline(currentPupil)) {
       const sent = document.createElement("button");
       sent.type = "button";
       sent.className = "hw-report__btn hw-report__btn--sent";
@@ -587,7 +587,12 @@ const HW_CALENDAR = [
     return window.SEMEN_HW && currentPupil === window.SEMEN_HW ? "СЕМЕН" : currentCode;
   }
 
+  function stampsEnabled() {
+    return !window.HW_NO_STAMPS && !TEACHER_MODE && currentCode !== ADMIN_CODE;
+  }
+
   function hwStampState() {
+    if (!stampsEnabled()) return null;
     if (!window.HW_SCHEDULE) return currentPupil && currentPupil.hwDoneStamp ? "manual" : null;
     return HW_SCHEDULE.stampState(currentPupil, hwStateCode());
   }
@@ -762,6 +767,14 @@ const HW_CALENDAR = [
       }
 
       card.appendChild(top);
+      if (stampsEnabled()) {
+        const stamp = document.createElement("div");
+        stamp.className = "hw-stamp";
+        stamp.setAttribute("aria-hidden", "true");
+        const sd = String(entry.date || "").split("-");
+        stamp.innerHTML = '<span class="hw-stamp__word">Выполнено</span><span class="hw-stamp__meta">' + (sd.length === 3 ? sd[2] + "." + sd[1] + "." + sd[0] : formatDate(entry.date)) + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+        card.appendChild(stamp);
+      }
       const body = document.createElement("div");
       body.className = "hw-diary__body";
       if (entry.rating) {
