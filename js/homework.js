@@ -362,16 +362,17 @@ const HW_CALENDAR = [
   if (zTabs.length) {
     zTabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
-        const key = tab.getAttribute("data-ztab");
         zTabs.forEach(function (t) {
           const on = t === tab;
           t.classList.toggle("is-active", on);
           t.setAttribute("aria-selected", on ? "true" : "false");
         });
-        const blockC = document.getElementById("zBlockC");
-        const blockZ = document.getElementById("zBlockZ");
-        if (blockC) blockC.hidden = key !== "c";
-        if (blockZ) blockZ.hidden = key !== "z";
+        const target = tab.getAttribute("aria-controls");
+        Array.prototype.slice.call(document.querySelectorAll(".z-block")).forEach(function (b) {
+          b.hidden = b.id !== target;
+        });
+        const ot = document.getElementById("zOtherTitle");
+        if (ot) ot.textContent = tab.getAttribute("data-sound") || "";
       });
     });
   }

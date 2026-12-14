@@ -519,18 +519,37 @@ window.HW_GAMES = (function () {
       layout();
     });
 
+    if (window.__agSetMode) {
+      // переключатель режимов АГ живёт во встроенном скрипте homework.html; здесь только перекомпоновка Соника
+      document.getElementById("agModeGame") && document.getElementById("agModeGame").addEventListener("click", function () { setTimeout(layout, 0); });
+    } else {
     const modeGameBtn = document.getElementById("agModeGame");
     const modeListBtn = document.getElementById("agModeList");
+    const modeVideoBtn = document.getElementById("agModeVideo");
     const agListView = document.getElementById("agList");
+    const agVideoView = document.getElementById("agVideo");
     if (modeGameBtn && modeListBtn && agListView) {
-      function setAgMode(showList) {
-        pile.hidden = showList;
-        agListView.hidden = !showList;
-        modeGameBtn.classList.toggle("is-on", !showList);
-        modeListBtn.classList.toggle("is-on", showList);
+      const agPanel = document.getElementById("hwPanel5");
+      const agTitle = agPanel && agPanel.querySelector(".hw-block__head h3");
+      const agNote = agPanel && agPanel.querySelector(".hw-note");
+      function setAgMode(mode) {
+        pile.hidden = mode !== "game";
+        agListView.hidden = mode !== "list";
+        if (agVideoView) agVideoView.hidden = mode !== "video";
+        modeGameBtn.classList.toggle("is-on", mode === "game");
+        modeListBtn.classList.toggle("is-on", mode === "list");
+        if (modeVideoBtn) modeVideoBtn.classList.toggle("is-on", mode === "video");
+        if (agTitle) agTitle.textContent = mode === "game" ? "Артикуляционная гимнастика — игра «Догони Соника» (перед зеркалом)" : mode === "list" ? "Артикуляционная гимнастика — список упражнений" : "Артикуляционная гимнастика — видео АГ с Настей";
+        if (agNote) agNote.innerHTML = mode === "video"
+          ? "<strong>Памятка для мамы:</strong> смотри видео и повторяй упражнение перед зеркалом вместе с Настей."
+          : mode === "list"
+          ? "<strong>Памятка для мамы:</strong> все упражнения — перед зеркалом, темп медленный. Таймер и отметка «Выполнено» — на каждой карточке."
+          : "<strong>Памятка для мамы:</strong> все упражнения — перед зеркалом, темп медленный. Нажми «Запуск»: Соник спрячется под карточками, а ты догоняй его, выполняя карточку за карточкой.";
       }
-      modeGameBtn.addEventListener("click", function () { setAgMode(false); layout(); });
-      modeListBtn.addEventListener("click", function () { setAgMode(true); });
+      modeGameBtn.addEventListener("click", function () { setAgMode("game"); layout(); });
+      modeListBtn.addEventListener("click", function () { setAgMode("list"); });
+      if (modeVideoBtn) modeVideoBtn.addEventListener("click", function () { setAgMode("video"); });
+    }
     }
 
     window.addEventListener("resize", function () { if (queue.length) layout(); });
@@ -890,8 +909,8 @@ window.HW_GAMES = (function () {
       var x, y;
       if (g.flyT > 0) {
         var e = g.flyT < 0.5 ? 2 * g.flyT * g.flyT : 1 - Math.pow(-2 * g.flyT + 2, 2) / 2;
-        x = g.lx + (815 - g.lx) * e;
-        y = g.ly + (45 - g.ly) * e;
+        x = g.lx + (826 - g.lx) * e;
+        y = g.ly + (-10 - g.ly) * e;
       } else {
         var t = g.progress / GOAL;
         x = 150 + 600 * t;
@@ -909,6 +928,8 @@ window.HW_GAMES = (function () {
 
     function pgRender(g) {
       if (g.cfg.sound === "hiss") pgRenderPump(g); else pgRenderMosq(g);
+      if (!g.ringFg) g.ringFg = g.el.querySelector(".pg-ring__fg");
+      if (g.ringFg) g.ringFg.setAttribute("stroke-dashoffset", (327 * (1 - Math.min(1, g.progress / GOAL))).toFixed(1));
     }
 
     function pgSparks(g) {
@@ -1045,17 +1066,19 @@ window.HW_GAMES = (function () {
     };
   })();
   /* ---------------- Чек-листы занятий (Урок 9 [С], Урок 4 [З]) ---------------- */
-  function makeLessonCtl(root, storagePrefix) {
-    var TASKS = root.querySelectorAll(".l8-task").length;
-    var rows = Array.prototype.slice.call(root.querySelectorAll(".l8-task"));
+  function makeLessonCtl(root, prefixOf) {
     var countEl = root.querySelector(".l8__count");
     var state = {};
+    var manual = {};
     var code = "";
+    var lesson = "";
 
-    function key() { return tKey(storagePrefix + code); }
+    function prefixOfKey() { return typeof prefixOf === "function" ? prefixOf(lesson) : prefixOf; }
+    function key() { return tKey(prefixOfKey() + code); }
 
     function load() {
       state = {};
+      manual = {};
       if (code) { try { state = JSON.parse(localStorage.getItem(key()) || "{}"); } catch (e) {} }
       if (!state || typeof state !== "object" || Array.isArray(state)) state = {};
       render();
@@ -1067,6 +1090,7 @@ window.HW_GAMES = (function () {
     }
 
     function render() {
+      var rows = Array.prototype.slice.call(root.querySelectorAll(".l8-task"));
       var ok = 0;
       rows.forEach(function (row) {
         var v = state[row.getAttribute("data-l8")];
@@ -1083,33 +1107,395 @@ window.HW_GAMES = (function () {
           else if (v === "try") { st.textContent = "Тренируемся"; st.classList.add("is-shown", "l8-mark__state--try"); }
         }
       });
-      if (countEl) countEl.textContent = "Удалось: " + ok + " из " + TASKS;
+      if (countEl) countEl.textContent = "Удалось: " + ok + " из " + rows.length;
     }
 
-    rows.forEach(function (row) {
-      Array.prototype.slice.call(row.querySelectorAll(".l8-mark__btn")).forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var n = row.getAttribute("data-l8");
-          var v = btn.getAttribute("data-val");
-          if (state[n] === v) delete state[n]; else state[n] = v;
-          save();
-          render();
-        });
-      });
+    root.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest(".l8-mark__btn") : null;
+      if (!btn || !root.contains(btn)) return;
+      var row = btn.closest(".l8-task");
+      if (!row) return;
+      var n = row.getAttribute("data-l8");
+      var v = btn.getAttribute("data-val");
+      manual[n] = true;
+      if (state[n] === v) delete state[n]; else state[n] = v;
+      save();
+      render();
     });
 
     return {
       onOpen: function (c) { code = c || ""; load(); },
-      onClose: function () { code = ""; state = {}; render(); }
+      onClose: function () { code = ""; state = {}; manual = {}; render(); },
+      setLesson: function (n) { lesson = n || ""; load(); },
+      setAuto: function (n, v) {
+        if (manual[n]) return;
+        if (v === "ok" || v === "try") state[n] = v; else delete state[n];
+        save();
+        render();
+      }
     };
   }
+  window.ZVUKI_AUTHORS = {
+    "*": [{ cls: "l8-tab--zhur", name: "Журавлёва-Норкина", mono: "ЖН" }]
+  };
+  window.florkoMakeStepNav = makeStepNav;
+  /* ---------- Пошаговая подсветка: курсор, авто-зелёный, ←/→ красный ---------- */
+  function makeStepNav(root, ctlGetter) {
+    if (!root) return { rebuild: function () {} };
+    var parts = [], st = [], wasRed = [], cur = 0, groups = [], positioned = false;
+    function visible() { return root.isConnected && root.offsetParent !== null; }
+    function wrapWords(col, stack) {
+      var b = col.querySelector("b");
+      var nodes = Array.prototype.slice.call(col.childNodes);
+      col.innerHTML = "";
+      if (b) col.appendChild(b);
+      nodes.forEach(function (n) {
+        if (n.nodeName === "BR") { if (!stack) col.appendChild(document.createElement("br")); return; }
+        if (n.nodeType === 3) {
+          var wds = n.textContent.split("·").map(function (w) { return w.trim(); }).filter(Boolean);
+          wds.forEach(function (w, i) {
+            var s = document.createElement("span");
+            s.className = "p"; s.textContent = w;
+            col.appendChild(s);
+            if (!stack && i < wds.length - 1) col.appendChild(document.createTextNode(" · "));
+          });
+        } else { if (n.nodeName === "U") n.classList.add("p"); col.appendChild(n); }
+      });
+    }
+    function txtLen(n) { return (n.textContent || "").replace(/[\s\u00a0]+/g, "").length; }
+    function orderParts(t) {
+      var conts = t.querySelectorAll(".l8-grid, .l8-cols--3, .l8-cols--4");
+      var res = [];
+      Array.prototype.forEach.call(conts, function (cont) {
+        var isCols4 = /cols--4/.test(cont.className);
+        var cells = Array.prototype.slice.call(cont.children);
+        cells.forEach(function (c) {
+          if (!txtLen(c)) { c.style.pointerEvents = "none"; return; }
+          var prior = c.querySelectorAll(".p");
+          if (prior.length) return;
+          if (c.textContent.indexOf("·") >= 0 && !c.querySelector(".p")) wrapWords(c, true);
+          else if (c.innerHTML.indexOf("<br") >= 0) lineParts(c);
+          else c.classList.add("p");
+        });
+        var cols = [], out = [];
+        cells.forEach(function (c) {
+          var l = Math.round(c.getBoundingClientRect().left), found = -1;
+          cols.forEach(function (cc, q) { if (Math.abs(cc.l - l) < 40) found = q; });
+          if (found < 0) { cols.push({ l: l, items: [] }); found = cols.length - 1; }
+          cols[found].items.push(c);
+        });
+        cols.sort(function (a, b) { return a.l - b.l; });
+        cols.forEach(function (col) {
+          col.items.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+          col.items.forEach(function (c) {
+            var own = Array.prototype.slice.call(c.querySelectorAll(".p"));
+            if (own.length) {
+              own.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+              own.forEach(function (p) { out.push(p); });
+            } else if (c.classList.contains("p")) out.push(c);
+          });
+        });
+        Array.prototype.forEach.call(out, function (p) { res.push(p); });
+      });
+      return res;
+    }
+    function lineParts(el) {
+      var html = el.innerHTML.split(/<br\s*\/?>/i);
+      el.innerHTML = "";
+      html.forEach(function (h) {
+        if (!h.replace(/&nbsp;/gi, "").trim()) {
+          var g = document.createElement("span");
+          g.style.display = "block"; g.innerHTML = "&nbsp;";
+          el.appendChild(g);
+          return;
+        }
+        var s = document.createElement("span");
+        s.className = "p"; s.style.display = "block"; s.innerHTML = h;
+        el.appendChild(s);
+      });
+    }
+    function colOrder(els) {
+      var cols = [], out = [];
+      els.forEach(function (c) {
+        var l = Math.round(c.getBoundingClientRect().left), found = -1;
+        cols.forEach(function (cc, q) { if (Math.abs(cc.l - l) < 40) found = q; });
+        if (found < 0) { cols.push({ l: l, items: [] }); found = cols.length - 1; }
+        cols[found].items.push(c);
+      });
+      cols.sort(function (a, b) { return a.l - b.l; });
+      cols.forEach(function (col) {
+        col.items.sort(function (a, b) { return a.getBoundingClientRect().top - b.getBoundingClientRect().top; });
+        col.items.forEach(function (c) { out.push(c); });
+      });
+      return out;
+    }
+    function orderFallback(t) {
+      var sp = t.querySelector(".l8-speech");
+      if (!sp) return [];
+      if (sp.querySelector("figure[data-c], .l8-chip[data-c], .zpop[data-c]")) return [];
+      var res = [];
+      Array.prototype.slice.call(sp.children).forEach(function (ch) {
+        var i;
+        if (ch.classList.contains("l8-pics")) {
+          Array.prototype.slice.call(ch.querySelectorAll("figure")).forEach(function (fg) {
+            if (fg.hasAttribute("data-c")) return;
+            fg.classList.add("p");
+            res.push(fg);
+          });
+        } else if (ch.classList.contains("l8-poem")) {
+          if (!ch.classList.contains("tig-hint")) {
+            var eps = Array.prototype.slice.call(ch.querySelectorAll(".p"));
+            if (!eps.length) { lineParts(ch); eps = Array.prototype.slice.call(ch.querySelectorAll(".p")); }
+            for (i = 0; i < eps.length; i++) res.push(eps[i]);
+          }
+        } else if (ch.classList.contains("l8-wordline")) {
+          var wps = Array.prototype.slice.call(ch.querySelectorAll(".p"));
+          if (!wps.length) { wrapWords(ch); wps = Array.prototype.slice.call(ch.querySelectorAll(".p")); }
+          for (i = 0; i < wps.length; i++) res.push(wps[i]);
+        } else if (ch.classList.contains("l8-cols")) {
+          colOrder(Array.prototype.slice.call(ch.children)).forEach(function (cell) {
+            if (!txtLen(cell)) return;
+            var sps;
+            sps = Array.prototype.slice.call(cell.querySelectorAll(".p"));
+            if (sps.length) { for (var q0 = 0; q0 < sps.length; q0++) res.push(sps[q0]); return; }
+            if (cell.innerHTML.indexOf("<br") >= 0) {
+              lineParts(cell);
+            } else if (cell.textContent.indexOf("·") >= 0) {
+              wrapWords(cell);
+            } else {
+              cell.classList.add("p");
+              res.push(cell);
+              return;
+            }
+            sps = Array.prototype.slice.call(cell.querySelectorAll(".p"));
+            for (var j = 0; j < sps.length; j++) res.push(sps[j]);
+          });
+        } else if (ch.tagName === "P" && ch.textContent.trim()) {
+          if (ch.innerHTML.indexOf("<br") >= 0) {
+            lineParts(ch);
+            var pps = Array.prototype.slice.call(ch.querySelectorAll(".p"));
+            for (var k0 = 0; k0 < pps.length; k0++) res.push(pps[k0]);
+          } else {
+            ch.classList.add("p");
+            res.push(ch);
+          }
+        }
+      });
+      return res;
+    }
+    function paint() {
+      parts.forEach(function (p, i) {
+        p.classList.toggle("is-ok", st[i] === 1);
+        p.classList.toggle("is-bad", st[i] === 2);
+        p.classList.toggle("cur", i === cur);
+      });
+      groups.forEach(function (g) {
+        var done = 0, bad = 0;
+        g.idx.forEach(function (gi) { if (st[gi] === 1) done++; else if (st[gi] === 2) { done++; bad++; } });
+        if (g.cnt) g.cnt.textContent = done + " из " + g.idx.length + (bad ? " · " + bad : "");
+        var v = done === g.idx.length ? (bad ? "try" : "ok") : null;
+        if (!g.inited) { g.inited = true; if (v === null) return; }
+        if (g.auto !== v) {
+          g.auto = v;
+          var cc1 = ctlGetter();
+          if (cc1 && cc1.setAuto) cc1.setAuto(g.n, v);
+        }
+      });
+    }
+    function leave(i) { if (st[i] === 0) { st[i] = 1; wasRed[i] = false; } }
+    function focus(i) { leave(cur); cur = Math.max(0, Math.min(parts.length - 1, i)); paint(); }
+    function markCur(d) {
+      st[cur] = (st[cur] + (d > 0 ? 1 : 2)) % 3;
+      paint();
+    }
+    function rebuild() {
+      parts = []; st = []; wasRed = []; groups = []; cur = 0;
+      positioned = root.isConnected && root.offsetParent !== null;
+      var oldh = root.querySelector(".l8-lesshint"); if (oldh) oldh.parentNode.removeChild(oldh);
+      Array.prototype.slice.call(root.querySelectorAll(".l8-task")).forEach(function (t) {
+        var oldc = t.querySelector(".l8-stepcnt"); if (oldc) oldc.parentNode.removeChild(oldc);
+        var oldr = t.querySelector(".l8-stepreset"); if (oldr) oldr.parentNode.removeChild(oldr);
+        var g = orderParts(t);
+        if (!g.length) g = orderFallback(t);
+        var chk = Array.prototype.slice.call(t.querySelectorAll("figure[data-c], .l8-chip[data-c], .zpop[data-c]"));
+        if (!g.length && !chk.length) return;
+        if (g.length) {
+          var start = parts.length;
+          g.forEach(function (p) { parts.push(p); });
+          var idx = [];
+          for (var i = start; i < parts.length; i++) idx.push(i);
+          var head = t.querySelector(".l8-task__head");
+          var cnt = null, rb = null;
+          if (head) {
+            cnt = document.createElement("span"); cnt.className = "l8-stepcnt";
+            rb = document.createElement("button"); rb.type = "button"; rb.className = "l8-stepreset"; rb.textContent = "Заново";
+            head.appendChild(cnt); head.appendChild(rb);
+            rb.addEventListener("click", function () {
+              idx.forEach(function (gi) { st[gi] = 0; wasRed[gi] = false; });
+              if (idx.indexOf(cur) !== -1) cur = idx[0];
+              paint();
+            });
+          }
+          groups.push({ idx: idx, cnt: cnt, n: t.getAttribute("data-l8"), auto: null, inited: false });
+        }
+        if (chk.length) {
+          var chead = t.querySelector(".l8-task__head");
+          var ccnt = null, crb = null, chkAuto = null, chkInited = false;
+          var cn = t.getAttribute("data-l8");
+          function updChk() {
+            var ok = 0, bad = 0;
+            chk.forEach(function (f) { if (f.classList.contains("is-ok")) ok++; else if (f.classList.contains("is-bad")) bad++; });
+            if (ccnt) ccnt.textContent = (ok + bad) + " из " + chk.length + (bad ? " · " + bad : "");
+            var v = ok + bad === chk.length ? (bad ? "try" : "ok") : null;
+            if (!chkInited) { chkInited = true; if (v === null) return; }
+            if (chkAuto !== v) {
+              chkAuto = v;
+              var cc2 = ctlGetter();
+              if (cc2 && cc2.setAuto) cc2.setAuto(cn, v);
+            }
+          }
+          if (chead) {
+            ccnt = document.createElement("span"); ccnt.className = "l8-stepcnt";
+            crb = document.createElement("button"); crb.type = "button"; crb.className = "l8-stepreset"; crb.textContent = "Заново";
+            chead.appendChild(ccnt); chead.appendChild(crb);
+            crb.addEventListener("click", function () {
+              chk.forEach(function (f) { f.classList.remove("is-ok", "is-bad"); });
+              updChk();
+            });
+          }
+          chk.forEach(function (f) {
+            f.classList.add("is-check");
+            function judge() {
+              var good = f.getAttribute("data-c") === "1";
+              f.classList.toggle("is-ok", good);
+              f.classList.toggle("is-bad", !good);
+              updChk();
+            }
+            f.addEventListener("click", judge);
+          });
+          updChk();
+        }
+      });
+      st = parts.map(function () { return 0; });
+      wasRed = parts.map(function () { return false; });
+      paint();
+    }
+    root.addEventListener("click", function (e) {
+      var p = e.target && e.target.closest ? e.target.closest(".p") : null;
+      if (!p || !root.contains(p)) return;
+      if (!positioned) rebuild();
+      var i = parts.indexOf(p);
+      if (i < 0) return;
+      if (i === cur) { if (st[i] === 0) { st[i] = 1; wasRed[i] = false; } paint(); }
+      else focus(i);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!parts.length || !visible()) return;
+      if (!positioned) { rebuild(); if (!parts.length) return; }
+      var k = e.key;
+      if (k === "ArrowDown") { e.preventDefault(); focus(cur + 1); }
+      else if (k === "ArrowUp") { e.preventDefault(); focus(cur - 1); }
+      else if (k === "ArrowLeft" || k === "ArrowRight") { e.preventDefault(); markCur(k === "ArrowRight" ? 1 : -1); }
+    });
+    return { rebuild: rebuild };
+  }
+  var stepNav = makeStepNav(document.getElementById("lesson9C"), function () { return lesson9CCtl; });
   var lesson9CCtl = (function () {
     var root = document.getElementById("lesson9C");
-    return root ? makeLessonCtl(root, "florko_hw_lesson9_") : null;
+    if (!root) return null;
+    var ctl = makeLessonCtl(root, function (n) {
+      return n && n !== "9" ? "florko_hw_lessonC" + n + "_" : "florko_hw_lesson9_";
+    });
+    var sel = document.getElementById("zLessonC");
+    var list = root.querySelector(".l8-tasks");
+    var ORIG = list ? list.innerHTML : "";
+    function authors(n) {
+      var box = document.getElementById("l8Authors");
+      if (!box) return;
+      var a = window.ZVUKI_AUTHORS && (window.ZVUKI_AUTHORS[n] || window.ZVUKI_AUTHORS["*"]);
+      if (!a) { box.innerHTML = ""; return; }
+      box.innerHTML = a.map(function (au, i) {
+        return '<span class="l8-tab ' + au.cls + '" style="top:' + (i * 60) + 'px"><span>' + au.name + '</span></span>';
+      }).join("");
+    }
+    function show(n) {
+      if (!list) return;
+      if (sel) sel.value = n;
+      if (n === "9") list.innerHTML = ORIG;
+      else {
+        var d = window.ZVUKI_C && window.ZVUKI_C[n];
+        list.innerHTML = d ? d : '<p class="l8-pending">Материал занятия ' + n + ' готовится по пособию для звука [С]. Пока доступно Занятие 9.</p>';
+      }
+      authors(n);
+      ctl.setLesson(n);
+      stepNav.rebuild();
+      try { sessionStorage.setItem("florko_zlesson_c", n); } catch (e) {}
+    }
+    if (sel) {
+      for (var n = 1; n <= 16; n++) {
+        var o = document.createElement("option");
+        o.value = String(n);
+        o.textContent = String(n);
+        sel.appendChild(o);
+      }
+      var saved = "";
+      try { saved = sessionStorage.getItem("florko_zlesson_c") || ""; } catch (e) {}
+      if (/^([1-9]|1[0-6])$/.test(saved) && saved !== "9") { sel.value = saved; show(saved); }
+      sel.addEventListener("change", function () { show(sel.value); });
+    }
+    authors(sel ? sel.value : "9");
+    stepNav.rebuild();
+    ctl.show = show;
+    window.__reRenderLessonC = function () {
+      var s = "1";
+      try { s = sessionStorage.getItem("florko_zlesson_c") || "1"; } catch (e) {}
+      if (!/^([1-9]|1[0-6])$/.test(s)) s = "1";
+      show(s);
+    };
+    return ctl;
   })();
   var lesson4ZCtl = (function () {
     var root = document.getElementById("lesson4Z");
     return root ? makeLessonCtl(root, "florko_hw_lesson4z_") : null;
+  })();
+  var lessonRCtl = (function () {
+    var root = document.getElementById("lesson1R");
+    if (!root) return null;
+    var ctl = makeLessonCtl(root, function (n) { return "florko_hw_lessonR" + n + "_"; });
+    var nav = makeStepNav(root, function () { return lessonRCtl; });
+    var sel = document.getElementById("zLessonR");
+    var list = root.querySelector(".l8-tasks");
+    function show(n) {
+      if (!list) return;
+      if (sel) sel.value = n;
+      var d = window.ZVUKI_R && window.ZVUKI_R[n];
+      list.innerHTML = d ? d : '<p class="l8-pending">Материал занятия ' + n + ' готовится по пособию для звука [Р].</p>';
+      ctl.setLesson(n);
+      nav.rebuild();
+      try { sessionStorage.setItem("florko_zlesson_r", n); } catch (e) {}
+    }
+    if (sel) {
+      for (var n = 1; n <= 16; n++) {
+        var o = document.createElement("option");
+        o.value = String(n);
+        o.textContent = String(n);
+        sel.appendChild(o);
+      }
+      var saved = "";
+      try { saved = sessionStorage.getItem("florko_zlesson_r") || ""; } catch (e) {}
+      if (!/^([1-9]|1[0-6])$/.test(saved)) saved = "1";
+      sel.value = saved;
+      show(saved);
+      sel.addEventListener("change", function () { show(sel.value); });
+    }
+    ctl.show = show;
+    window.__reRenderLessonR = function () {
+      var s = "1";
+      try { s = sessionStorage.getItem("florko_zlesson_r") || "1"; } catch (e) {}
+      if (!/^([1-9]|1[0-6])$/.test(s)) s = "1";
+      show(s);
+    };
+    return ctl;
   })();
   /* ---------------- «Слухоречевая память» — общий движок (Амир и Семён) ---------------- */
   window.HW_MEM = (function () {
@@ -1518,25 +1904,27 @@ window.HW_GAMES = (function () {
     });
     var zTabBtns = document.querySelectorAll("[data-ztab]");
     if (zTabBtns.length) {
-      var zBlockC = document.getElementById("zBlockC");
-      var zBlockZ = document.getElementById("zBlockZ");
       function applyZ(k) {
         for (var q = 0; q < zTabBtns.length; q++) {
           var on = zTabBtns[q].getAttribute("data-ztab") === k;
           zTabBtns[q].classList.toggle("is-active", on);
           zTabBtns[q].setAttribute("aria-selected", on ? "true" : "false");
         }
-        if (zBlockC) zBlockC.hidden = k !== "c";
-        if (zBlockZ) zBlockZ.hidden = k !== "z";
+        var act = document.querySelector('[data-ztab="' + k + '"]');
+        var target = act ? act.getAttribute("aria-controls") : "";
+        var blocks = document.querySelectorAll(".z-block");
+        for (var b = 0; b < blocks.length; b++) blocks[b].hidden = blocks[b].id !== target;
+        var ot = document.getElementById("zOtherTitle");
+        if (ot) ot.textContent = act && act.getAttribute("data-sound") ? act.getAttribute("data-sound") : "";
       }
       Array.prototype.forEach.call(zTabBtns, function (t) {
         t.addEventListener("click", function () {
-          try { sessionStorage.setItem(Z_KEY, t.getAttribute("data-ztab") === "z" ? "z" : "c"); } catch (e) {}
+          try { sessionStorage.setItem(Z_KEY, t.getAttribute("data-ztab")); } catch (e) {}
         });
       });
       var savedK = "";
       try { savedK = sessionStorage.getItem(Z_KEY) || ""; } catch (e) {}
-      if (savedK === "c" || savedK === "z") applyZ(savedK);
+      if (savedK && document.querySelector('[data-ztab="' + savedK + '"]')) applyZ(savedK);
     }
   })();
   function memBest(code) {
@@ -1546,7 +1934,7 @@ window.HW_GAMES = (function () {
   }
 
   /* ---------------- API для js/homework.js ---------------- */
-  return {
+  var API = {
     memSummary: function (code) { return memBest(code); },
     onOpen: function (code) {
       starCode = code || "";
@@ -1554,6 +1942,7 @@ window.HW_GAMES = (function () {
       if (pgCtl) pgCtl.onOpen(code);
       if (lesson9CCtl) lesson9CCtl.onOpen(code);
       if (lesson4ZCtl) lesson4ZCtl.onOpen(code);
+      if (lessonRCtl) lessonRCtl.onOpen(code);
       if (window.FINGERS_HW) window.FINGERS_HW.onOpen(code);
     },
     onClose: function () {
@@ -1570,6 +1959,7 @@ window.HW_GAMES = (function () {
       if (pgCtl) pgCtl.onClose();
       if (lesson9CCtl) lesson9CCtl.onClose();
       if (lesson4ZCtl) lesson4ZCtl.onClose();
+      if (lessonRCtl) lessonRCtl.onClose();
     },
     zSummary: function (code) {
       var c = code || starCode;
@@ -1586,7 +1976,174 @@ window.HW_GAMES = (function () {
       }
       var a = counts("florko_hw_lesson9_");
       var b = counts("florko_hw_lesson4z_");
-      return { ok: a.ok + b.ok, try: a.try + b.try };
+      var ok = a.ok + b.ok, tr = a.try + b.try;
+      for (var n = 1; n <= 16; n++) {
+        if (n === 9) continue;
+        var c = counts("florko_hw_lessonC" + n + "_");
+        ok += c.ok; tr += c.try;
+      }
+      return { ok: ok, try: tr };
     }
   };
+  window.ZVUKI_C = window.ZVUKI_C || {};
+  (function () {
+    var L1 = [];
+    L1.push('<li class="l8-task" data-l8="1"><div class="l8-task__body"><div class="l8-task__head"><span class="l8-task__num">1</span><p class="l8-task__name">Повтори, прочитай слоги и цепочки слогов, отхлопывая по слогам.</p></div><div class="l8-speech"><div class="l8-grid"><div><b>са</b></div><div>са &mdash; со</div><div>са &mdash; су &mdash; сы</div><div><b>со</b></div><div>су &mdash; сы</div><div>со &mdash; сы &mdash; са</div><div><b>су</b></div><div>со &mdash; сы</div><div>су &mdash; са &mdash; со</div><div><b>сы</b></div><div>сы &mdash; су</div><div>сы &mdash; со &mdash; су</div></div></div></div><div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div></li>');
+    L1.push('<li class="l8-task" data-l8="2"><div class="l8-task__body"><div class="l8-task__head"><span class="l8-task__num">2</span><p class="l8-task__name">Повтори и прохлопай по слогам.</p></div><div class="l8-speech"><div class="l8-cols l8-cols--4"><div><b>са</b><br>сад &middot; санки &middot; сало<br>сабля &middot; салки<br>сахар &middot; сайра<br>сапог &middot; салют &middot; самолёт &middot; салфетка &middot; сандалии &middot; самокат &middot; сарафан</div><div><b>со</b><br>сок &middot; сом &middot; соль<br>сода &middot; сокол<br>соболь &middot; ссора<br>совет &middot; собака &middot; совок &middot; солома &middot; соловей &middot; солдат &middot; спорщик</div><div><b>су</b><br>суп &middot; сук &middot; суд<br>сумка &middot; сумма<br>сутки &middot; сурак<br>судак &middot; суббота &middot; сундук &middot; судья &middot; суматоха &middot; сугроб &middot; сухарь</div><div><b>сы</b><br>сын &middot; сыпь &middot; сытный<br>сыпать &middot; сыр<br>сырник &middot; сыворотка<br>сынок &middot; суметь &middot; сопеть &middot; соединить &middot; соблюдать &middot; согреть &middot; сыграть</div></div></div></div><div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div></li>');
+    L1.push('<li class="l8-task" data-l8="3"><div class="l8-task__body"><div class="l8-task__head"><span class="l8-task__num">3</span><p class="l8-task__name">Измени слово: один &mdash; много.</p></div><div class="l8-speech"><div class="l8-cols l8-cols--3"><div>судья &mdash; <b>судьи</b></div><div>сапог &mdash; <b>сапоги</b></div><div>сырник &mdash; <b>сырники</b></div><div>сабля &mdash; ...</div><div>самолёт &mdash; ...</div><div>сарай &mdash; ...</div><div>сокол &mdash; ...</div><div>собака &mdash; ...</div><div>сорока &mdash; ...</div><div>сок &mdash; ...</div><div>сова &mdash; ...</div><div>сувенир &mdash; ...</div><div>сумка &mdash; ...</div><div>сундук &mdash; ...</div><div>сырок &mdash; ...</div></div></div></div><div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div></li>');
+    L1.push('<li class="l8-task" data-l8="4"><div class="l8-task__body"><div class="l8-task__head"><span class="l8-task__num">4</span><p class="l8-task__name">&laquo;Назови ласково&raquo;. Измени слово по образцу.</p></div><div class="l8-speech"><div class="l8-cols"><div>сом &mdash; <b>сомик</b></div><div>сыр &mdash; <b>сырок</b></div><div>салат &mdash; ...</div><div>сын &mdash; ...</div><div>солдат &mdash; ...</div><div>сахар &mdash; ...</div><div>самокат &mdash; ...</div><div>сапог &mdash; ...</div><div>сугроб &mdash; ...</div><div>соломка &mdash; ...</div></div></div></div><div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div></li>');
+    L1.push('<li class="l8-task" data-l8="5"><div class="l8-task__body"><div class="l8-task__head"><span class="l8-task__num">5</span><p class="l8-task__name">Посчитай слова от 1 до 5.</p></div><div class="l8-speech"><p><b>Пример:</b> одна сабля, две сабли, три сабли, четыре сабли, пять сабель.</p><div class="l8-cols"><div>сабля &mdash; ...<br>сумка &mdash; ...<br>соболь &mdash; ...</div><div>самолёт &mdash; ...<br>сова &mdash; ...<br>сундук &mdash; ...</div></div></div></div><div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div></li>');
+    L1.push('<li class="l8-task" data-l8="6"><div class="l8-task__body"><div class="l8-task__head"><span class="l8-task__num">6</span><p class="l8-task__name">Прочитай, повтори предложения.</p></div><div class="l8-speech"><div class="l8-cols"><div>Соня пьёт сок.<br>Соня видела сокола.<br>Соня сыплет соль.<br>Соня сытая.<br>У Сони маленькая сумка.<br>У тёти Сони сын Саня.<br>Соня варит сардельки.<br>Соня не спит на полу.<br>Соня купила сахар и сыр.</div><div>Саня поймал сома.<br>У сына новые сандалии.<br>Мама советует купить санки.<br>Сане надо соединить линии.<br>У Сони новый самокат.<br>Собака лает на соловья.<br>Садовник отрубил сухой сук.<br>Сор собирают совком.<br>Судак и сом &mdash; это рыбы.</div></div></div></div><div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div></li>');
+    L1.push('<li class="l8-task" data-l8="7"><div class="l8-task__body"><div class="l8-task__head"><span class="l8-task__num">7</span><p class="l8-task__name">Замени первый звук в слове на звук [с]. Какое новое слово получилось? Напиши его.</p></div><div class="l8-speech"><div class="l8-cols l8-cols--3"><div>дам &mdash; <b>сам</b></div><div>мода &mdash; ...</div><div>палки &mdash; ...</div><div>бок &mdash; ...</div><div>бор &mdash; ...</div><div>Тоня &mdash; ...</div><div>дом &mdash; ...</div><div>ноль &mdash; ...</div><div>мытый &mdash; ...</div><div>кон &mdash; ...</div><div>мало &mdash; ...</div><div>торт &mdash; ...</div><div>лук &mdash; ...</div><div>ранки &mdash; ...</div><div>халат &mdash; ...</div><div>морковка &mdash; ...</div></div></div></div><div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div></li>');
+    L1.push('<li class="l8-task" data-l8="8"><div class="l8-task__body"><div class="l8-task__head"><span class="l8-task__num">8</span><p class="l8-task__name">Измени предложения по образцу.</p></div><div class="l8-speech"><p><b>Я пью сок.</b> Он пьёт сок. Она пьёт сок. Мы пьём сок. Вы пьёте сок. Они пьют сок.</p><p><b>Я еду на санках.</b> &mdash; Он... Она... Мы... Вы... Они...</p><p>Я надену сапоги. &mdash; ...</p><p>Я сыплю соль. &mdash; ...</p><p>Я кладу салфетку на сундук. &mdash; ...</p><p>Я соберу сор на совок. &mdash; ...</p><p>Я надену свитер. &mdash; ...</p></div></div><div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div></li>');
+    L1.push('<li class="l8-task" data-l8="9"><div class="l8-task__body"><div class="l8-task__head"><span class="l8-task__num">9</span><p class="l8-task__name">Выучи стихотворение.</p></div><div class="l8-speech"><p><b>Сам</b></p><p class="l8-poem">Варит сам самовар,<br>Катит сам самокат,<br>Ходит сам самоход,<br>Сам летает самолёт.</p></div></div><div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div></li>');
+    L1.push('<li class="l8-task" data-l8="10"><div class="l8-task__body"><div class="l8-task__head"><span class="l8-task__num">10</span><p class="l8-task__name">Доскажи слово в рифму.</p></div><div class="l8-speech"><p class="l8-poem">Лезет Ванечка на дуб &mdash;<br>Есть не хочет рыбный ...</p><p class="l8-poem">После бани Витя мытый,<br>После завтрака он ...</p><p class="l8-poem">Катя в лес одна пойдёт<br>И цветочек там ...</p><p class="l8-poem">Шли солдаты на базар &mdash;<br>Что купили? &mdash; ...!</p><p class="l8-poem">Кто не спит, тот выйдет вон.<br>Кто уснул, увидит ...</p><p class="l8-poem">Если в сыре много дыр,<br>Значит, вкусным будет ...</p><p class="l8-poem">Зоркие глаза, круглая голова,<br>Ночью не спит и летает ...</p><p class="l8-wordline"><b>Слова:</b> суп &middot; сытый &middot; самовар &middot; сон &middot; сыр &middot; сова</p></div></div><div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div></li>');
+    L1.push('<li class="l8-task" data-l8="11"><div class="l8-task__body"><div class="l8-task__head"><span class="l8-task__num">11</span><p class="l8-task__name">Что изображено на картинках? Найди и назови зверей, рыбу, птиц. Какая картинка здесь лишняя? Почему?</p></div><div class="l8-speech" style="display:block"><div class="l8-pics l1-pics"><figure><img src="assets/homework/l1/l1-sudak.png" alt="судак" loading="lazy"><figcaption>судак</figcaption></figure><figure><img src="assets/homework/l1/l1-sokol.png" alt="сокол" loading="lazy"><figcaption>сокол</figcaption></figure><figure><img src="assets/homework/l1/l1-sobol.png" alt="соболь" loading="lazy"><figcaption>соболь</figcaption></figure><figure><img src="assets/homework/l1/l1-sobaka.png" alt="собака" loading="lazy"><figcaption>собака</figcaption></figure><figure><img src="assets/homework/l1/l1-sova.png" alt="сова" loading="lazy"><figcaption>сова</figcaption></figure><figure><img src="assets/homework/l1/l1-sanki.png" alt="санки" loading="lazy"><figcaption>санки</figcaption></figure><figure><img src="assets/homework/l1/l1-soroka.png" alt="сорока" loading="lazy"><figcaption>сорока</figcaption></figure><figure><img src="assets/homework/l1/l1-solovey.png" alt="соловей" loading="lazy"><figcaption>соловей</figcaption></figure><figure><img src="assets/homework/l1/l1-surok.png" alt="сурок" loading="lazy"><figcaption>сурок</figcaption></figure></div><p class="l8-wordline"><b>Слова для ответа:</b> рыба &middot; птицы &middot; звери &middot; лишние &mdash; санки (это не живое существо).</p></div></div><div class="l8-mark"><span class="l8-mark__state"></span><button type="button" class="l8-mark__btn l8-mark__btn--ok" data-val="ok">Удалось!</button><button type="button" class="l8-mark__btn l8-mark__btn--try" data-val="try">Тренируемся</button></div></li>');
+    window.ZVUKI_C["1"] = L1.join("");
+  })();
+  (function () {
+    var VALDESC = null;
+    try { VALDESC = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value"); } catch (e) {}
+    function availFor(kind, v) {
+      if (kind === "C") return v === "9" || !!(window.ZVUKI_C && window.ZVUKI_C[v]);
+      if (kind === "R") return !!(window.ZVUKI_R && window.ZVUKI_R[v]);
+      return true;
+    }
+    function enhance(sel, kind) {
+      if (!sel || sel.__zsel) return;
+      sel.__zsel = true;
+      var wrap = document.createElement("span");
+      wrap.className = "zsel";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "zsel__btn";
+      btn.setAttribute("aria-haspopup", "listbox");
+      btn.setAttribute("aria-expanded", "false");
+      var list = document.createElement("span");
+      list.className = "zsel__opts"; list.id = "zOpts" + kind;
+      list.setAttribute("role", "listbox");
+      list.hidden = true;
+      if (sel.parentNode) sel.parentNode.insertBefore(wrap, sel);
+      wrap.appendChild(btn);
+      wrap.appendChild(list);
+      wrap.appendChild(sel);
+      sel.classList.add("zsel__native");
+       function paint() {
+        var v = sel.value, html = "";
+        for (var i = 0; i < sel.options.length; i++) {
+          var o = sel.options[i];
+          var ready = availFor(kind, o.value);
+          html += '<button type="button" class="zsel__opt' + (o.value === v ? " is-on" : "") + (ready ? "" : " is-soon") + '" data-v="' + o.value + '" role="option" aria-selected="' + (o.value === v ? "true" : "false") + '">'
+            + '<span class="zsel__optname">Занятие ' + o.textContent + "</span>"
+            + '<span class="zsel__optstate">' + (ready ? "готово" : "скоро") + "</span>"
+            + "</button>";
+        }
+        list.innerHTML = html;
+        btn.textContent = "";
+        var b = document.createElement("b");
+        b.textContent = v;
+        var c = document.createElement("i");
+        c.className = "zsel__caret";
+        btn.appendChild(b);
+        btn.appendChild(c);
+      }
+      function close() {
+        list.hidden = true;
+        wrap.classList.remove("is-open");
+        btn.setAttribute("aria-expanded", "false");
+        try { sessionStorage.removeItem("florko_zselopen_" + kind); } catch (e) {}
+      }
+      var titleEl = (sel.closest && sel.closest(".l8__title")) || btn;
+      if (titleEl.classList) titleEl.classList.add("zsel__trigger");
+      function place() {}
+      function toggle() {
+        if (list.hidden) {
+          paint();
+          list.hidden = false;
+          place();
+          wrap.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+          try { sessionStorage.setItem("florko_zselopen_" + kind, "1"); } catch (e) {}
+        } else close();
+      }
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        toggle();
+      });
+      titleEl.addEventListener("click", function (e) {
+        if (list.contains(e.target)) return;
+        if (e.target.closest && e.target.closest(".zsel__btn")) return;
+        toggle();
+      });
+      window.addEventListener("resize", function () { if (!list.hidden) place(); });
+      window.addEventListener("scroll", function () { if (!list.hidden) place(); }, { passive: true });
+      list.addEventListener("click", function (e) {
+        var o = e.target && e.target.closest ? e.target.closest(".zsel__opt") : null;
+        if (!o) return;
+        var v = o.getAttribute("data-v");
+        close();
+        if (sel.value === v) { paint(); return; }
+        sel.value = v;
+        if (sel.dispatchEvent) sel.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+      function outside(e) {
+        if (!list.hidden && !titleEl.contains(e.target)) close();
+      }
+      document.addEventListener("pointerdown", outside, true);
+      document.addEventListener("click", outside, true);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !list.hidden) close();
+      });
+      if (VALDESC && VALDESC.get && VALDESC.set) {
+        Object.defineProperty(sel, "value", {
+          get: function () { return VALDESC.get.call(this); },
+          set: function (x) { VALDESC.set.call(this, x); paint(); }
+        });
+      }
+       paint();
+    }
+    (function () {
+    var rail = document.querySelector(".z-rail");
+    var p6 = document.getElementById("hwPanel6");
+    if (!rail || !p6) return;
+    function railSync() {
+      if (p6.hidden) { rail.style.visibility = "hidden"; return; }
+      var pr = p6.getBoundingClientRect();
+      if (pr.width === 0) { rail.style.visibility = "hidden"; return; }
+      rail.style.visibility = "";
+      rail.style.position = "fixed";
+      rail.style.zIndex = "6";
+      rail.style.left = Math.round(pr.right - 196) + "px";
+      rail.style.top = Math.max(Math.round(pr.top), -2) + "px";
+    }
+    window.addEventListener("scroll", railSync, { passive: true });
+    window.addEventListener("resize", railSync);
+    if (window.MutationObserver) { new MutationObserver(railSync).observe(p6, { attributes: true, attributeFilter: ["hidden"] }); }
+    railSync();
+  })();
+  enhance(document.getElementById("zLessonC"), "C");
+    enhance(document.getElementById("zLessonR"), "R");
+    function zsync(k) {
+      var blk = document.getElementById("zBlock" + k);
+      var lst = document.getElementById("zOpts" + k);
+      var pnl = document.getElementById("hwPanel6");
+      if (blk && lst) { if (blk.hidden || (pnl && pnl.hidden)) lst.hidden = true; }
+    }
+    ["C", "R"].forEach(function (k) {
+      var blk = document.getElementById("zBlock" + k);
+      if (blk && window.MutationObserver) { new MutationObserver(function () { zsync(k); }).observe(blk, { attributes: true, attributeFilter: ["hidden"] }); }
+      zsync(k);
+    });
+    var p6el = document.getElementById("hwPanel6");
+    if (p6el && window.MutationObserver) { new MutationObserver(function () { zsync("C"); zsync("R"); }).observe(p6el, { attributes: true, attributeFilter: ["hidden"] }); }
+    zsync("C"); zsync("R");
+  })();
+  if (lesson9CCtl && lesson9CCtl.show) {
+    try {
+      var savedL = sessionStorage.getItem("florko_zlesson_c") || "";
+      if (!savedL) savedL = "1";
+      if (window.ZVUKI_C[savedL]) lesson9CCtl.show(savedL);
+    } catch (e) {}
+  }
+  return API;
 })();
