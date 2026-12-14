@@ -13,15 +13,31 @@
     { ns: "start", codes: ["ЗАПУСК РЕЧИ", "ЗАПУСК", "ЗАПУСКРЕЧИ"], title: "Дневник запуска речи", sub: "Персональная программа домашних игр" },
     { ns: "andrew", codes: ["ЭНДРЮ САБЕР", "ЭНДРЮ"], title: "Дневник Эндрю", sub: "Персональная программа домашних игр для Эндрю", games: ["wind", "hide"] },
     { ns: "sasha", codes: ["АЗОВ САША", "САША"], title: "Дневник Саши", sub: "Персональная программа домашних игр для Саши", games: ["wind", "hide"] },
-    { ns: "molchun", codes: ["МОЛЧУН"], title: "Каталог игр — неговорящие", sub: "Стенд всех игр стадии «неговорящие» — только для логопеда", games: ["wind", "buba", "hide"] }
+    { ns: "molchun", codes: ["МОЛЧУН"], title: "Каталог игр — неговорящие", sub: "Стенд всех игр стадии «неговорящие» — только для логопеда", games: ["wind", "buba", "hide", "dandelion", "tree"] }
   ];
-  // Гейт по хосту: на рабочем сайте (не file:// и не localhost) каталог «МОЛЧУН» недоступен (правило agents.md).
+  // Гейт по хосту: на боевом домене florko-logoped.ru каталог «МОЛЧУН» скрыт от обычного ученика (правило agents.md 14–15).
+  // Единое правило тайной комнаты логопеда: в режиме teacher (mode=teacher, admin=1 или код ELENA2026)
+  // все замки и заглушки снимаются — логопед видит на живом сайте все дневники, занятия и разделы любого ученика.
   var IS_PROD_SITE = !(location.protocol === "file:" || location.hostname === "" ||
     /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname));
-  if (IS_PROD_SITE) {
+  var TEACHER_UNLOCK = (function () {
+    var m = "", p = "", ad = "", ls = "";
+    try {
+      var q = new URLSearchParams(window.location.search);
+      m = q.get("mode") || "";
+      ad = q.get("admin") || "";
+      p = (q.get("pupil") || "").replace(/\s+/g, "").toUpperCase();
+    } catch (e) {}
+    try { ls = (window.localStorage.getItem("florko_pupil_code") || "").replace(/\s+/g, "").toUpperCase(); } catch (e) {}
+    return m === "teacher" || ad === "1" || p === "ELENA2026" || ls === "ELENA2026";
+  })();
+  // Гейт действует только для обычного ученика на боевом домене; в режиме логопеда замки снимаются.
+  var HIDDEN_ON_PROD = IS_PROD_SITE && !TEACHER_UNLOCK;
+  if (HIDDEN_ON_PROD) {
     for (var dx = DIARIES.length - 1; dx >= 0; dx--) if (DIARIES[dx].ns === "molchun") DIARIES.splice(dx, 1);
   }
-  window.FLORKO_PROD_HOST = IS_PROD_SITE;
+  window.FLORKO_TEACHER = TEACHER_UNLOCK;
+  window.FLORKO_PROD_HOST = HIDDEN_ON_PROD;
   window.ENDRYU_DIARIES = DIARIES;
   var diary = DIARIES[0];
   var DIARY_BY_CODE = {};
@@ -60,12 +76,14 @@
   var BREATH_GAMES = [
     { id: "wind", title: "Игра «Плавный ветерок»", hostId: "endryuP1Host" },
     { id: "buba", title: "Игра «Задуй гол Бубе»", hostId: "endryuBubaHost" },
-    { id: "hide", title: "Игра «Кто спрятался?»", hostId: "endryuHideHost" }
+    { id: "hide", title: "Игра «Кто спрятался?»", hostId: "endryuHideHost" },
+    { id: "dandelion", title: "Игра «Сдуй волшебный одуванчик»", hostId: "endryuDandHost" },
+    { id: "tree", title: "Игра «Наряди ёлку»", hostId: "endryuTreeHost" }
   ];
   function allowedGames() {
     var list = [];
     for (var gi = 0; gi < BREATH_GAMES.length; gi++) {
-      if (IS_PROD_SITE && BREATH_GAMES[gi].id === "buba") continue;
+      if (HIDDEN_ON_PROD && BREATH_GAMES[gi].id === "buba") continue;
       if (!diary.games || diary.games.indexOf(BREATH_GAMES[gi].id) >= 0) list.push(BREATH_GAMES[gi]);
     }
     return list;
@@ -701,8 +719,31 @@
       "#endryuRoot .hg-stage.is-full{--ref:min(84vw,82vh);position:fixed;inset:0;width:100vw;height:100vh;max-width:none;aspect-ratio:auto;border-radius:0;z-index:9999}" +
       "#endryuRoot .hg-stage.is-full .hg-card{width:calc(.5*var(--ref))}" +
       "#endryuRoot .hg-stage.is-full + .hg-ctrl{position:fixed;left:0;right:0;bottom:18px;z-index:10000;margin:0}" +
-      "#endryuRoot .hg-hint:has(+ .hg-stage.is-full){position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:10000;width:min(92vw,720px);margin:0;padding:11px 18px;border-radius:14px;background:rgba(255,253,248,.92);box-shadow:0 4px 16px rgba(20,30,50,.30);text-align:center;font-size:1.05rem}" +
-      "@media (max-width:640px){#endryuRoot .hg-ctrl{flex-wrap:wrap}}" +
+       "#endryuRoot .hg-hint:has(+ .hg-stage.is-full){position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:10000;width:min(92vw,720px);margin:0;padding:11px 18px;border-radius:14px;background:rgba(255,253,248,.92);box-shadow:0 4px 16px rgba(20,30,50,.30);text-align:center;font-size:1.05rem}" +
+       "#endryuRoot .dg-stage{background:linear-gradient(178deg,#d7ecfb 0%,#eaf4ec 52%,#cfe3bd 100%)}" +
+       "#endryuRoot .dg-plant{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:62%;z-index:2}" +
+       "#endryuRoot .dg-base{display:block;height:100%}" +
+        "#endryuRoot .dg-seed{position:absolute;left:calc(50% + var(--xf)*var(--ref));top:calc(50% + var(--yf)*var(--ref));z-index:4;width:calc(var(--wf)*var(--ref));transform:translate(-50%,calc(-1*var(--t))) rotate(var(--r));transform-origin:50% 100%;filter:drop-shadow(0 2px 6px rgba(255,255,255,.85)) drop-shadow(0 1px 3px rgba(90,50,10,.2))}" +
+        "#endryuRoot .dg-seed--fly{z-index:7;animation:dgFly 1.7s ease-in forwards}" +
+        "@keyframes dgFly{to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-1*var(--t) + var(--dy))) rotate(var(--rr))}}" +
+       "#endryuRoot .dg-count{position:absolute;left:14px;top:12px;z-index:8;font-weight:800;font-size:.85rem;color:#31502c;background:rgba(255,253,248,.82);border-radius:10px;padding:5px 10px}" +
+       "#endryuRoot .dg-glow{animation:dgGlow 1.2s ease-in-out 3}" +
+        "@keyframes dgGlow{0%,100%{filter:none}50%{filter:brightness(1.18) drop-shadow(0 0 14px rgba(244,187,66,.75))}}" +
+        "#endryuRoot .tr-stage{background:#12294c url(assets/img/tree/bg.png) center/cover no-repeat}" +
+        "#endryuRoot .tr-tree{position:absolute;left:50%;bottom:1%;transform:translateX(-50%);height:84%;z-index:2}" +
+        "#endryuRoot .tr-tree>img{display:block;height:100%}" +
+         "#endryuRoot .tr-orn{position:absolute;width:var(--w);left:var(--x);top:var(--y);z-index:5;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 8px rgba(255,255,255,.35));transition:left .3s ease-out,top .3s ease-out}" +
+         "#endryuRoot .tr-orn--go{transition:left 1.1s cubic-bezier(.4,.1,.6,.9),top 1.1s cubic-bezier(.4,.1,.6,.9)}" +
+         "#endryuRoot .tr-orn--set{animation:trSet .5s ease-out}" +
+         "@keyframes trSet{0%{transform:translate(-50%,-50%) scale(1.18)}55%{transform:translate(-50%,-50%) rotate(6deg) scale(.9)}100%{transform:translate(-50%,-50%)}}" +
+          "#endryuRoot .tr-orn img{display:block;width:100%;height:auto;pointer-events:none}" +
+         "#endryuRoot .tr-glow{animation:dgGlow 1.2s ease-in-out 3}" +
+         "#endryuRoot .tr-santa{position:absolute;left:0;top:3%;width:23%;z-index:3;filter:drop-shadow(0 4px 12px rgba(255,255,255,.3));animation:trSanta 7s ease-in forwards}" +
+         "@keyframes trSanta{from{transform:translateX(-130%)}to{transform:translateX(560%)}}" +
+         "#endryuRoot .tr-star{position:absolute;left:12%;top:80%;width:11%;z-index:6;transform:translate(-50%,-50%);filter:drop-shadow(0 0 16px rgba(255,226,130,.7))}" +
+          "#endryuRoot .tr-star--back{transition:left .7s ease-in,top .7s ease-in}" +
+          "#endryuRoot .tr-star--done{transition:left .7s ease-in,top .7s ease-in,opacity 1s ease .8s;opacity:0}" +
+       "@media (max-width:640px){#endryuRoot .hg-ctrl{flex-wrap:wrap}}" +
       "#endryuRoot .hw-block__head{display:flex;justify-content:space-between;align-items:center;gap:10px}" +
       "#edxDiary .edx-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}" +
       "#edxDiary .edx-btn{padding:11px 18px;border-radius:999px;border:1px solid rgba(88,100,63,.55);background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.20),transparent 45%),radial-gradient(circle at 12% 88%,rgba(20,28,12,.22),transparent 50%),linear-gradient(180deg,#79805f,#58643f);color:#fdfbf3;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 0 4px rgba(121,128,95,.14),0 6px 16px rgba(76,84,60,.28)}" +
@@ -743,7 +784,10 @@
   function loadView() {
     try {
       var v = JSON.parse(LS.getItem(viewKey()) || "null");
-      if (v && typeof v === "object") view = { open: !!v.open, stab: v.stab || "breath", game: (v.game === "buba" || v.game === "hide") ? v.game : "wind" };
+      var okg = false;
+      var vgId = v && v.game;
+      for (var vg = 0; vg < BREATH_GAMES.length; vg++) if (BREATH_GAMES[vg].id === vgId) okg = true;
+      if (v && typeof v === "object") view = { open: !!v.open, stab: v.stab || "breath", game: okg ? v.game : "wind" };
     } catch (e) {}
   }
   function loadState() {
@@ -2455,6 +2499,8 @@
       } else if (!host.firstChild) {
         if (g.id === "buba" && window.BubaGoal) window.BubaGoal.mount(host);
         else if (g.id === "hide") mountHideGame(host);
+        else if (g.id === "dandelion") mountDandelionGame(host);
+        else if (g.id === "tree") mountTreeGame(host);
       }
     }
     if (gsel) {
@@ -3003,5 +3049,415 @@
     spawnLeaves();
   }
 
+  var DG_HINT = "Скажите малышу: Подуй на одуванчик плавно и долго, не надувая щёки, чтобы улетели все пушинки!";
+  var DG_N = 28;
+  var dgCtl = null;
+  function mountDandelionGame(host) {
+    var seeds = [], blown = 0, phase = "blow", power = 0, last = 0, holding = false;
+    var micOn = false, stream = null, analyser = null, dataArr = null;
+    if (dgCtl) dgCtl.abort();
+    dgCtl = new AbortController();
+    var sig = dgCtl.signal;
+    function stopMic() {
+      if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); }
+      stream = null; analyser = null; micOn = false;
+      if (micCb) micCb.checked = false;
+      if (mic) mic.style.borderColor = "#dbe7f3";
+    }
+    function stopAll() {
+      if (actxG && actxG.state === "running") { try { actxG.suspend(); } catch (e) {} }
+      holding = false;
+    }
+    host.innerHTML = '<div class="hg">' +
+      '<p class="hg-hint" id="dgHint">' + DG_HINT + "</p>" +
+      '<div class="hg-stage dg-stage" id="dgStage"><button type="button" class="hg-fs" id="dgFs" aria-label="Во весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><div class="dg-plant" id="dgPlant"><img class="dg-base" id="dgBase" src="assets/img/dandelion/receptacle.png" alt="Волшебный одуванчик" draggable="false"></div><span class="dg-count" id="dgCount">Улетело: 0 из 28</span><span class="hg-stars" id="dgStars"></span></div>' +
+      '<div class="hg-ctrl"><button type="button" class="hg-blow" id="dgBlow">Дуть ветерком</button>' +
+      '<label class="hg-mic" id="dgMic">Микрофон<input type="checkbox" id="dgMicCb"><input type="range" id="dgSens" min="0" max="100" value="55" aria-label="Чувствительность микрофона"></label>' +
+      '<div class="hg-bar"><i id="dgFill"></i></div>' +
+      '<button type="button" class="hg-next" id="dgNext" hidden>Вырастить новый одуванчик →</button></div>' +
+      "</div>";
+    var hint = $("dgHint"), plant = $("dgPlant"), count = $("dgCount"), base = $("dgBase");
+    var stage = $("dgStage");
+    var fill = $("dgFill"), mic = $("dgMic"), micCb = $("dgMicCb"), sens = $("dgSens");
+    var next = $("dgNext"), blow = $("dgBlow"), fs = $("dgFs"), stars = $("dgStars");
+    function spawnSeeds() {
+      for (var i = 0; i < seeds.length; i++) seeds[i].remove();
+      seeds = [];
+      var rings = [
+        { n: 14, R: 0.0886, wf: 0.058, off: 0, step: 360 / 14 },
+        { n: 10, R: 0.06, wf: 0.062, off: 18, step: 36 },
+        { n: 4, R: 0.0229, wf: 0.066, off: 45, step: 90 }
+      ];
+      for (var g = 0; g < rings.length; g++) {
+        var rg = rings[g];
+        for (var j = 0; j < rg.n; j++) {
+          var deg = rg.off + j * rg.step, a = deg * Math.PI / 180;
+          var ra = 0.005 + 0.004 * Math.sin(j * 4.7 + g);
+          var im = document.createElement("img");
+          im.className = "dg-seed";
+          im.src = "assets/img/dandelion/seed.png";
+          im.alt = "";
+          im.draggable = false;
+          im.dataset.ring = g;
+          im.style.setProperty("--xf", (ra * Math.sin(a) - 0.0069).toFixed(4));
+          im.style.setProperty("--yf", (-ra * Math.cos(a) - 0.0603).toFixed(4));
+          im.style.setProperty("--wf", rg.wf.toFixed(4));
+          im.style.setProperty("--t", (26.4 + 100 * rg.R / (rg.wf * 1.663)).toFixed(1) + "%");
+          im.style.setProperty("--r", (deg + 6 * Math.sin(j * 12.9898 + g * 78.233)).toFixed(1) + "deg");
+          plant.appendChild(im);
+          seeds.push(im);
+        }
+      }
+    }
+    function flySeed() {
+      if (!seeds.length) return;
+      var k = -1;
+      for (var g = 0; g < 3 && k < 0; g++) {
+        var cand = [];
+        for (var i = 0; i < seeds.length; i++) if (+seeds[i].dataset.ring === g) cand.push(i);
+        if (cand.length) k = cand[Math.floor(Math.random() * cand.length)];
+      }
+      if (k < 0) k = Math.floor(Math.random() * seeds.length);
+      var el = seeds.splice(k, 1)[0];
+      el.style.setProperty("--dx", Math.round(110 + Math.random() * 170) + "px");
+      el.style.setProperty("--dy", Math.round(-(40 + Math.random() * 180)) + "px");
+      el.style.setProperty("--rr", Math.round(Math.random() * 460 - 230) + "deg");
+      el.classList.add("dg-seed--fly");
+      el.addEventListener("animationend", function () { el.remove(); }, { once: true });
+      blown++;
+      count.textContent = "Улетело: " + blown + " из " + DG_N;
+      fill.style.width = (blown / DG_N * 100) + "%";
+      if (!seeds.length) reveal();
+    }
+    function burstStars() {
+      for (var i = 0; i < 14; i++) {
+        var s = document.createElement("span");
+        s.className = "hg-star";
+        s.innerHTML = HID_STAR;
+        var a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 110;
+        s.style.setProperty("--dx", Math.round(Math.cos(a) * d) + "px");
+        s.style.setProperty("--dy", Math.round(Math.sin(a) * d - 40) + "px");
+        stars.appendChild(s);
+        s.addEventListener("animationend", function () { this.remove(); }, { once: true });
+      }
+    }
+    function reveal() {
+      phase = "done";
+      base.classList.add("dg-glow");
+      burstStars();
+      hint.textContent = "Молодец! Какой долгий ветерок получился!";
+      next.hidden = false;
+    }
+    function tick(ts) {
+      requestAnimationFrame(tick);
+      if (phase !== "blow") { last = 0; return; }
+      var dt = last ? Math.min(50, ts - last) : 16;
+      last = ts;
+      if (holding) power += dt * 0.00011;
+      if (micOn && analyser) {
+        analyser.getByteTimeDomainData(dataArr);
+        var sum = 0;
+        for (var i = 0; i < dataArr.length; i++) { var v = (dataArr[i] - 128) / 128; sum += v * v; }
+        var level = Math.sqrt(sum / dataArr.length);
+        var thr = 0.26 - (sens.value / 100) * 0.24;
+        if (level > thr) power += (level - thr) * dt * 0.004;
+      }
+      if (power >= 0.12) { power = 0; flySeed(); }
+    }
+    requestAnimationFrame(tick);
+    blow.addEventListener("pointerdown", function () {
+      if (phase !== "blow") return;
+      hgAudio();
+      holding = true;
+    });
+    window.addEventListener("pointerup", function () { holding = false; });
+    mic.addEventListener("click", function (e) {
+      if (e.target.tagName === "INPUT") return;
+      e.preventDefault();
+      if (micOn) {
+        micOn = false;
+        if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+        stream = null;
+        analyser = null;
+        micCb.checked = false;
+        mic.style.borderColor = "#dbe7f3";
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+        stream = s;
+        var ac = hgAudio();
+        analyser = ac.createAnalyser();
+        analyser.fftSize = 1024;
+        dataArr = new Uint8Array(analyser.fftSize);
+        ac.createMediaStreamSource(s).connect(analyser);
+        micOn = true;
+        micCb.checked = true;
+        mic.style.borderColor = "#0ea5e9";
+      }).catch(function () {});
+    });
+    var FS_IN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>';
+    var FS_OUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
+    fs.addEventListener("click", function () {
+      var full = stage.classList.toggle("is-full");
+      fs.innerHTML = full ? FS_IN : FS_OUT;
+      fs.setAttribute("aria-label", full ? "Свернуть" : "Во весь экран");
+    });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) stopAll(); }, { signal: sig });
+    window.addEventListener("pagehide", stopAll, { signal: sig });
+    var mo = null;
+    sig.addEventListener("abort", function () { stopAll(); stopMic(); if (mo) mo.disconnect(); });
+    var hroot = (host.closest ? host.closest("#endryuRoot") : null) || host;
+    mo = new MutationObserver(function () {
+      if (!stage.isConnected || !stage.getClientRects().length) { stopAll(); stopMic(); }
+    });
+    mo.observe(hroot, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+    next.addEventListener("click", function () {
+      stopAll();
+      blown = 0; power = 0; phase = "blow";
+      base.classList.remove("dg-glow");
+      fill.style.width = "0";
+      next.hidden = true;
+      count.textContent = "Улетело: 0 из " + DG_N;
+      hint.textContent = DG_HINT;
+      spawnSeeds();
+    });
+    spawnSeeds();
+  }
+  var TR_HINT = "Скажите малышу: Зажми кнопку и дуй на звёздочку плавно и долго — она долетит до ёлочки и нарядит её! Если выдох прервётся, звёздочка вернётся на старт.";
+  var TR_N = 6;
+  var TR_ROUNDS = 3;
+  var trCtl = null;
+  function trImg(n, w, t) {
+    return { s: '<img src="assets/img/tree/orn' + n + '.png" alt="" draggable="false">', w: w, t: t };
+  }
+  var TR_ORNS = [
+    trImg(1, 8.4, "Красный шар"),
+    trImg(2, 7.8, "Синий шар"),
+    trImg(5, 8.4, "Жёлтый шар"),
+    trImg(3, 7.8, "Бубенчик"),
+    trImg(4, 8.4, "Бубенчик"),
+    trImg(6, 7.4, "Снежинка"),
+    trImg(1, 7.8, "Красный шар"),
+    trImg(2, 8.4, "Синий шар"),
+    trImg(5, 7.8, "Жёлтый шар"),
+    trImg(6, 8.0, "Снежинка")
+  ];
+  var TR_HOOKS = [
+    [48.2, 33.3], [51.8, 33.3],
+    [47.1, 42.4], [52.9, 42.4],
+    [45.5, 53.3], [54.5, 53.3],
+    [44.0, 66.1], [56.0, 66.1],
+    [41.7, 78.9], [58.3, 78.9]
+  ];
+  function mountTreeGame(host) {
+    var rounds = 0, orns = [], phase = "blow", t = 0, holding = false, returning = false;
+    var micOn = false, stream = null, analyser = null, dataArr = null, lastActive = 0, last = 0;
+    if (trCtl) trCtl.abort();
+    trCtl = new AbortController();
+    var sig = trCtl.signal;
+    host.innerHTML = '<div class="hg">' +
+      '<p class="hg-hint" id="trHint">' + TR_HINT + "</p>" +
+      '<div class="hg-stage tr-stage" id="trStage"><button type="button" class="hg-fs" id="trFs" aria-label="Во весь экран"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button><div class="tr-tree" id="trTree"><img src="assets/img/tree/tree.png" alt="Ёлка" draggable="false"></div><img class="tr-star" id="trStar" src="assets/img/tree/star.png" alt="Звёздочка" draggable="false"><span class="dg-count" id="trCount">Игрушки: 0 из ' + TR_N + "</span><span class=\"hg-stars\" id=\"trStars\"></span></div>" +
+      '<div class="hg-ctrl"><button type="button" class="hg-blow" id="trBlow">Дуем на звёздочку (удерживай)</button>' +
+      '<label class="hg-mic" id="trMic">Микрофон<input type="checkbox" id="trMicCb"><input type="range" id="trSens" min="0" max="100" value="55" aria-label="Чувствительность микрофона"></label>' +
+      '<div class="hg-bar"><i id="trFill"></i></div>' +
+      '<button type="button" class="hg-next" id="trNext" hidden>Нарядить новую ёлку →</button></div>' +
+      "</div>";
+    var hint = $("trHint"), stage = $("trStage"), tree = $("trTree"), count = $("trCount");
+    var star = $("trStar"), fill = $("trFill"), mic = $("trMic"), micCb = $("trMicCb"), sens = $("trSens");
+    var next = $("trNext"), stars = $("trStars"), fs = $("trFs"), blow = $("trBlow");
+    function stopMic() {
+      if (stream) { stream.getTracks().forEach(function (tr) { tr.stop(); }); }
+      stream = null; analyser = null; micOn = false;
+      if (micCb) micCb.checked = false;
+      if (mic) mic.style.borderColor = "#dbe7f3";
+    }
+    function stopAll() {
+      if (actxG && actxG.state === "running") { try { actxG.suspend(); } catch (e) {} }
+      holding = false;
+    }
+    function trDing(n) {
+      var ac = hgAudio();
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine";
+      o.frequency.value = [523, 587, 659, 784, 880][n % 5];
+      g.gain.setValueAtTime(0.16, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.55);
+      o.connect(g); g.connect(ac.destination);
+      o.start(); o.stop(ac.currentTime + 0.6);
+    }
+    function burstStars(n) {
+      for (var k = 0; k < n; k++) {
+        var s = document.createElement("span");
+        s.className = "hg-star";
+        s.innerHTML = HID_STAR;
+        var a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 110;
+        s.style.setProperty("--dx", Math.round(Math.cos(a) * d) + "px");
+        s.style.setProperty("--dy", Math.round(Math.sin(a) * d - 40) + "px");
+        stars.appendChild(s);
+        s.addEventListener("animationend", function () { this.remove(); }, { once: true });
+      }
+    }
+    function reveal() {
+      phase = "done";
+      tree.classList.add("tr-glow");
+      burstStars(14);
+      var sa = document.createElement("img");
+      sa.className = "tr-santa";
+      sa.src = "assets/img/tree/santa.png";
+      sa.alt = "";
+      sa.draggable = false;
+      sa.addEventListener("animationend", function () { sa.remove(); }, { once: true });
+      stage.appendChild(sa);
+      hint.textContent = "Умница! Ёлочка нарядилась, и Санта прилетел посмотреть!";
+      next.hidden = false;
+    }
+    function hangOrn(k) {
+      var el = document.createElement("span");
+      el.className = "tr-orn";
+      el.innerHTML = TR_ORNS[k].s;
+      el.style.setProperty("--w", TR_ORNS[k].w + "%");
+      el.style.setProperty("--x", "50%");
+      el.style.setProperty("--y", "20%");
+      stage.appendChild(el);
+      orns.push(el);
+      var hk = TR_HOOKS[k];
+      var jx = ((k * 37) % 5 - 2) * 0.7, jy = ((k * 53) % 4 - 1.5) * 0.7;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          el.classList.add("tr-orn--go");
+          el.style.setProperty("--x", (hk[0] + jx).toFixed(2) + "%");
+          el.style.setProperty("--y", (hk[1] + jy).toFixed(2) + "%");
+        });
+      });
+      var done = false;
+      function arrive(e) {
+        if (done || (e && (e.target !== el || e.propertyName !== "top"))) return;
+        done = true;
+        el.removeEventListener("transitionend", arrive);
+        el.classList.remove("tr-orn--go");
+        el.classList.add("tr-orn--set");
+        el.addEventListener("animationend", function () { el.classList.remove("tr-orn--set"); }, { once: true });
+        trDing(k);
+      }
+      el.addEventListener("transitionend", arrive);
+      setTimeout(function () { arrive(); }, 1500);
+    }
+    function placeStar() {
+      var x = 12 + 38 * t, y = 80 - 60 * Math.sin(t * Math.PI / 2);
+      star.style.left = x.toFixed(2) + "%";
+      star.style.top = y.toFixed(2) + "%";
+    }
+    function returnStar() {
+      returning = true;
+      star.classList.add("tr-star--back");
+      star.style.left = "12%";
+      star.style.top = "80%";
+      setTimeout(function () {
+        star.classList.remove("tr-star--back");
+        returning = false;
+      }, 750);
+    }
+    function arrived() {
+      var fin = rounds + 1 >= TR_ROUNDS;
+      if (!fin) {
+        t = 0;
+        placeStar();
+      }
+      fill.style.width = "0";
+      rounds++;
+      hangOrn(rounds * 2 - 2);
+      setTimeout(function () { hangOrn(rounds * 2 - 1); }, 250);
+      burstStars(6);
+      count.textContent = "Игрушки: " + rounds * 2 + " из " + TR_N;
+      if (fin) {
+        star.classList.add("tr-star--done");
+        requestAnimationFrame(function () { t = 1; placeStar(); });
+        reveal();
+      }
+    }
+    function tick(ts) {
+      requestAnimationFrame(tick);
+      if (phase !== "blow" || returning) return;
+      var dt = last ? Math.min(50, ts - last) : 16;
+      last = ts;
+      var active = false;
+      if (holding) { active = true; t += dt / 7000; }
+      if (micOn && analyser) {
+        analyser.getByteTimeDomainData(dataArr);
+        var sum = 0;
+        for (var i = 0; i < dataArr.length; i++) { var v = (dataArr[i] - 128) / 128; sum += v * v; }
+        var level = Math.sqrt(sum / dataArr.length);
+        var thr = 0.26 - (sens.value / 100) * 0.24;
+        if (level > thr) { active = true; t += (level - thr) * dt * 0.011; }
+      }
+      if (active) {
+        lastActive = ts;
+        if (t >= 1) { arrived(); return; }
+        fill.style.width = (t * 100).toFixed(1) + "%";
+        placeStar();
+      } else if (t > 0.02 && ts - lastActive > 650) {
+        returnStar();
+      }
+    }
+    requestAnimationFrame(tick);
+    blow.addEventListener("pointerdown", function () {
+      if (phase !== "blow") return;
+      hgAudio();
+      holding = true;
+      lastActive = performance.now();
+    }, { signal: sig });
+    window.addEventListener("pointerup", function () { holding = false; }, { signal: sig });
+    mic.addEventListener("click", function (e) {
+      if (e.target.tagName === "INPUT") return;
+      e.preventDefault();
+      if (micOn) { stopMic(); return; }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+        stream = s;
+        var ac = hgAudio();
+        analyser = ac.createAnalyser();
+        analyser.fftSize = 1024;
+        dataArr = new Uint8Array(analyser.fftSize);
+        ac.createMediaStreamSource(s).connect(analyser);
+        micOn = true;
+        micCb.checked = true;
+        mic.style.borderColor = "#0ea5e9";
+        lastActive = performance.now();
+      }).catch(function () {});
+    }, { signal: sig });
+    var FS_IN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></svg>';
+    var FS_OUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>';
+    fs.addEventListener("click", function () {
+      var full = stage.classList.toggle("is-full");
+      fs.innerHTML = full ? FS_IN : FS_OUT;
+      fs.setAttribute("aria-label", full ? "Свернуть" : "Во весь экран");
+    }, { signal: sig });
+    next.addEventListener("click", function () {
+      phase = "blow";
+      for (var k = 0; k < orns.length; k++) orns[k].remove();
+      orns = [];
+      rounds = 0; t = 0; last = 0;
+      star.classList.remove("tr-star--done");
+      placeStar();
+      fill.style.width = "0";
+      tree.classList.remove("tr-glow");
+      var sa = stage.querySelector(".tr-santa");
+      if (sa) sa.remove();
+      next.hidden = true;
+      count.textContent = "Игрушки: 0 из " + TR_N;
+      hint.textContent = TR_HINT;
+    }, { signal: sig });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) stopAll(); }, { signal: sig });
+    window.addEventListener("pagehide", stopAll, { signal: sig });
+    var mo = null;
+    sig.addEventListener("abort", function () { stopAll(); stopMic(); if (mo) mo.disconnect(); });
+    var hroot = (host.closest ? host.closest("#endryuRoot") : null) || host;
+    mo = new MutationObserver(function () {
+      if (!stage.isConnected || !stage.getClientRects().length) { stopAll(); stopMic(); }
+    });
+    mo.observe(hroot, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  }
   watch();
 })();
