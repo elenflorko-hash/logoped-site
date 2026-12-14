@@ -1729,11 +1729,16 @@
   }
 
   function isSemenLogin() {
-    var code = "";
-    try { code = LS.getItem("florko_pupil_code") || ""; } catch (e) {}
-    var nk = norm(code);
-    for (var i = 0; i < LOGIN_CODES.length; i++) {
-      if (nk === LOGIN_CODES[i]) return true;
+    // В режиме логопеда (?pupil=…&mode=teacher) homework.js не пишет florko_pupil_code,
+    // поэтому проверяем и код из URL, иначе индивидуальный дневник Семёна не активируется.
+    var cand = [];
+    try { cand.push(urlParam("pupil")); } catch (e) {}
+    try { cand.push(LS.getItem("florko_pupil_code") || ""); } catch (e) {}
+    for (var c = 0; c < cand.length; c++) {
+      var nk = norm(cand[c]);
+      for (var i = 0; i < LOGIN_CODES.length; i++) {
+        if (nk === LOGIN_CODES[i]) return true;
+      }
     }
     return false;
   }

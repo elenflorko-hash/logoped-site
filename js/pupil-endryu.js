@@ -2602,12 +2602,15 @@
   }
 
   function isEndryuLogin() {
-    var code = "";
-    try { code = LS.getItem("florko_pupil_code") || ""; } catch (e) {}
-    var d = DIARY_BY_CODE[norm(code)];
-    if (!d) return false;
-    diary = d;
-    return true;
+    // Режим логопеда (?pupil=…&mode=teacher) не пишет florko_pupil_code — проверяем и код из URL.
+    var cand = [];
+    try { cand.push(urlParam("pupil")); } catch (e) {}
+    try { cand.push(LS.getItem("florko_pupil_code") || ""); } catch (e) {}
+    for (var c = 0; c < cand.length; c++) {
+      var d = DIARY_BY_CODE[norm(cand[c])];
+      if (d) { diary = d; return true; }
+    }
+    return false;
   }
 
   function guard(e) {
