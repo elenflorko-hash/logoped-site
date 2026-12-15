@@ -772,10 +772,7 @@ window.HW_GAMES = (function () {
     }
 
     function pgCheckBlock() {
-      if (!doneBtn || doneBtn.dataset.rest || !pgActed) return;
-      var ok = games.length === 2;
-      games.forEach(function (g) { if (g.done < TARGET) ok = false; });
-      if (ok && doneBtn.getAttribute("aria-pressed") !== "true") doneBtn.click();
+      /* 2026-12-15: авто-отметка всего блока убрана — игра засчитывает только своё задание */
     }
 
     function pgUi(g) {
@@ -985,6 +982,13 @@ window.HW_GAMES = (function () {
         }
         pgRender(g);
       }, 2300);
+      if (g.cfg.sound === "buzz" && g.done >= TARGET) {
+        var host = g.el.closest ? g.el.closest(".l8-task") : null;
+        var sec = document.getElementById("lesson4Z");
+        if (host && sec && sec.contains(host) && lesson4ZCtl && lesson4ZCtl.setAuto) {
+          lesson4ZCtl.setAuto(host.getAttribute("data-l8"), "ok");
+        }
+      }
     }
 
     function pgStep(g, dt) {
@@ -1456,7 +1460,64 @@ window.HW_GAMES = (function () {
   })();
   var lesson4ZCtl = (function () {
     var root = document.getElementById("lesson4Z");
-    return root ? makeLessonCtl(root, "florko_hw_lesson4z_") : null;
+    if (!root) return null;
+    var ctl = makeLessonCtl(root, function (n) { return n && n !== "4" ? "florko_hw_lessonZ" + n + "_" : "florko_hw_lesson4z_"; });
+    var nav = makeStepNav(root, function () { return lesson4ZCtl; });
+    var sel = document.getElementById("zLessonZ");
+    var list = root.querySelector(".l8-tasks");
+    var ORIG = list ? list.innerHTML : "";
+    function show(n) {
+      if (!list) return;
+      if (sel) sel.value = n;
+      var GAME = document.getElementById("pgMosq");
+      var HOME = document.getElementById("mosqHome");
+      if (GAME && HOME && list.contains(GAME)) HOME.appendChild(GAME);
+      if (n === "4") list.innerHTML = ORIG;
+      else {
+        var d = window.ZVUKI_Z && window.ZVUKI_Z[n];
+        list.innerHTML = d ? d : '<p class="l8-pending">Материал занятия ' + n + ' готовится по пособию для звука [З]. Пока доступно Занятие 4.</p>';
+      }
+      if (GAME) {
+        var slot = list.querySelector(".mosq-slot");
+        if (slot) slot.appendChild(GAME);
+        else if (HOME && GAME.parentElement !== HOME) HOME.appendChild(GAME);
+      }
+      ctl.setLesson(n);
+      nav.rebuild();
+      try { sessionStorage.setItem("florko_zlesson_z", n); } catch (e) {}
+    }
+    if (sel) {
+      for (var n = 1; n <= 16; n++) {
+        var o = document.createElement("option");
+        o.value = String(n);
+        o.textContent = String(n);
+        sel.appendChild(o);
+      }
+      var saved = "";
+      try { saved = sessionStorage.getItem("florko_zlesson_z") || ""; } catch (e) {}
+      var isBoltunNow = false;
+      try { isBoltunNow = (localStorage.getItem("florko_pupil_code") || "").toUpperCase().replace(/\s+/g, "") === "БОЛТУН"; } catch (e) {}
+      if (isBoltunNow) {
+        if (/^([1-9]|1[0-6])$/.test(saved) && saved !== "4") { sel.value = saved; show(saved); }
+      } else if (sel) {
+        var sp5 = document.createElement("span");
+        sp5.className = "l8__title-staticnum";
+        sp5.textContent = "5";
+        sel.insertAdjacentElement("afterend", sp5);
+        sel.style.display = "none";
+        show("5");
+      }
+      sel.addEventListener("change", function () { show(sel.value); });
+    }
+    nav.rebuild();
+    ctl.show = show;
+    window.__reRenderLessonZ = function () {
+      var s = "4";
+      try { s = sessionStorage.getItem("florko_zlesson_z") || "4"; } catch (e) {}
+      if (!/^([1-9]|1[0-6])$/.test(s)) s = "4";
+      show(s);
+    };
+    return ctl;
   })();
   var lessonRCtl = (function () {
     var root = document.getElementById("lesson1R");
@@ -1933,11 +1994,49 @@ window.HW_GAMES = (function () {
     return isNaN(v) ? null : v;
   }
 
+  /* ---------------- Фильтры дневника ученика (АМИР) ---------------- */
+  function pupilView() {
+    return !document.body.classList.contains("hw-is-boltun") && !document.body.classList.contains("hw-is-teacher");
+  }
+  var AG_LIST_MAX = 6;
+  var AG_VIDEO_OK = ["lopatochka", "yazychok", "parus", "gorka", "chashka"];
+  function applyPupilView() {
+    var pm = pupilView();
+    document.body.classList.toggle("lex-pupil", pm);
+    Array.prototype.forEach.call(document.querySelectorAll("#agList .ag-list__item"), function (it) {
+      var h = it.querySelector("h5");
+      var m = h ? h.textContent.match(/^\s*(\d+)/) : null;
+      var keep = !pm || (m && Number(m[1]) <= AG_LIST_MAX);
+      it.style.display = keep ? "" : "none";
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("#agVideo figure"), function (f) {
+      if (!pm) { f.style.display = ""; return; }
+      var v = f.querySelector("video");
+      var src = v ? (v.getAttribute("src") || "") : "";
+      var keep = false;
+      for (var i = 0; i < AG_VIDEO_OK.length; i++) if (src.indexOf(AG_VIDEO_OK[i]) > -1) { keep = true; break; }
+      f.style.display = keep ? "" : "none";
+    });
+    var selC = document.getElementById("zLessonC");
+    if (selC) {
+      var zwrap = selC.closest ? selC.closest(".zsel") : null;
+      var anchor = zwrap || selC;
+      var st9 = document.getElementById("zLessonCStatic");
+      if (pm) {
+        if (!st9) anchor.insertAdjacentHTML("afterend", '<span class="zlesson-static" id="zLessonCStatic">9</span>');
+      } else if (st9) st9.remove();
+      if (zwrap) zwrap.style.display = pm ? "none" : ""; else selC.style.display = pm ? "none" : "";
+      if (pm && lesson9CCtl && lesson9CCtl.show) lesson9CCtl.show("9");
+    }
+    if (window.SSS_PUPIL_MODE) window.SSS_PUPIL_MODE(pm);
+  }
+
   /* ---------------- API для js/homework.js ---------------- */
   var API = {
     memSummary: function (code) { return memBest(code); },
     onOpen: function (code) {
       starCode = code || "";
+      applyPupilView();
       loadAttempts();
       if (pgCtl) pgCtl.onOpen(code);
       if (lesson9CCtl) lesson9CCtl.onOpen(code);
@@ -1982,6 +2081,11 @@ window.HW_GAMES = (function () {
         var c = counts("florko_hw_lessonC" + n + "_");
         ok += c.ok; tr += c.try;
       }
+      for (var m = 1; m <= 16; m++) {
+        if (m === 4) continue;
+        var zc = counts("florko_hw_lessonZ" + m + "_");
+        ok += zc.ok; tr += zc.try;
+      }
       return { ok: ok, try: tr };
     }
   };
@@ -2007,10 +2111,14 @@ window.HW_GAMES = (function () {
     function availFor(kind, v) {
       if (kind === "C") return v === "9" || !!(window.ZVUKI_C && window.ZVUKI_C[v]);
       if (kind === "R") return !!(window.ZVUKI_R && window.ZVUKI_R[v]);
+      if (kind === "Z") return v === "4" || !!(window.ZVUKI_Z && window.ZVUKI_Z[v]);
       return true;
     }
     function enhance(sel, kind) {
       if (!sel || sel.__zsel) return;
+      if (sel.id === "zLessonZ") {
+        try { if ((localStorage.getItem("florko_pupil_code") || "").toUpperCase().replace(/\s+/g, "") !== "БОЛТУН") return; } catch (e) {}
+      }
       sel.__zsel = true;
       var wrap = document.createElement("span");
       wrap.className = "zsel";
@@ -2123,13 +2231,14 @@ window.HW_GAMES = (function () {
   })();
   enhance(document.getElementById("zLessonC"), "C");
     enhance(document.getElementById("zLessonR"), "R");
+    enhance(document.getElementById("zLessonZ"), "Z");
     function zsync(k) {
       var blk = document.getElementById("zBlock" + k);
       var lst = document.getElementById("zOpts" + k);
       var pnl = document.getElementById("hwPanel6");
       if (blk && lst) { if (blk.hidden || (pnl && pnl.hidden)) lst.hidden = true; }
     }
-    ["C", "R"].forEach(function (k) {
+    ["C", "R", "Z"].forEach(function (k) {
       var blk = document.getElementById("zBlock" + k);
       if (blk && window.MutationObserver) { new MutationObserver(function () { zsync(k); }).observe(blk, { attributes: true, attributeFilter: ["hidden"] }); }
       zsync(k);
@@ -2145,5 +2254,48 @@ window.HW_GAMES = (function () {
       if (window.ZVUKI_C[savedL]) lesson9CCtl.show(savedL);
     } catch (e) {}
   }
+  (function () {
+    var grid = document.getElementById("agVideo");
+    if (!grid || grid.__agvPoster) return;
+    grid.__agvPoster = true;
+    Array.prototype.forEach.call(grid.querySelectorAll("figure"), function (fig) {
+      var v = fig.querySelector("video");
+      if (!v) return;
+      var cap = fig.querySelector("figcaption");
+      var title = cap ? cap.textContent : "";
+      var frame = document.createElement("span");
+      frame.className = "agv-frame";
+      if (v.parentNode) v.parentNode.insertBefore(frame, v);
+      frame.appendChild(v);
+      v.preload = "none";
+      function showPoster() {
+        if (frame.querySelector(".agv-poster")) return;
+        var ps = document.createElement("button");
+        ps.type = "button";
+        ps.className = "agv-poster";
+        ps.setAttribute("aria-label", "Смотреть видео: " + title);
+        ps.innerHTML = '<span class="agv-poster__name">' + title + '</span>' +
+          '<span class="agv-poster__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5 18.5 12 8 18.5z"/></svg></span>' +
+          '<span class="agv-poster__tag">Видео с Настей</span>';
+        ps.addEventListener("click", function () {
+          ps.remove();
+          try { v.play(); } catch (e) {}
+        });
+        frame.appendChild(ps);
+      }
+      v.__agPoster = showPoster;
+      v.addEventListener("ended", showPoster);
+      showPoster();
+    });
+  })();
+  document.addEventListener("play", function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== "VIDEO") return;
+    Array.prototype.forEach.call(document.querySelectorAll("video"), function (o) {
+      if (o === t) return;
+      if (!o.paused) o.pause();
+      if (o.__agPoster) o.__agPoster();
+    });
+  }, true);
   return API;
 })();
