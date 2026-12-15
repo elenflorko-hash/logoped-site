@@ -4360,7 +4360,7 @@ body.lex-pupil #hwPanel7 .z-rail, body.lex-pupil #hwPanel7 .hw-plaque, body.lex-
 .hw-panel.hw-rest:not([hidden]) { display: flex; flex-direction: column; min-height: max(420px, calc(100svh - 290px)); border: 1px solid #d5dbe6; background-color: #fff; background-image: linear-gradient(90deg, transparent calc(100% - 46px), #f8a1a1 calc(100% - 46px), #f8a1a1 calc(100% - 43px), transparent calc(100% - 43px)), repeating-linear-gradient(to bottom, rgba(96, 145, 200, 0.42) 0 1px, transparent 1px 16px); }
 .hw-panel.hw-rest > .z-rail, .hw-panel.hw-rest > .hw-block { display: none !important; }
 .hw-panel.hw-rest .hw-break { display: flex; flex: 1 0 auto; align-items: center; justify-content: center; padding: 26px 0 18px; }
-body.hw-is-boltun .hw-panel.hw-rest { display: block; border: 0; background: none; }
+body.hw-is-boltun .hw-panel.hw-rest:not([hidden]) { display: block; border: 0; background: none; }
 body.hw-is-boltun .hw-panel.hw-rest .hw-break { display: none !important; }
 body.hw-is-boltun .hw-panel.hw-rest > .hw-block { display: flex !important; }
 body.hw-is-boltun .hw-panel.hw-rest > .z-rail { display: block !important; }
