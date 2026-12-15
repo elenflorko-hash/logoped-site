@@ -2306,33 +2306,17 @@ window.HW_GAMES = (function () {
       komar: "assets/homework/mascots/komar.png?v=1"
     };
     var ac = null;
-    function ctx() {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      return ac;
-    }
-    var PACK = {
-      nasos: "assets/homework/audio_phonetics/s.mp3?v=1",
-      komar: "assets/homework/audio_phonetics/z.mp3?v=1"
-    };
-    var pre = {};
-    function pgSound(kind) {
-      if (PACK[kind]) {
-        var a = pre[kind] || (pre[kind] = new Audio(PACK[kind]));
-        try { a.currentTime = 0; a.play(); } catch (e) {}
-        return;
-      }
-      try { /* жёлтая — мягкий колокольчик */
-        var c = ctx(), t = c.currentTime;
-        [660, 880].forEach(function (fr, i) {
-          var o = c.createOscillator(); o.type = "sine";
-          o.frequency.value = fr;
-          var g = c.createGain();
-          g.gain.setValueAtTime(0.0001, t + i * 0.09);
-          g.gain.exponentialRampToValueAtTime(0.22, t + i * 0.09 + 0.03);
-          g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.09 + 0.45);
-          o.connect(g); g.connect(c.destination);
-          o.start(t + i * 0.09); o.stop(t + i * 0.09 + 0.5);
-        });
+    function ding() {
+      try {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+        o.type = "triangle";
+        o.frequency.setValueAtTime(1250, t);
+        o.frequency.exponentialRampToValueAtTime(1650, t + 0.1);
+        g.gain.setValueAtTime(0.35, t);
+        g.gain.exponentialRampToValueAtTime(0.01, t + 0.5);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t); o.stop(t + 0.52);
       } catch (e) {}
     }
     function answerRow(p) {
@@ -2345,19 +2329,17 @@ window.HW_GAMES = (function () {
       if (!s && !z) return null;
       var row = document.createElement("div");
       row.className = "pg-answer";
-      function addBtn(cls, snd, inner) {
+      function addBtn(cls, inner) {
         var b = document.createElement("button");
         b.type = "button";
         b.className = "pg-ans " + cls;
         b.innerHTML = inner;
-        b.addEventListener("click", function () {
-          pgSound(snd);
-        });
+        b.addEventListener("click", function () { ding(); });
         row.appendChild(b);
       }
-      if (s) addBtn("pg-ans--icon", "nasos", '<img src="' + MASC.nasos + '" alt="">');
-      if (z) addBtn("pg-ans--icon", "komar", '<img src="' + MASC.komar + '" alt="">');
-      addBtn("pg-ans--yel", "yel", "<b>Другой звук!</b>");
+      if (s) addBtn("pg-ans--icon", '<img src="' + MASC.nasos + '" alt="">');
+      if (z) addBtn("pg-ans--icon", '<img src="' + MASC.komar + '" alt="">');
+      addBtn("pg-ans--yel", "<b>Другой звук!</b>");
       return row;
     }
     function decorateChain(p) {
