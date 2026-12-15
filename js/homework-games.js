@@ -2354,13 +2354,6 @@ window.HW_GAMES = (function () {
         }
       } catch (e) {}
     }
-    function sparkle(b) {
-      var s = document.createElement("span");
-      s.className = "pg-pop";
-      s.textContent = ["⭐", "✨", "♪"][Math.floor(Math.random() * 3)];
-      b.appendChild(s);
-      setTimeout(function () { s.remove(); }, 850);
-    }
     function answerRow(p) {
       var mascots = [];
       var z = false, s = false;
@@ -2378,10 +2371,6 @@ window.HW_GAMES = (function () {
         b.innerHTML = inner;
         b.addEventListener("click", function () {
           pgSound(snd);
-          b.classList.remove("wave");
-          void b.offsetWidth;
-          b.classList.add("wave");
-          sparkle(b);
         });
         row.appendChild(b);
       }
