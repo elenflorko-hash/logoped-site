@@ -26,14 +26,14 @@
     return { days: days, hh: +m[1], mm: +m[2] };
   }
 
-  // Ближайшее занятие строго позже момента выдачи (считаем 00:01 дня hwId || hwDate).
+  // Ближайшее занятие строго ПОСЛЕ дня выдачи (задание выдаётся на занятии — закрывается к следующему).
   function deadline(pupil) {
     if (!pupil) return null;
     var sc = parseSchedule(pupil.schedule) || parseSchedule(pupil.studyDays);
     var issued = parseDate(pupil.hwId || pupil.hwDate);
     if (!sc || !issued) return null;
     var from = new Date(issued.getFullYear(), issued.getMonth(), issued.getDate(), 0, 1, 0, 0);
-    for (var i = 0; i <= 7; i++) {
+    for (var i = 1; i <= 7; i++) {
       var d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i, sc.hh, sc.mm, 0, 0);
       if (sc.days.indexOf(d.getDay()) !== -1 && d > from) return d;
     }
