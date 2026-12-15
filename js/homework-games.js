@@ -2297,7 +2297,7 @@ window.HW_GAMES = (function () {
       if (o.__agPoster) o.__agPoster();
     });
   }, true);
-  /* ---------------- Кнопки-подсказки игры «Поймай звук» (без звука) ---------------- */
+  /* ---------------- «Поймай звук»: цепочка текстом + большие круглые кнопки-ответы со звуком ---------------- */
   (function phonBtns() {
     var zone = document.getElementById("phonZone");
     if (!zone) return;
@@ -2305,9 +2305,26 @@ window.HW_GAMES = (function () {
       nasos: "assets/homework/mascots/nasos.png?v=1",
       komar: "assets/homework/mascots/komar.png?v=1"
     };
-    function isSoundToken(t) {
-      t = String(t || "").trim();
-      return /^\[[А-ЯЁ]\]$/.test(t);
+    var ac = null;
+    function ding() {
+      try {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+        o.type = "triangle";
+        o.frequency.setValueAtTime(1250, t);
+        o.frequency.exponentialRampToValueAtTime(1650, t + 0.1);
+        g.gain.setValueAtTime(0.35, t);
+        g.gain.exponentialRampToValueAtTime(0.01, t + 0.5);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t); o.stop(t + 0.52);
+      } catch (e) {}
+    }
+    function sparkle(b) {
+      var s = document.createElement("span");
+      s.className = "pg-pop";
+      s.textContent = ["⭐", "✨", "♪"][Math.floor(Math.random() * 3)];
+      b.appendChild(s);
+      setTimeout(function () { s.remove(); }, 850);
     }
     function answerRow(p) {
       var mascots = [];
@@ -2324,11 +2341,18 @@ window.HW_GAMES = (function () {
         b.type = "button";
         b.className = "pg-ans " + cls;
         b.innerHTML = inner;
+        b.addEventListener("click", function () {
+          ding();
+          b.classList.remove("wave");
+          void b.offsetWidth;
+          b.classList.add("wave");
+          sparkle(b);
+        });
         row.appendChild(b);
       }
-      if (s) addBtn("pg-ans--icon", '<img src="' + MASC.nasos + '" alt=""><span>Это оно!</span>');
-      if (z) addBtn("pg-ans--icon", '<img src="' + MASC.komar + '" alt=""><span>Это оно!</span>');
-      addBtn("pg-ans--yel", "<span>Другой звук!</span>");
+      if (s) addBtn("pg-ans--icon", '<img src="' + MASC.nasos + '" alt="">');
+      if (z) addBtn("pg-ans--icon", '<img src="' + MASC.komar + '" alt="">');
+      addBtn("pg-ans--yel", "<b>Другой звук!</b>");
       return row;
     }
     function decorateChain(p) {
@@ -2343,7 +2367,7 @@ window.HW_GAMES = (function () {
             if (!t) return;
             if (i > 0) frag.appendChild(document.createTextNode(" \u2013 "));
             var s = document.createElement("span");
-            s.className = "pg-yel";
+            s.className = "pg-ltr";
             s.textContent = t;
             frag.appendChild(s);
           });
@@ -2351,18 +2375,11 @@ window.HW_GAMES = (function () {
           frag.appendChild(document.createTextNode(" \u2013 "));
           var b = node;
           if (b.classList.contains("pg-hit")) {
-            b.classList.add("pg-big");
-            var txt = b.textContent.trim();
-            if (isSoundToken(txt)) {
-              var img = document.createElement("img");
-              img.src = MASC[b.classList.contains("pg-hit--z") ? "komar" : "nasos"];
-              img.alt = "";
-              img.loading = "lazy";
-              b.insertBefore(img, b.firstChild);
-            }
+            b.classList.add("pg-hlt");
+            if (b.classList.contains("pg-hit--z")) b.classList.add("pg-hlt--z");
           } else {
             var s2 = document.createElement("span");
-            s2.className = "pg-yel";
+            s2.className = "pg-ltr";
             s2.appendChild(b);
             b = s2;
           }
