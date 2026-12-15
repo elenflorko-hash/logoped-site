@@ -2310,48 +2310,29 @@ window.HW_GAMES = (function () {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
       return ac;
     }
+    var PACK = {
+      nasos: "assets/homework/audio_phonetics/s.mp3?v=1",
+      komar: "assets/homework/audio_phonetics/z.mp3?v=1"
+    };
+    var pre = {};
     function pgSound(kind) {
-      try {
-        var a = ctx(), t = a.currentTime;
-        if (kind === "nasos") { /* псссс — шум через полосовой фильтр, затухает */
-          var dur = 0.9;
-          var buf = a.createBuffer(1, a.sampleRate * dur, a.sampleRate);
-          var d = buf.getChannelData(0);
-          for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-          var src = a.createBufferSource(); src.buffer = buf;
-          var f = a.createBiquadFilter(); f.type = "bandpass";
-          f.frequency.setValueAtTime(4200, t);
-          f.frequency.exponentialRampToValueAtTime(2600, t + dur);
-          f.Q.value = 1.2;
-          var g = a.createGain();
-          g.gain.setValueAtTime(0.0001, t);
-          g.gain.exponentialRampToValueAtTime(0.5, t + 0.06);
-          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-          src.connect(f); f.connect(g); g.connect(a.destination);
-          src.start(t); src.stop(t + dur);
-        } else if (kind === "komar") { /* зззз — пилящий гул с тремоло */
-          var o = a.createOscillator(); o.type = "sawtooth";
-          o.frequency.setValueAtTime(430, t);
-          var lfo = a.createOscillator(); lfo.frequency.value = 24;
-          var lg = a.createGain(); lg.gain.value = 130;
-          lfo.connect(lg); lg.connect(o.frequency);
-          var g2 = a.createGain();
-          g2.gain.setValueAtTime(0.0001, t);
-          g2.gain.exponentialRampToValueAtTime(0.28, t + 0.05);
-          g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
-          o.connect(g2); g2.connect(a.destination);
-          o.start(t); lfo.start(t);
-          o.stop(t + 0.72); lfo.stop(t + 0.72);
-        } else { /* жёлтая — короткое «туп» */
-          var o2 = a.createOscillator(); o2.type = "sine";
-          o2.frequency.setValueAtTime(320, t);
-          o2.frequency.exponentialRampToValueAtTime(140, t + 0.14);
-          var g3 = a.createGain();
-          g3.gain.setValueAtTime(0.5, t);
-          g3.gain.exponentialRampToValueAtTime(0.01, t + 0.18);
-          o2.connect(g3); g3.connect(a.destination);
-          o2.start(t); o2.stop(t + 0.2);
-        }
+      if (PACK[kind]) {
+        var a = pre[kind] || (pre[kind] = new Audio(PACK[kind]));
+        try { a.currentTime = 0; a.play(); } catch (e) {}
+        return;
+      }
+      try { /* жёлтая — мягкий колокольчик */
+        var c = ctx(), t = c.currentTime;
+        [660, 880].forEach(function (fr, i) {
+          var o = c.createOscillator(); o.type = "sine";
+          o.frequency.value = fr;
+          var g = c.createGain();
+          g.gain.setValueAtTime(0.0001, t + i * 0.09);
+          g.gain.exponentialRampToValueAtTime(0.22, t + i * 0.09 + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.09 + 0.45);
+          o.connect(g); g.connect(c.destination);
+          o.start(t + i * 0.09); o.stop(t + i * 0.09 + 0.5);
+        });
       } catch (e) {}
     }
     function answerRow(p) {
