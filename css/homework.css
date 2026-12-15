@@ -677,7 +677,8 @@ body.hw-is-boltun .hw-next.hw-boltun-only { display: inline-block; }
 .hw-diary__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 0; }
 .hw-diary__actions .hw-diary__open { margin-top: 0; padding: 9px 22px; font-size: 0.95rem; }
 @media (max-width: 640px) { .hw-diary__spread { grid-template-columns: 1fr; gap: 12px; } }
-.hw-diary__open { margin-top: 12px; border: none; border-radius: 999px; background: linear-gradient(180deg, #79805f, var(--olive-dark)); color: #fdfbf3; font-size: 1.02rem; font-weight: 700; padding: 12px 28px; cursor: pointer; box-shadow: 0 6px 16px rgba(76, 84, 60, 0.28); transition: filter 0.15s ease, transform 0.12s ease; }
+.hw-diary__open { margin-top: 12px; border: none; border-radius: 999px; background: linear-gradient(180deg, #79805f, var(--olive-dark)); color: #fdfbf3; font-size: 1.02rem; font-weight: 700; padding: 12px 28px; cursor: pointer; box-shadow: 0 6px 16px rgba(76, 84, 60, 0.28); transition: filter 0.15s ease, transform 0.12s ease; display: inline-flex; align-items: center; gap: 8px; }
+.hw-diary__open svg { width: 16px; height: 16px; flex: none; }
 .hw-diary__open:hover { filter: brightness(1.07); transform: translateY(-1px); }
 .hw-diary__open--report { background: #fffdf6; color: var(--olive-dark); border: 1px solid var(--olive); box-shadow: none; font-size: 0.95rem; padding: 11px 20px; }
 .hw-diary__actions .hw-diary__open--report { padding: 9px 18px; }
@@ -818,6 +819,8 @@ main { flex: 1 0 auto; }
 .fbook__text { flex: 1; padding-left: 52px; }
 .fbook__name { display: block; font-weight: 800; color: var(--olive-dark); font-size: 1.16rem; line-height: 1.4; }
 .fbook__desc { margin: 0; color: var(--ink-soft); font-size: 1.04rem; line-height: 1.35; }
+.fbook__pics { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.fbook__pics img { width: 148px; height: auto; display: block; border-radius: 12px; border: 1px solid #e6dcc2; background: #fff; cursor: pointer; box-shadow: 0 2px 8px rgba(80, 60, 20, 0.07); }
 .fbook__done { flex: 0 0 auto; margin-top: 4px; border: 1.5px solid var(--olive-dark); background: #fff; color: var(--olive-dark); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 0.82rem; cursor: pointer; transition: background 0.2s, color 0.2s, transform 0.15s; }
 .fbook__done:hover { transform: translateY(-1px); }
 .fbook__item.is-done .fbook__done { background: var(--olive-dark); color: #fff; border-color: var(--olive-dark); }
@@ -2679,7 +2682,8 @@ body.hw-is-boltun .hw-next.hw-boltun-only { display: inline-block; }
 .hw-diary__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 0; }
 .hw-diary__actions .hw-diary__open { margin-top: 0; padding: 9px 22px; font-size: 0.95rem; }
 @media (max-width: 640px) { .hw-diary__spread { grid-template-columns: 1fr; gap: 12px; } }
-.hw-diary__open { margin-top: 12px; border: none; border-radius: 999px; background: linear-gradient(180deg, #79805f, var(--olive-dark)); color: #fdfbf3; font-size: 1.02rem; font-weight: 700; padding: 12px 28px; cursor: pointer; box-shadow: 0 6px 16px rgba(76, 84, 60, 0.28); transition: filter 0.15s ease, transform 0.12s ease; }
+.hw-diary__open { margin-top: 12px; border: none; border-radius: 999px; background: linear-gradient(180deg, #79805f, var(--olive-dark)); color: #fdfbf3; font-size: 1.02rem; font-weight: 700; padding: 12px 28px; cursor: pointer; box-shadow: 0 6px 16px rgba(76, 84, 60, 0.28); transition: filter 0.15s ease, transform 0.12s ease; display: inline-flex; align-items: center; gap: 8px; }
+.hw-diary__open svg { width: 16px; height: 16px; flex: none; }
 .hw-diary__open:hover { filter: brightness(1.07); transform: translateY(-1px); }
 .hw-diary__open--report { background: #fffdf6; color: var(--olive-dark); border: 1px solid var(--olive); box-shadow: none; font-size: 0.95rem; padding: 11px 20px; }
 .hw-diary__actions .hw-diary__open--report { padding: 9px 18px; }
@@ -2820,6 +2824,8 @@ main { flex: 1 0 auto; }
 .fbook__text { flex: 1; padding-left: 52px; }
 .fbook__name { display: block; font-weight: 800; color: var(--olive-dark); font-size: 1.16rem; line-height: 1.4; }
 .fbook__desc { margin: 0; color: var(--ink-soft); font-size: 1.04rem; line-height: 1.35; }
+.fbook__pics { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.fbook__pics img { width: 148px; height: auto; display: block; border-radius: 12px; border: 1px solid #e6dcc2; background: #fff; cursor: pointer; box-shadow: 0 2px 8px rgba(80, 60, 20, 0.07); }
 .fbook__done { flex: 0 0 auto; margin-top: 4px; border: 1.5px solid var(--olive-dark); background: #fff; color: var(--olive-dark); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 0.82rem; cursor: pointer; transition: background 0.2s, color 0.2s, transform 0.15s; }
 .fbook__done:hover { transform: translateY(-1px); }
 .fbook__item.is-done .fbook__done { background: var(--olive-dark); color: #fff; border-color: var(--olive-dark); }
@@ -2887,6 +2893,22 @@ main { flex: 1 0 auto; }
 }
 #hwPanel2 .fbook { padding: 0; border: 0; background: none; box-shadow: none; }
 #hwPanel2 .fbook::before { display: none; }
+/* тетрадь-игра «Пальчиковая»: рельса стикеров — только Болтун/логопед; ученикам показываем подсет упражнений */
+body:not(.hw-is-boltun):not(.hw-is-teacher) #fbookRail { display: none !important; }
+#hwPanel1 .hw-block__head .edx-gsel { font: 600 14px Inter, sans-serif; color: #1e3a5f; background: #fffdf8; border: 1.5px solid rgba(158, 148, 112, 0.45); border-radius: 10px; padding: 7px 10px; cursor: pointer; }
+#hwPanel1 .hw-block__head .hw-done { margin-left: auto; }
+/* дневник ученика: Лексика — только занятие Четверушкиной, без рельс стикеров и переключателя пособий; Звук — без стикеров звуков и авторов */
+body.lex-pupil #hwPanel7 .z-rail, body.lex-pupil #hwPanel7 .hw-plaque, body.lex-pupil #hwPanel6 .z-rail { display: none !important; }
+.zlesson-static { font-weight: 800; }
+#hwPanel2 .hw-block { position: relative; }
+#hwPanel2 .fbook { padding-right: 0; min-height: 372px; }
+.fbook__rail { position: absolute; z-index: 3; top: 14px; right: 0; display: flex; flex-direction: column; gap: 7px; }
+#fbookRail .zst { width: 42px; min-height: 30px; padding: 7px 4px; text-align: center; font-size: 0.85rem; }
+@media (max-width: 700px) {
+  #hwPanel2 .fbook { padding-right: 0; min-height: 0; }
+  .fbook__rail { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+}
+
 #hwPanel2 .fbook__name { line-height: 1.3; }
 #hwPanel2 .fbook__desc { line-height: 1.45; }
 
@@ -4003,6 +4025,13 @@ main { flex: 1 0 auto; }
 #hwPanel5 .agvideo-grid video { width: 100%; border-radius: 12px; background: #1c1c1c; display: block; }
 #hwPanel5 .agvideo-grid figcaption { font-weight: 700; margin-top: 5px; }
 #hwPanel5 .agvideo-grid[hidden], #hwPanel5 .ag-list[hidden], #hwPanel5 .ag-pile[hidden] { display: none !important; }
+#hwPanel5 .agv-frame { position: relative; display: block; }
+.agv-poster { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; border: none; border-radius: 12px; cursor: pointer; color: #fdfbf3; text-align: center; padding: 12px; background: radial-gradient(9px at 18% 22%, rgba(244, 187, 66, 0.5) 35%, transparent 65%), radial-gradient(7px at 78% 14%, rgba(255, 217, 106, 0.4) 35%, transparent 65%), radial-gradient(6px at 64% 76%, rgba(111, 182, 221, 0.4) 35%, transparent 65%), radial-gradient(11px at 32% 82%, rgba(141, 214, 121, 0.35) 35%, transparent 65%), linear-gradient(165deg, #2c4468 0%, #101b32 58%, #24395e 100%); }
+.agv-poster__name { font-weight: 800; font-size: 1.02rem; line-height: 1.25; text-shadow: 0 2px 6px rgba(8, 22, 48, 0.5); }
+.agv-poster__play { width: 54px; height: 54px; border-radius: 50%; background: rgba(255, 253, 243, 0.94); color: #1f4fa3; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(10, 26, 55, 0.4), 0 0 0 5px rgba(244, 187, 66, 0.28); transition: transform 0.15s; }
+.agv-poster__play svg { width: 26px; height: 26px; margin-left: 3px; }
+.agv-poster__tag { font-size: 0.72rem; font-weight: 700; opacity: 0.85; letter-spacing: 0.05em; text-transform: uppercase; }
+.agv-poster:hover .agv-poster__play { transform: scale(1.08); }
 
 /* ============ hwPanel7 «Лексическая тема»: пособие Е. Н. Четверушкиной ============ */
 #hwPanel7 { position: relative; padding-right: 196px; }
@@ -4327,3 +4356,18 @@ main { flex: 1 0 auto; }
 @media (max-width: 640px) { #hwPanel7 .sss-ringfig img { width: 250px; height: 250px; } }
 @media (max-width: 640px) { #hwPanel7 .sss-zoo img { width: 96px; height: 96px; } }
 @media (max-width: 640px) { #hwPanel7 .sss-poem-row { grid-template-columns: 1fr; } #hwPanel7 .sss-poem-img { width: 280px; height: 280px; margin: 4px auto 0; } }
+/* Лексика на отдыхе (с 15.12.2026): панель hwPanel7 показывает только «Отдыхаем!» */
+.hw-panel.hw-rest:not([hidden]) { display: flex; flex-direction: column; min-height: max(420px, calc(100svh - 290px)); border: 1px solid #d5dbe6; background-color: #fff; background-image: linear-gradient(90deg, transparent calc(100% - 46px), #f8a1a1 calc(100% - 46px), #f8a1a1 calc(100% - 43px), transparent calc(100% - 43px)), repeating-linear-gradient(to bottom, rgba(96, 145, 200, 0.42) 0 1px, transparent 1px 16px); }
+.hw-panel.hw-rest > .z-rail, .hw-panel.hw-rest > .hw-block { display: none !important; }
+.hw-panel.hw-rest .hw-break { display: flex; flex: 1 0 auto; align-items: center; justify-content: center; padding: 26px 0 18px; }
+body.hw-is-boltun .hw-panel.hw-rest { display: block; border: 0; background: none; }
+body.hw-is-boltun .hw-panel.hw-rest .hw-break { display: none !important; }
+body.hw-is-boltun .hw-panel.hw-rest > .hw-block { display: flex !important; }
+body.hw-is-boltun .hw-panel.hw-rest > .z-rail { display: block !important; }
+/* Амир: в блоке Звук — только два мини-стикера С и З (с 15.12.2026) */
+body:not(.hw-is-boltun) .z-rail .zst:not([data-ztab="c"]):not([data-ztab="zc"]) { display: none; }
+body:not(.hw-is-boltun) .z-rail .zst { min-height: auto; padding: 5px 10px; font-size: .72rem; }
+#hwPanel6 .z-mini { display: none; }
+body:not(.hw-is-boltun) #hwPanel6 .z-mini { display: flex; gap: 8px; padding: 2px 0 4px; }
+body:not(.hw-is-boltun) #hwPanel6 .z-mini .zst { min-height: auto; padding: 5px 16px; font-size: .8rem; }
+body:not(.hw-is-boltun) #hwPanel6 .z-rail .z-stickers { display: none; }

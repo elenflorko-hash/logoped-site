@@ -622,6 +622,14 @@
       new MutationObserver(function () { if (sssNav && sssNav.rebuild) sssNav.rebuild(); }).observe(lesson, { attributes: true, attributeFilter: ["hidden"] });
     }
   }
+  window.SSS_PUPIL_MODE = function (on) {
+    if (on) { setPlaque(false); show(1, false); }
+    else {
+      var sv = 1;
+      try { sv = parseInt(localStorage.getItem("florko_sss_task"), 10) || 1; } catch (e) {}
+      show(sv);
+    }
+  };
   var saved = "1";
   try { saved = localStorage.getItem("florko_sss_task") || "1"; } catch (e) {}
   show(parseInt(saved, 10) || 1);

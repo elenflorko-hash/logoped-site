@@ -24,12 +24,11 @@ window.PUPILS_HW = {
     schedule: "вторник, четверг в 17:00",
     framePhoto: "",       // фото для рамочки справа, например: "assets/students/amir-photo.jpg"
     photoUrl: "",         // например: "assets/students/amir.jpg"
-    hwId: "2026-12-05",
-    hwDate: "2026-12-05",
+    hwId: "2026-12-15",
+    hwDate: "2026-12-15",
     avatarIcon: "rocket",
     hwGiven: true,
-    restBlocks: ["Когнитивка", "Лексика"],
-    hwDoneStamp: "2026-12-11"  // красный штамп «Выполнено» и закрытый вход в задания. Удали строку, чтобы снова открыть.
+    restBlocks: ["Когнитивка", "Лексика", "Пальчиковая"]
   }
 };
 window.PUPILS_HW["ДЕМО"] = window.PUPILS_HW["АМИР"];
@@ -61,8 +60,8 @@ window.PUPILS_HW["СЕМЕН"] = window.PUPILS_HW["СЕМЕН ЗАГРАЙ"];
 if (!window.FLORKO_PROD_HOST) window.PUPILS_HW["БОЛТУН"] = {
   name: "Каталог игр — Болтун",
   goal: "Стенд всех игр стадии «говорящие».",
-  hwId: "2026-12-05",
-  hwDate: "2026-12-05",
+  hwId: "2026-12-15",
+  hwDate: "2026-12-15",
   avatarIcon: "star",
   hwGiven: true
 };

@@ -10,9 +10,14 @@ const PUPILS = window.PUPILS_HW || {};
 
 const HW_CALENDAR = [
   {
-    date: "2026-12-05",
+    date: "2026-12-15",
     title: "Текущее задание",
     current: true,
+    summary: "Речевой выдох «Плавный ветерок» (игра «Звёздная дорожка»), пальчиковая гимнастика, фонематический слух [С/З/Ш], когнитивные игры, артикуляционная гимнастика, автоматизация [С] (игра «Насос-шарик» + Занятие 9 с отметками) и [З] (игра «Комарик» + Занятие 5 с отметками: звонкие слоги, слова и предложения, вставка буквы з, стишок «Золотой закат», сюжетная картинка «найди ошибки»)."
+  },
+  {
+    date: "2026-12-05",
+    title: "Автоматизация [С] и [З]: занятия 9 и 4",
     summary: "Речевой выдох «Плавный ветерок» (игра «Звёздная дорожка»), пальчиковая гимнастика, фонематический слух [С/З/Ш], когнитивные игры, артикуляционная гимнастика, автоматизация [С] (игра «Насос-шарик» + Занятие 9 с отметками) и [З] (Занятие 4 с отметками + лист № 2), лексическая тема «Зимующие птицы»."
   }
 ];
@@ -27,7 +32,7 @@ const HW_CALENDAR = [
     goal: "Тестовый режим",
     photoUrl: "",
     avatarIcon: "star",
-    hwDate: "2026-12-05",
+    hwDate: "2026-12-15",
     hwGiven: true
   };
   let ADMIN_PARAM = false;
@@ -172,6 +177,16 @@ const HW_CALENDAR = [
   function applyBoltunView() {
     var on = isBoltun();
     document.body.classList.toggle("hw-is-boltun", on);
+    var zsc = document.querySelector('.z-rail .zst[data-ztab="c"]');
+    var zsz = document.querySelector('.z-rail .zst[data-ztab="zc"]');
+    if (zsc) zsc.dataset.orig = zsc.dataset.orig || zsc.textContent;
+    if (zsz) zsz.dataset.orig = zsz.dataset.orig || zsz.textContent;
+    if (zsc) zsc.textContent = on ? zsc.dataset.orig : "С";
+    if (zsz) zsz.textContent = on ? zsz.dataset.orig : "З";
+    var d7 = document.getElementById("hwDone7");
+    if (d7) { d7.hidden = on ? false : !!d7.dataset.rest; if (on) d7.removeAttribute("data-rest"); }
+    var teacherOn = !!window.FLORKO_TEACHER || /[?&](mode=teacher|admin=1)/.test(location.search);
+    document.body.classList.toggle("hw-is-teacher", teacherOn);
     tabButtons.forEach(function (tab) {
       if (!tab) return;
       if (on) {
@@ -278,12 +293,17 @@ const HW_CALENDAR = [
     doneButtons.forEach(function (btn, i) {
       if (!btn) return;
       if (REST_BLOCKS[i]) {
-        btn.hidden = true;
-        btn.dataset.rest = "1";
-        btn.setAttribute("aria-pressed", "false");
-        btn.classList.remove("is-done");
-        setDoneLabel(btn, false);
-        return;
+        if (isBoltun() && i === 6) {
+          btn.hidden = false;
+          delete btn.dataset.rest;
+        } else {
+          btn.hidden = true;
+          btn.dataset.rest = "1";
+          btn.setAttribute("aria-pressed", "false");
+          btn.classList.remove("is-done");
+          setDoneLabel(btn, false);
+          return;
+        }
       }
       btn.setAttribute("aria-pressed", state[i] ? "true" : "false");
       btn.classList.toggle("is-done", !!state[i]);
@@ -655,13 +675,13 @@ const HW_CALENDAR = [
 
         const open = document.createElement("button");
         open.type = "button";
+        open.className = "hw-diary__open";
         if (stamped) {
-          open.className = "hw-diary__open hw-diary__open--closed";
+          open.classList.add("hw-diary__open--closed");
           open.disabled = true;
           open.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>' + (st === "sent" ? "Отчёт отправлен" : st === "closed" ? "Задание закрыто" : "Задания закрыты") + '</span>';
         } else {
-          open.className = "hw-diary__open";
-          open.textContent = "Открыть задания →";
+          open.innerHTML = 'Открыть задания <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h13.5M13 6.5 18.8 12 13 17.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
         }
         open.addEventListener("click", function () {
           showTasks();
@@ -903,7 +923,7 @@ const HW_CALENDAR = [
       renderDiary();
       if (restoreView && loadView() === "tasks" && !hwStampState()) showTasks(); else showDiary();
       if (window.HW_GAMES) window.HW_GAMES.onOpen(currentCode);
-      if (window.FINGERS_HW) window.FINGERS_HW.onOpen(currentCode);
+      if (window.FINGERS_HW) window.FINGERS_HW.onOpen(currentCode, currentAssignmentId());
     } else {
       setShown(navPupilLink, false);
       setShown(pupilHead, false);
@@ -963,6 +983,27 @@ const HW_CALENDAR = [
     currentCode = pupil.hwCode ? normalize(pupil.hwCode) : normalize(code);
     currentPupil = pupil;
     applyBoltunView();
+    const hgHost = document.getElementById("amirHideHost");
+    if (hgHost && !hgHost.dataset.mounted && window.FLORKO_HIDE_GAME) {
+      hgHost.dataset.mounted = "1";
+      window.FLORKO_HIDE_GAME(hgHost);
+    }
+    const breathSel = document.getElementById("breathGameSel");
+    if (breathSel) {
+      const breathKey = "florko_hw_breath_v1_" + currentCode;
+      const applyBreath = function () {
+        const hideOn = breathSel.value === "hide";
+        const star = document.getElementById("starGame");
+        if (star) star.hidden = hideOn;
+        if (hgHost) hgHost.hidden = !hideOn;
+        try { localStorage.setItem(breathKey, breathSel.value); } catch (e) {}
+      };
+      let savedBreath = "";
+      try { savedBreath = localStorage.getItem(breathKey) || ""; } catch (e) {}
+      breathSel.value = savedBreath === "hide" ? "hide" : "star";
+      breathSel.onchange = applyBreath;
+      applyBreath();
+    }
     window.__hwRestoreView = !!restoreView;
     renderCabinet(pupil, !!restoreView);
     gateView.hidden = true;
@@ -1007,6 +1048,7 @@ const HW_CALENDAR = [
     currentCode = "";
     currentPupil = null;
     document.body.classList.remove("hw-is-boltun");
+    document.body.classList.remove("hw-is-teacher");
     var ld = document.getElementById("logoDiary");
     if (ld) setShown(ld, false);
     if (navPupilLink) {
