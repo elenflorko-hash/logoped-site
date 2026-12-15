@@ -2309,6 +2309,28 @@ window.HW_GAMES = (function () {
       t = String(t || "").trim();
       return /^\[[А-ЯЁ]\]$/.test(t);
     }
+    function answerRow(p) {
+      var mascots = [];
+      var z = false, s = false;
+      Array.prototype.forEach.call(p.querySelectorAll("b.pg-hit"), function (b) {
+        if (!/^\[[А-ЯЁ]\]$/.test(b.textContent.trim())) return;
+        if (b.classList.contains("pg-hit--z")) z = true; else s = true;
+      });
+      if (!s && !z) return null;
+      var row = document.createElement("div");
+      row.className = "pg-answer";
+      function addBtn(cls, inner) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "pg-ans " + cls;
+        b.innerHTML = inner;
+        row.appendChild(b);
+      }
+      if (s) addBtn("pg-ans--icon", '<img src="' + MASC.nasos + '" alt=""><span>Это оно!</span>');
+      if (z) addBtn("pg-ans--icon", '<img src="' + MASC.komar + '" alt=""><span>Это оно!</span>');
+      addBtn("pg-ans--yel", "<span>Другой звук!</span>");
+      return row;
+    }
     function decorateChain(p) {
       if (p.__pgDone) return;
       p.__pgDone = true;
@@ -2349,6 +2371,8 @@ window.HW_GAMES = (function () {
       });
       p.innerHTML = "";
       p.appendChild(frag);
+      var ans = answerRow(p);
+      if (ans) p.insertAdjacentElement("afterend", ans);
     }
     Array.prototype.forEach.call(zone.querySelectorAll(".pg-chain"), decorateChain);
   })();
