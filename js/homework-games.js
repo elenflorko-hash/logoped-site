@@ -2297,5 +2297,60 @@ window.HW_GAMES = (function () {
       if (o.__agPoster) o.__agPoster();
     });
   }, true);
+  /* ---------------- Кнопки-подсказки игры «Поймай звук» (без звука) ---------------- */
+  (function phonBtns() {
+    var zone = document.getElementById("phonZone");
+    if (!zone) return;
+    var MASC = {
+      nasos: "assets/homework/mascots/nasos.png?v=1",
+      komar: "assets/homework/mascots/komar.png?v=1"
+    };
+    function isSoundToken(t) {
+      t = String(t || "").trim();
+      return /^\[[А-ЯЁ]\]$/.test(t);
+    }
+    function decorateChain(p) {
+      if (p.__pgDone) return;
+      p.__pgDone = true;
+      var kids = Array.prototype.slice.call(p.childNodes);
+      var frag = document.createDocumentFragment();
+      kids.forEach(function (node) {
+        if (node.nodeType === 3) {
+          node.nodeValue.split("\u2013").forEach(function (bit, i) {
+            var t = bit.trim();
+            if (!t) return;
+            if (i > 0) frag.appendChild(document.createTextNode(" \u2013 "));
+            var s = document.createElement("span");
+            s.className = "pg-yel";
+            s.textContent = t;
+            frag.appendChild(s);
+          });
+        } else if (node.nodeType === 1) {
+          frag.appendChild(document.createTextNode(" \u2013 "));
+          var b = node;
+          if (b.classList.contains("pg-hit")) {
+            b.classList.add("pg-big");
+            var txt = b.textContent.trim();
+            if (isSoundToken(txt)) {
+              var img = document.createElement("img");
+              img.src = MASC[b.classList.contains("pg-hit--z") ? "komar" : "nasos"];
+              img.alt = "";
+              img.loading = "lazy";
+              b.insertBefore(img, b.firstChild);
+            }
+          } else {
+            var s2 = document.createElement("span");
+            s2.className = "pg-yel";
+            s2.appendChild(b);
+            b = s2;
+          }
+          frag.appendChild(b);
+        }
+      });
+      p.innerHTML = "";
+      p.appendChild(frag);
+    }
+    Array.prototype.forEach.call(zone.querySelectorAll(".pg-chain"), decorateChain);
+  })();
   return API;
 })();
