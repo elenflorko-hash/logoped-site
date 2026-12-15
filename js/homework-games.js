@@ -2306,17 +2306,52 @@ window.HW_GAMES = (function () {
       komar: "assets/homework/mascots/komar.png?v=1"
     };
     var ac = null;
-    function ding() {
+    function ctx() {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      return ac;
+    }
+    function pgSound(kind) {
       try {
-        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-        var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
-        o.type = "triangle";
-        o.frequency.setValueAtTime(1250, t);
-        o.frequency.exponentialRampToValueAtTime(1650, t + 0.1);
-        g.gain.setValueAtTime(0.35, t);
-        g.gain.exponentialRampToValueAtTime(0.01, t + 0.5);
-        o.connect(g); g.connect(ac.destination);
-        o.start(t); o.stop(t + 0.52);
+        var a = ctx(), t = a.currentTime;
+        if (kind === "nasos") { /* псссс — шум через полосовой фильтр, затухает */
+          var dur = 0.9;
+          var buf = a.createBuffer(1, a.sampleRate * dur, a.sampleRate);
+          var d = buf.getChannelData(0);
+          for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+          var src = a.createBufferSource(); src.buffer = buf;
+          var f = a.createBiquadFilter(); f.type = "bandpass";
+          f.frequency.setValueAtTime(4200, t);
+          f.frequency.exponentialRampToValueAtTime(2600, t + dur);
+          f.Q.value = 1.2;
+          var g = a.createGain();
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.5, t + 0.06);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          src.connect(f); f.connect(g); g.connect(a.destination);
+          src.start(t); src.stop(t + dur);
+        } else if (kind === "komar") { /* зззз — пилящий гул с тремоло */
+          var o = a.createOscillator(); o.type = "sawtooth";
+          o.frequency.setValueAtTime(430, t);
+          var lfo = a.createOscillator(); lfo.frequency.value = 24;
+          var lg = a.createGain(); lg.gain.value = 130;
+          lfo.connect(lg); lg.connect(o.frequency);
+          var g2 = a.createGain();
+          g2.gain.setValueAtTime(0.0001, t);
+          g2.gain.exponentialRampToValueAtTime(0.28, t + 0.05);
+          g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+          o.connect(g2); g2.connect(a.destination);
+          o.start(t); lfo.start(t);
+          o.stop(t + 0.72); lfo.stop(t + 0.72);
+        } else { /* жёлтая — короткое «туп» */
+          var o2 = a.createOscillator(); o2.type = "sine";
+          o2.frequency.setValueAtTime(320, t);
+          o2.frequency.exponentialRampToValueAtTime(140, t + 0.14);
+          var g3 = a.createGain();
+          g3.gain.setValueAtTime(0.5, t);
+          g3.gain.exponentialRampToValueAtTime(0.01, t + 0.18);
+          o2.connect(g3); g3.connect(a.destination);
+          o2.start(t); o2.stop(t + 0.2);
+        }
       } catch (e) {}
     }
     function sparkle(b) {
@@ -2336,13 +2371,13 @@ window.HW_GAMES = (function () {
       if (!s && !z) return null;
       var row = document.createElement("div");
       row.className = "pg-answer";
-      function addBtn(cls, inner) {
+      function addBtn(cls, snd, inner) {
         var b = document.createElement("button");
         b.type = "button";
         b.className = "pg-ans " + cls;
         b.innerHTML = inner;
         b.addEventListener("click", function () {
-          ding();
+          pgSound(snd);
           b.classList.remove("wave");
           void b.offsetWidth;
           b.classList.add("wave");
@@ -2350,9 +2385,9 @@ window.HW_GAMES = (function () {
         });
         row.appendChild(b);
       }
-      if (s) addBtn("pg-ans--icon", '<img src="' + MASC.nasos + '" alt="">');
-      if (z) addBtn("pg-ans--icon", '<img src="' + MASC.komar + '" alt="">');
-      addBtn("pg-ans--yel", "<b>Другой звук!</b>");
+      if (s) addBtn("pg-ans--icon", "nasos", '<img src="' + MASC.nasos + '" alt="">');
+      if (z) addBtn("pg-ans--icon", "komar", '<img src="' + MASC.komar + '" alt="">');
+      addBtn("pg-ans--yel", "yel", "<b>Другой звук!</b>");
       return row;
     }
     function decorateChain(p) {
