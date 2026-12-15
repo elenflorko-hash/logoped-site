@@ -2306,17 +2306,40 @@ window.HW_GAMES = (function () {
       komar: "assets/homework/mascots/komar.png?v=1"
     };
     var ac = null;
+    function ctx() {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      return ac;
+    }
     function ding() {
       try {
-        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-        var o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+        var a = ctx();
+        var o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
         o.type = "triangle";
         o.frequency.setValueAtTime(1250, t);
         o.frequency.exponentialRampToValueAtTime(1650, t + 0.1);
         g.gain.setValueAtTime(0.35, t);
         g.gain.exponentialRampToValueAtTime(0.01, t + 0.5);
-        o.connect(g); g.connect(ac.destination);
+        o.connect(g); g.connect(a.destination);
         o.start(t); o.stop(t + 0.52);
+      } catch (e) {}
+    }
+    function pump() { /* короткий «пф-ф» — толчок воздуха, как у насоса */
+      try {
+        var a = ctx(), t = a.currentTime, dur = 0.4;
+        var buf = a.createBuffer(1, a.sampleRate * dur, a.sampleRate);
+        var d = buf.getChannelData(0);
+        for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        var src = a.createBufferSource(); src.buffer = buf;
+        var f = a.createBiquadFilter(); f.type = "bandpass";
+        f.frequency.setValueAtTime(1800, t);
+        f.frequency.exponentialRampToValueAtTime(500, t + dur);
+        f.Q.value = 0.8;
+        var g = a.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.4, t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        src.connect(f); f.connect(g); g.connect(a.destination);
+        src.start(t); src.stop(t + dur);
       } catch (e) {}
     }
     function answerRow(p) {
@@ -2329,17 +2352,17 @@ window.HW_GAMES = (function () {
       if (!s && !z) return null;
       var row = document.createElement("div");
       row.className = "pg-answer";
-      function addBtn(cls, inner) {
+      function addBtn(cls, snd, inner) {
         var b = document.createElement("button");
         b.type = "button";
         b.className = "pg-ans " + cls;
         b.innerHTML = inner;
-        b.addEventListener("click", function () { ding(); });
+        b.addEventListener("click", function () { (snd === "nasos" ? pump : ding)(); });
         row.appendChild(b);
       }
-      if (s) addBtn("pg-ans--icon", '<img src="' + MASC.nasos + '" alt="">');
-      if (z) addBtn("pg-ans--icon", '<img src="' + MASC.komar + '" alt="">');
-      addBtn("pg-ans--yel", "<b>Другой звук!</b>");
+      if (s) addBtn("pg-ans--icon", "nasos", '<img src="' + MASC.nasos + '" alt="">');
+      if (z) addBtn("pg-ans--icon", "komar", '<img src="' + MASC.komar + '" alt="">');
+      addBtn("pg-ans--yel", "yel", "<b>Другой звук!</b>");
       return row;
     }
     function decorateChain(p) {
