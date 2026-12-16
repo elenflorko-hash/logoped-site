@@ -133,7 +133,7 @@
     var minis = document.getElementById("lexMinis");
     if (!box || !minis) return;
     var BOOKS = ["4-5", "5-6", "6-7"];
-    var BOOK_TOPICS = { "4-5": ["Зимующие птицы", "Овощи", "Фрукты", "Одежда", "Игрушки"], "5-6": ["Овощи", "Фрукты", "Одежда", "Игрушки"], "6-7": ["Овощи", "Фрукты", "Одежда", "Игрушки"] };
+    var BOOK_TOPICS = { "4-5": ["Зимующие птицы", "Овощи", "Фрукты", "Одежда и обувь", "Игрушки"], "5-6": ["Овощи", "Фрукты", "Одежда", "Игрушки"], "6-7": ["Овощи", "Фрукты", "Одежда", "Игрушки"] };
     var TOPICS = BOOK_TOPICS["4-5"];
     var st = { b: BOOKS[0], t: TOPICS[0] };
     try {
@@ -141,15 +141,18 @@
       if (raw && BOOKS.indexOf(raw.b) > -1 && BOOK_TOPICS[raw.b].indexOf(raw.t) > -1) st = raw;
     } catch (e) {}
     function topicsFor(b) { return BOOK_TOPICS[b] || []; }
-    var A = "assets/homework/lex-zim/";
-    function img(n, w, cap) {
-      return '<figure class="lexb-img"><img src="' + A + n + '.png?v=1" alt="' + cap + '" loading="lazy">' +
-             (cap ? '<figcaption>' + cap + "</figcaption>" : "") + "</figure>";
-    }
-    function zimHtml() {
+    var TOPICS_IMG = {
+      "Зимующие птицы": ["lex-zim", 5, 3],
+      "Овощи": ["lex-ovosh", 7, 1],
+      "Фрукты": ["lex-frukt", 7, 1],
+      "Одежда и обувь": ["lex-odezh", 6, 1],
+      "Игрушки": ["lex-igrush", 5, 1]
+    };
+    function topicHtml(t) {
+      var m = TOPICS_IMG[t];
       var s = '<div class="lexb-pages">';
-      for (var i = 1; i <= 5; i++) {
-        s += '<img class="lexb-page" src="' + A + 'str' + i + '.png?v=3" alt="Зимующие птицы. Пособие Арбековой 4-5, стр. ' + i + '" loading="lazy">';
+      for (var i = 1; i <= m[1]; i++) {
+        s += '<img class="lexb-page" src="assets/homework/' + m[0] + '/str' + i + '.png?v=' + m[2] + '" alt="' + t + '. Пособие Арбековой 4-5, стр. ' + i + '" loading="lazy">';
       }
       return s + "</div>";
     }
@@ -173,7 +176,7 @@
       var tx = document.getElementById("sssLexText");
       if (tt) tt.textContent = "Арбекова " + st.b + " · " + st.t;
       if (tx) {
-        if (st.t === "Зимующие птицы") { tx.className = "lexb-wrap"; tx.innerHTML = zimHtml(); }
+        if (TOPICS_IMG[st.t]) { tx.className = "lexb-wrap"; tx.innerHTML = topicHtml(st.t); }
         else { tx.className = "l8-pending"; tx.textContent = "Отдыхаем — пособие «" + st.t + "» (" + st.b + ") появится здесь позже."; }
       }
     }
