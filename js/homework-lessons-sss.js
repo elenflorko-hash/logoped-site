@@ -90,6 +90,7 @@
   })();
   /* плашки: Лексическая тема (заглушка) / Развитие речи */
   function setPlaque(lex) {
+    try { localStorage.setItem("florko_hw7_plaque", lex ? "lex" : "rech"); } catch (e) {}
     var pLex = document.getElementById("sssPlaqueLex");
     var pRech = document.getElementById("sssPlaqueRech");
     var lexB = document.getElementById("sssLex");
@@ -112,6 +113,10 @@
     var pRech = document.getElementById("sssPlaqueRech");
     if (pLex) pLex.addEventListener("click", function () { setPlaque(true); });
     if (pRech) pRech.addEventListener("click", function () { setPlaque(false); });
+    try {
+      var saved7 = localStorage.getItem("florko_hw7_plaque");
+      if (saved7 === "lex" && pLex && !pLex.classList.contains("is-active")) setPlaque(true);
+    } catch (e) {}
     var pBtn = document.getElementById("hwPrint7");
     if (pBtn) pBtn.addEventListener("click", function () { window.print(); });
     var pBtn6 = document.getElementById("hwPrint6");

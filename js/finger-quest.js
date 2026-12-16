@@ -177,6 +177,10 @@ window.FINGERS_HW = (function () {
     rail = $("fbookRail");
     if (!book || !list) return false;
     if (!built) {
+      try {
+        var g0 = parseInt(sessionStorage.getItem("florko_fq_g_" + code) || "1", 10);
+        if (g0 >= 1 && g0 <= NG) curG = g0; else curG = 1;
+      } catch (e) { curG = 1; }
       if (rail && !pupilMode) {
         var pal = ["#6ba3dd", "#e0894a", "#7fae62", "#c95f55", "#4a7cbf", "#e09086", "#5e9146", "#8fbc72", "#3a67a8", "#8aa85a"];
         for (var g = 1; g <= NG; g++) {
@@ -190,6 +194,7 @@ window.FINGERS_HW = (function () {
             b.setAttribute("aria-selected", gNum === curG ? "true" : "false");
             b.addEventListener("click", function () {
               curG = gNum;
+              try { sessionStorage.setItem("florko_fq_g_" + code, String(curG)); } catch (e) {}
               render();
               if (book.scrollIntoView) book.scrollIntoView({ block: "nearest" });
             });
