@@ -154,10 +154,10 @@
       if (tt) tt.textContent = "Арбекова " + st.b + " · " + st.t;
       if (tx) tx.textContent = "Отдыхаем — пособие «" + st.t + "» (" + st.b + ") появится здесь позже.";
     }
-    box.innerHTML = BOOKS.map(function (b) {
+    box.innerHTML = '<span class="lex-cap">Пособие</span>' + BOOKS.map(function (b) {
       return '<button type="button" class="zst sss-soon" data-lb="' + b + '" role="tab" aria-selected="false">Арбекова ' + b + "</button>";
     }).join("");
-    minis.innerHTML = TOPICS.map(function (t) {
+    minis.innerHTML = '<span class="lex-cap">Тема</span>' + TOPICS.map(function (t) {
       return '<button type="button" class="zst sss-soon" data-lt="' + t + '" role="tab" aria-selected="false">' + t + "</button>";
     }).join("");
     box.addEventListener("click", function (e) {
