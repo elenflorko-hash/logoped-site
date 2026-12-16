@@ -86,7 +86,7 @@ window.FINGERS_HW = (function () {
   var built = false;
   var st = [];
   var book, stepLabel, progressLabel, list, rail;
-  var NG = 10;
+  var NG = 2;
   var curG = 1;
   var pupilMode = false;
   var sel = null;
@@ -110,7 +110,7 @@ window.FINGERS_HW = (function () {
   }
 
   function grp(i) {
-    return 1;
+    return i < 13 ? 1 : 2;
   }
 
   function $(id) { return document.getElementById(id); }
