@@ -132,12 +132,32 @@
     var minis = document.getElementById("lexMinis");
     if (!box || !minis) return;
     var BOOKS = ["4-5", "5-6", "6-7"];
-    var TOPICS = ["Овощи", "Фрукты", "Одежда", "Игрушки"];
+    var TOPICS = ["Зимующие птицы", "Овощи", "Фрукты", "Одежда", "Игрушки"];
     var st = { b: BOOKS[0], t: TOPICS[0] };
     try {
       var raw = JSON.parse(localStorage.getItem("florko_lex") || "null");
       if (raw && BOOKS.indexOf(raw.b) > -1 && TOPICS.indexOf(raw.t) > -1) st = raw;
     } catch (e) {}
+    var A = "assets/homework/lex-zim/";
+    function img(n, w, cap) {
+      return '<figure class="lexb-img"><img src="' + A + n + '.png?v=1" alt="' + cap + '" loading="lazy">' +
+             (cap ? '<figcaption>' + cap + "</figcaption>" : "") + "</figure>";
+    }
+    function zimHtml() {
+      return '<div class="lexb">' +
+        '<div class="lexb-task"><span class="lexb-num">1</span><p class="lexb-txt">Это зимующие птицы. Назови их. (<i>Синица, голубь, ворона, воробей.</i>) Рассмотри символы внизу и расскажи о строении и цвете оперения каждой птицы.</p>' +
+        '<div class="lexb-row">' + img("sinica", 0, "Синица") + img("golub", 0, "Голубь") + img("vorona", 0, "Ворона") + img("vorobey", 0, "Воробей") + "</div>" +
+        '<div class="lexb-symbols"><figure class="lexb-img"><img src="' + A + 'stroenie.png?v=1" alt="Символ: строение" loading="lazy"><figcaption>Строение</figcaption></figure>' +
+        '<figure class="lexb-img"><img src="' + A + 'cveta.png?v=1" alt="Символ: цвет оперения" loading="lazy"><figcaption>Цвет оперения</figcaption></figure></div></div>' +
+        '<div class="lexb-task"><span class="lexb-num">2</span><p class="lexb-txt">Составь предложения о зимующих птицах по образцу: <i>У синицы маленькая чёрная голова с белыми щёчками, жёлтая грудка, чёрный хвост, два пёстрых крыла и две серые лапки.</i></p></div>' +
+        '<div class="lexb-task"><span class="lexb-num">3</span><p class="lexb-txt">Послушай рассказ: <i>«Однажды зимой Ваня вместе с папой решили прогуляться по заснеженному парку. В парке было много зимующих птиц. Ваня и папа подошли к кормушке и насыпали в неё семечки и хлебные крошки. К кормушке подлетали разные птички и с удовольствием клевали угощение»</i>.</p></div>' +
+        '<div class="lexb-task"><span class="lexb-num">4</span><p class="lexb-txt">Рассмотри опорные картинки и составь по ним пересказ.</p>' +
+        '<div class="lexb-chain"><div class="lexb-col">' + img("deti", 0, "") + img("park", 0, "") + img("kormushka", 0, "") + img("korm-semena", 0, "") + "</div>" +
+        '<div class="lexb-col">' + img("park", 0, "") + img("pticy-korm", 0, "") + img("semena", 0, "") + img("pticy-korm", 0, "") + "</div></div></div>" +
+        '<div class="lexb-task"><span class="lexb-num">5</span><p class="lexb-txt">«Отгадай загадки». По картинкам-подсказкам «прочитай» загадку снегиря. Образец: <i>У этой птицы чёрная голова, бело-чёрные крылья и длинный чёрный хвост.</i> Соедини линию каждой загадки с картинкой-отгадкой.</p>' +
+        '<div class="lexb-row">' + img("snegir", 0, "Снегирь") + img("golub", 0, "Голубь") + img("soroka", 0, "Сорока") + img("sinica", 0, "Синица") + "</div></div>" +
+        "</div>";
+    }
     function paint() {
       Array.prototype.forEach.call(box.children, function (b) {
         var on = b.getAttribute("data-lb") === st.b;
@@ -152,7 +172,10 @@
       var tt = document.getElementById("sssLexTitle");
       var tx = document.getElementById("sssLexText");
       if (tt) tt.textContent = "Арбекова " + st.b + " · " + st.t;
-      if (tx) tx.textContent = "Отдыхаем — пособие «" + st.t + "» (" + st.b + ") появится здесь позже.";
+      if (tx) {
+        if (st.t === "Зимующие птицы") { tx.className = "lexb-wrap"; tx.innerHTML = zimHtml(); }
+        else { tx.className = "l8-pending"; tx.textContent = "Отдыхаем — пособие «" + st.t + "» (" + st.b + ") появится здесь позже."; }
+      }
     }
     box.innerHTML = '<span class="lex-cap">Пособие</span>' + BOOKS.map(function (b) {
       return '<button type="button" class="zst sss-soon" data-lb="' + b + '" role="tab" aria-selected="false">Арбекова ' + b + "</button>";
