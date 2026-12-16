@@ -148,8 +148,8 @@
     }
     function zimHtml() {
       var s = '<div class="lexb-pages">';
-      for (var i = 1; i <= 3; i++) {
-        s += '<img class="lexb-page" src="' + A + 'str' + i + '.png?v=1" alt="Зимующие птицы. Пособие Арбековой 4-5, разворот ' + i + '" loading="lazy">';
+      for (var i = 1; i <= 5; i++) {
+        s += '<img class="lexb-page" src="' + A + 'str' + i + '.png?v=1" alt="Зимующие птицы. Пособие Арбековой 4-5, стр. ' + i + '" loading="lazy">';
       }
       return s + "</div>";
     }
