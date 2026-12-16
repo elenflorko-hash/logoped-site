@@ -4361,8 +4361,7 @@ body.lex-pupil #hwPanel7 .z-rail, body.lex-pupil #hwPanel7 .hw-plaque, body.lex-
 .hw-plaque:hover { border-color: #8fbf94; }
 #lexStickers .zst, #lexMinis .zst { cursor: pointer; opacity: 1; }
 #hwPanel7 #sssRailGroup { position: relative; }
-#hwPanel7 .z-stickers--help { position: absolute; top: 0; left: 100%; margin-left: 7px; }
-@media (max-width: 760px) { #hwPanel7 .z-stickers--help { display: none; } }
+#hwPanel7 .z-stickers--help { display: none !important; }
 #hwPanel7 .zst.sss-help { width: 34px; height: 34px; font-size: 0.85rem; opacity: 0.55; border-style: dashed; border-color: #b9ae97; color: #7c715c; background: repeating-linear-gradient(45deg, #f6f1e2, #f6f1e2 4px, #efe8d6 4px, #efe8d6 8px); border-radius: 9px; }
 #hwPanel7 .zst.sss-help:hover { opacity: 0.9; }
 #hwPanel7 .zst.sss-help.is-active { opacity: 1; border-style: solid; border-color: #8fbf94; background: #e9f1e4; color: var(--ink); }
