@@ -4367,8 +4367,9 @@ body.lex-pupil #hwPanel7 .z-rail, body.lex-pupil #hwPanel7 .hw-plaque, body.lex-
 #hwPanel7 .zst.sss-help.is-active { opacity: 1; border-style: solid; border-color: #8fbf94; background: #e9f1e4; color: var(--ink); }
 #lexStickers .zst.is-active, #lexMinis .zst.is-active { background: #e9f1e4; border-color: #8fbf94; color: var(--ink); }
 #hwPanel7 .z-stickers--mini { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-#hwPanel7 #lexRailGroup { position: absolute; z-index: 3; right: 173px; top: 92px; width: 132px; display: flex; flex-direction: column; gap: 10px; }
+#hwPanel7 #lexRailGroup { position: absolute; z-index: 3; right: 109px; top: 92px; width: 132px; display: flex; flex-direction: column; gap: 10px; }
 #hwPanel7 #lexRailGroup[hidden] { display: none; }
+@media (max-width: 760px) { #hwPanel7 #lexRailGroup { position: static; width: auto; margin: 8px 0; } }
 #hwPanel7 #lexStickers, #hwPanel7 #lexMinis { position: static; top: auto; right: auto; width: auto; margin: 0; gap: 7px; }
 .lex-cap { font-size: 0.72rem; font-weight: 700; color: #7c715c; letter-spacing: 0.04em; }
 #hwPanel7 #lexStickers .zst { width: auto; height: auto; font-size: 0.84rem; line-height: 1.15; padding: 7px 10px; border-radius: 12px; }
