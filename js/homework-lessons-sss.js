@@ -113,10 +113,6 @@
     var pRech = document.getElementById("sssPlaqueRech");
     if (pLex) pLex.addEventListener("click", function () { setPlaque(true); });
     if (pRech) pRech.addEventListener("click", function () { setPlaque(false); });
-    try {
-      var saved7 = localStorage.getItem("florko_hw7_plaque");
-      if (saved7 === "lex" && pLex && !pLex.classList.contains("is-active")) setPlaque(true);
-    } catch (e) {}
     var pBtn = document.getElementById("hwPrint7");
     if (pBtn) pBtn.addEventListener("click", function () { window.print(); });
     var pBtn6 = document.getElementById("hwPrint6");
@@ -153,7 +149,7 @@
     function zimHtml() {
       var s = '<div class="lexb-pages">';
       for (var i = 1; i <= 3; i++) {
-        s += '<img class="lexb-page" src="' + A + 'str' + i + '.jpg?v=1" alt="Зимующие птицы. Пособие Арбековой 4-5, разворот ' + i + '" loading="lazy">';
+        s += '<img class="lexb-page" src="' + A + 'str' + i + '.png?v=1" alt="Зимующие птицы. Пособие Арбековой 4-5, разворот ' + i + '" loading="lazy">';
       }
       return s + "</div>";
     }
@@ -655,9 +651,11 @@
       var sv = 1;
       try { sv = parseInt(localStorage.getItem("florko_sss_task"), 10) || 1; } catch (e) {}
       show(sv);
+      try { if (localStorage.getItem("florko_hw7_plaque") === "lex") setPlaque(true); } catch (e) {}
     }
   };
   var saved = "1";
   try { saved = localStorage.getItem("florko_sss_task") || "1"; } catch (e) {}
   show(parseInt(saved, 10) || 1);
+  try { if (localStorage.getItem("florko_hw7_plaque") === "lex") setPlaque(true); } catch (e) {}
 })();

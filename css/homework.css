@@ -4374,7 +4374,7 @@ body.lex-pupil #hwPanel7 .z-rail, body.lex-pupil #hwPanel7 .hw-plaque, body.lex-
 .lex-cap { font-size: 0.72rem; font-weight: 700; color: #7c715c; letter-spacing: 0.04em; }
 #hwPanel7 .lexb-wrap { color: var(--ink); }
 #hwPanel7 .lexb-pages { display: flex; flex-wrap: wrap; gap: 14px; padding: 4px 0; }
-#hwPanel7 .lexb-page { width: 100%; border: 1.5px solid #d9d0b8; border-radius: 8px; background: #fff; box-shadow: 0 3px 10px rgba(80, 70, 45, 0.12); }
+#hwPanel7 .lexb-page { width: 100%; border: 0; background: none; box-shadow: none; }
 #hwPanel7 .lexb { display: flex; flex-direction: column; gap: 14px; padding: 6px 0 2px; }
 #hwPanel7 .lexb-task { border-bottom: 1px dashed #d8cfb8; padding-bottom: 12px; }
 #hwPanel7 .lexb-task:last-child { border-bottom: 0; }
