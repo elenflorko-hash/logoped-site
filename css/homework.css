@@ -847,8 +847,8 @@ main { flex: 1 0 auto; }
 .fbook__text { flex: 1; padding-left: 52px; }
 .fbook__name { display: block; font-weight: 800; color: var(--olive-dark); font-size: 1.16rem; line-height: 1.4; }
 .fbook__desc { margin: 0; color: var(--ink-soft); font-size: 1.04rem; line-height: 1.35; }
-.fbook__pics { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-.fbook__pics img { width: 148px; height: auto; display: block; border-radius: 12px; border: 1px solid #e6dcc2; background: #fff; cursor: pointer; box-shadow: 0 2px 8px rgba(80, 60, 20, 0.07); }
+.fbook__pics { display: flex; flex-wrap: nowrap; gap: 10px; margin-top: 10px; }
+.fbook__pics img { flex: 1 1 0; min-width: 0; max-width: 148px; height: auto; display: block; border-radius: 12px; border: 1px solid #e6dcc2; background: #fff; cursor: pointer; box-shadow: 0 2px 8px rgba(80, 60, 20, 0.07); }
 .fbook__done { flex: 0 0 auto; margin-top: 4px; border: 1.5px solid var(--olive-dark); background: #fff; color: var(--olive-dark); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 0.82rem; cursor: pointer; transition: background 0.2s, color 0.2s, transform 0.15s; }
 .fbook__done:hover { transform: translateY(-1px); }
 .fbook__item.is-done .fbook__done { background: var(--olive-dark); color: #fff; border-color: var(--olive-dark); }
@@ -2888,8 +2888,8 @@ main { flex: 1 0 auto; }
 .fbook__text { flex: 1; padding-left: 52px; }
 .fbook__name { display: block; font-weight: 800; color: var(--olive-dark); font-size: 1.16rem; line-height: 1.4; }
 .fbook__desc { margin: 0; color: var(--ink-soft); font-size: 1.04rem; line-height: 1.35; }
-.fbook__pics { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-.fbook__pics img { width: 148px; height: auto; display: block; border-radius: 12px; border: 1px solid #e6dcc2; background: #fff; cursor: pointer; box-shadow: 0 2px 8px rgba(80, 60, 20, 0.07); }
+.fbook__pics { display: flex; flex-wrap: nowrap; gap: 10px; margin-top: 10px; }
+.fbook__pics img { flex: 1 1 0; min-width: 0; max-width: 148px; height: auto; display: block; border-radius: 12px; border: 1px solid #e6dcc2; background: #fff; cursor: pointer; box-shadow: 0 2px 8px rgba(80, 60, 20, 0.07); }
 .fbook__done { flex: 0 0 auto; margin-top: 4px; border: 1.5px solid var(--olive-dark); background: #fff; color: var(--olive-dark); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 0.82rem; cursor: pointer; transition: background 0.2s, color 0.2s, transform 0.15s; }
 .fbook__done:hover { transform: translateY(-1px); }
 .fbook__item.is-done .fbook__done { background: var(--olive-dark); color: #fff; border-color: var(--olive-dark); }
