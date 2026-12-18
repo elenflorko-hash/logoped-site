@@ -2297,5 +2297,111 @@ window.HW_GAMES = (function () {
       if (o.__agPoster) o.__agPoster();
     });
   }, true);
+  /* ---------------- «Поймай звук»: цепочка текстом + большие круглые кнопки-ответы со звуком ---------------- */
+  (function phonBtns() {
+    var zone = document.getElementById("phonZone");
+    if (!zone) return;
+    var MASC = {
+      nasos: "assets/homework/mascots/nasos.png?v=1",
+      komar: "assets/homework/mascots/komar.png?v=1"
+    };
+    var ac = null;
+    function ctx() {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      return ac;
+    }
+    function ding() {
+      try {
+        var a = ctx();
+        var o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+        o.type = "triangle";
+        o.frequency.setValueAtTime(1250, t);
+        o.frequency.exponentialRampToValueAtTime(1650, t + 0.1);
+        g.gain.setValueAtTime(0.35, t);
+        g.gain.exponentialRampToValueAtTime(0.01, t + 0.5);
+        o.connect(g); g.connect(a.destination);
+        o.start(t); o.stop(t + 0.52);
+      } catch (e) {}
+    }
+    function pump() { /* короткий «пф-ф» — толчок воздуха, как у насоса */
+      try {
+        var a = ctx(), t = a.currentTime, dur = 0.4;
+        var buf = a.createBuffer(1, a.sampleRate * dur, a.sampleRate);
+        var d = buf.getChannelData(0);
+        for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        var src = a.createBufferSource(); src.buffer = buf;
+        var f = a.createBiquadFilter(); f.type = "bandpass";
+        f.frequency.setValueAtTime(1800, t);
+        f.frequency.exponentialRampToValueAtTime(500, t + dur);
+        f.Q.value = 0.8;
+        var g = a.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.4, t + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        src.connect(f); f.connect(g); g.connect(a.destination);
+        src.start(t); src.stop(t + dur);
+      } catch (e) {}
+    }
+    function answerRow(p) {
+      var mascots = [];
+      var z = false, s = false;
+      Array.prototype.forEach.call(p.querySelectorAll("b.pg-hit"), function (b) {
+        if (!/^\[[А-ЯЁ]\]$/.test(b.textContent.trim())) return;
+        if (b.classList.contains("pg-hit--z")) z = true; else s = true;
+      });
+      if (!s && !z) return null;
+      var row = document.createElement("div");
+      row.className = "pg-answer";
+      function addBtn(cls, snd, inner) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "pg-ans " + cls;
+        b.innerHTML = inner;
+        b.addEventListener("click", function () { (snd === "nasos" ? pump : ding)(); });
+        row.appendChild(b);
+      }
+      if (s) addBtn("pg-ans--icon", "nasos", '<img src="' + MASC.nasos + '" alt="">');
+      if (z) addBtn("pg-ans--icon", "komar", '<img src="' + MASC.komar + '" alt="">');
+      addBtn("pg-ans--yel", "yel", "<b>Другой звук!</b>");
+      return row;
+    }
+    function decorateChain(p) {
+      if (p.__pgDone) return;
+      p.__pgDone = true;
+      var kids = Array.prototype.slice.call(p.childNodes);
+      var frag = document.createDocumentFragment();
+      kids.forEach(function (node) {
+        if (node.nodeType === 3) {
+          node.nodeValue.split("\u2013").forEach(function (bit, i) {
+            var t = bit.trim();
+            if (!t) return;
+            if (i > 0) frag.appendChild(document.createTextNode(" \u2013 "));
+            var s = document.createElement("span");
+            s.className = "pg-ltr";
+            s.textContent = t;
+            frag.appendChild(s);
+          });
+        } else if (node.nodeType === 1) {
+          frag.appendChild(document.createTextNode(" \u2013 "));
+          var b = node;
+          if (b.classList.contains("pg-hit")) {
+            b.classList.add("pg-hlt");
+            if (b.classList.contains("pg-hit--z")) b.classList.add("pg-hlt--z");
+          } else {
+            var s2 = document.createElement("span");
+            s2.className = "pg-ltr";
+            s2.appendChild(b);
+            b = s2;
+          }
+          frag.appendChild(b);
+        }
+      });
+      p.innerHTML = "";
+      p.appendChild(frag);
+      var ans = answerRow(p);
+      if (ans) p.insertAdjacentElement("afterend", ans);
+    }
+    Array.prototype.forEach.call(zone.querySelectorAll(".pg-chain"), decorateChain);
+  })();
   return API;
 })();

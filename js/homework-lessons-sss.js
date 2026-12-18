@@ -90,6 +90,7 @@
   })();
   /* плашки: Лексическая тема (заглушка) / Развитие речи */
   function setPlaque(lex) {
+    try { localStorage.setItem("florko_hw7_plaque", lex ? "lex" : "rech"); } catch (e) {}
     var pLex = document.getElementById("sssPlaqueLex");
     var pRech = document.getElementById("sssPlaqueRech");
     var lexB = document.getElementById("sssLex");
@@ -132,13 +133,37 @@
     var minis = document.getElementById("lexMinis");
     if (!box || !minis) return;
     var BOOKS = ["4-5", "5-6", "6-7"];
-    var TOPICS = ["Овощи", "Фрукты", "Одежда", "Игрушки"];
+    var BOOK_TOPICS = { "4-5": ["Овощи", "Фрукты", "Одежда и обувь", "Игрушки", "Зимующие птицы", "Домашние животные", "Домашние птицы"], "5-6": ["Овощи", "Фрукты", "Одежда", "Игрушки"], "6-7": ["Овощи", "Фрукты", "Одежда", "Игрушки"] };
+    var TOPICS = BOOK_TOPICS["4-5"];
     var st = { b: BOOKS[0], t: TOPICS[0] };
     try {
       var raw = JSON.parse(localStorage.getItem("florko_lex") || "null");
-      if (raw && BOOKS.indexOf(raw.b) > -1 && TOPICS.indexOf(raw.t) > -1) st = raw;
+      if (raw && BOOKS.indexOf(raw.b) > -1 && BOOK_TOPICS[raw.b].indexOf(raw.t) > -1) st = raw;
     } catch (e) {}
+    function topicsFor(b) { return BOOK_TOPICS[b] || []; }
+    var TOPICS_IMG = {
+      "Овощи": ["lex-ovosh", 7, 1],
+      "Фрукты": ["lex-frukt", 7, 1],
+      "Одежда и обувь": ["lex-odezh", 6, 1],
+      "Игрушки": ["lex-igrush", 5, 1],
+      "Зимующие птицы": ["lex-zim", 5, 8],
+      "Домашние животные": ["lex-domzh", 6, 9],
+      "Домашние птицы": ["lex-dompt", 5, 7]
+    };
+    function topicHtml(t) {
+      var m = TOPICS_IMG[t];
+      var s = '<div class="lexb-pages">';
+      for (var i = 1; i <= m[1]; i++) {
+        s += '<img class="lexb-page" src="assets/homework/' + m[0] + '/str' + i + '.png?v=' + m[2] + '" alt="' + t + '. Пособие Арбековой 4-5, стр. ' + i + '" loading="lazy">';
+      }
+      return s + "</div>";
+    }
     function paint() {
+      var tps = topicsFor(st.b);
+      if (tps.indexOf(st.t) < 0) st.t = tps[0];
+      minis.innerHTML = '<span class="lex-cap">Тема</span>' + tps.map(function (t) {
+        return '<button type="button" class="zst sss-soon" data-lt="' + t + '" role="tab" aria-selected="false">' + t + "</button>";
+      }).join("");
       Array.prototype.forEach.call(box.children, function (b) {
         var on = b.getAttribute("data-lb") === st.b;
         b.classList.toggle("is-active", on);
@@ -151,13 +176,16 @@
       });
       var tt = document.getElementById("sssLexTitle");
       var tx = document.getElementById("sssLexText");
-      if (tt) tt.textContent = "Арбекова " + st.b + " · " + st.t;
-      if (tx) tx.textContent = "Отдыхаем — пособие «" + st.t + "» (" + st.b + ") появится здесь позже.";
+      if (tt) { tt.textContent = ""; tt.style.display = "none"; }
+      if (tx) {
+        if (TOPICS_IMG[st.t]) { tx.className = "lexb-wrap"; tx.innerHTML = topicHtml(st.t); }
+        else { tx.className = "l8-pending"; tx.textContent = "Отдыхаем — пособие «" + st.t + "» (" + st.b + ") появится здесь позже."; }
+      }
     }
-    box.innerHTML = BOOKS.map(function (b) {
+    box.innerHTML = '<span class="lex-cap">Пособие</span>' + BOOKS.map(function (b) {
       return '<button type="button" class="zst sss-soon" data-lb="' + b + '" role="tab" aria-selected="false">Арбекова ' + b + "</button>";
     }).join("");
-    minis.innerHTML = TOPICS.map(function (t) {
+    minis.innerHTML = '<span class="lex-cap">Тема</span>' + TOPICS.map(function (t) {
       return '<button type="button" class="zst sss-soon" data-lt="' + t + '" role="tab" aria-selected="false">' + t + "</button>";
     }).join("");
     box.addEventListener("click", function (e) {
@@ -628,9 +656,11 @@
       var sv = 1;
       try { sv = parseInt(localStorage.getItem("florko_sss_task"), 10) || 1; } catch (e) {}
       show(sv);
+      try { if (localStorage.getItem("florko_hw7_plaque") === "lex") setPlaque(true); } catch (e) {}
     }
   };
   var saved = "1";
   try { saved = localStorage.getItem("florko_sss_task") || "1"; } catch (e) {}
   show(parseInt(saved, 10) || 1);
+  try { if (localStorage.getItem("florko_hw7_plaque") === "lex") setPlaque(true); } catch (e) {}
 })();

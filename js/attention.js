@@ -27,8 +27,12 @@
   var hud = document.getElementById("attnHud");
   var heardEl = document.getElementById("attnHeard");
   var dial = document.getElementById("attnDial");
+  var minsWrap = document.getElementById("attnMins");
+  var minRange = document.getElementById("attnMinRange");
+  var minVal = document.getElementById("attnMinVal");
 
-  var DURATION = 300;
+  var MIN_KEY = "florko_attn_minutes_v1";
+  var DURATION = 180;
   var audio = new Audio();
   audio.preload = "auto";
   audio.addEventListener("ended", function () { playBox.classList.add("is-paused"); });
@@ -70,10 +74,25 @@
     if (p && p.catch) p.catch(function () {});
   }
 
+  function lowLimit() { return Math.min(60, Math.round(DURATION * 0.25)); }
+
+  function setMinutes(m) {
+    m = Math.min(Math.max(1, m | 0), 5);
+    DURATION = m * 60;
+    if (!running) { left = DURATION; }
+    if (minRange) minRange.value = String(m);
+    if (minVal) minVal.textContent = String(m);
+    try { localStorage.setItem(MIN_KEY, String(m)); } catch (e) {}
+    renderTime();
+  }
+
   function renderTime() {
     timeEl.textContent = fmt(Math.max(0, left));
-    if (left <= 60) timerBox.classList.add("is-low");
-    else timerBox.classList.remove("is-low");
+    timerBox.classList.toggle("is-low", left <= lowLimit());
+    var t = DURATION > 0 ? Math.max(0, Math.min(1, left / DURATION)) : 0;
+    var ts = t.toFixed(3);
+    timerBox.style.setProperty("--t", ts);
+    timerBox.style.setProperty("--e", (1 - t).toFixed(3));
   }
 
   function tick() {
@@ -93,6 +112,7 @@
     revealBox.hidden = true;
     playBox.hidden = false;
     if (hud) hud.hidden = false;
+    if (minsWrap) minsWrap.hidden = true;
   }
 
   function startGame() {
@@ -100,6 +120,7 @@
     if (!S.length) return;
     order = shuffle(S.slice());
     idx = 0; count = 0; left = DURATION; running = true; revealed = false;
+    timerBox.classList.add("is-running");
     if (heardEl) heardEl.textContent = "0";
     if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
     resetToPlay();
@@ -131,6 +152,8 @@
     playBox.hidden = true;
     revealBox.hidden = true;
     if (hud) hud.hidden = true;
+    timerBox.classList.remove("is-running");
+    if (minsWrap) minsWrap.hidden = false;
     countEl.textContent = String(count);
     endBox.hidden = false;
     burst();
@@ -208,6 +231,13 @@
   nextBtn.addEventListener("click", onNext);
   if (stopBtn) stopBtn.addEventListener("click", onStop);
   if (dial) dial.addEventListener("click", onReplay);
+
+  if (minRange) {
+    minRange.addEventListener("input", function () { setMinutes(minRange.value | 0); });
+  }
+  var savedMin = 3;
+  try { savedMin = parseInt(localStorage.getItem(MIN_KEY), 10) || 3; } catch (e) {}
+  setMinutes(savedMin);
 
   if (window.ATTN_SOUNDS) {
     var pre = document.createElement("link");
