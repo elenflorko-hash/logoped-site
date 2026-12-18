@@ -9,13 +9,3 @@ tmp_*.html
 .kilo/
 phon_gen_log.txt
 __pycache__/
-.tmp/
-*.bak
-/_*.html
-/_*.py
-/_*.js
-/_*.png
-/*.wav
-/*.m4a
-/image.png
-/image-1.png
