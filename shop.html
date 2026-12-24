@@ -58,6 +58,10 @@
     .shop-steps { background: var(--bg-alt); border-radius: var(--radius); padding: 26px; margin: 30px 0 40px; }
     .shop-steps h2 { font-size: 1.2rem; margin-bottom: 14px; }
     .shop-steps ol { margin-left: 20px; color: var(--ink-soft); display: grid; gap: 8px; }
+    .custom { display: flex; align-items: center; justify-content: space-between; gap: 22px; margin: 26px 0 4px; padding: 22px 26px; border: 1px solid #c9a24b; border-radius: var(--radius); background: linear-gradient(120deg, #f3efdf, #ece7d3 55%, #e6e0c8); }
+    .custom h3 { margin: 0 0 6px; font-size: 1.2rem; color: var(--ink); }
+    .custom p { margin: 0; color: var(--ink-soft); max-width: 660px; font-size: .95rem; }
+    @media (max-width: 760px) { .custom { flex-direction: column; align-items: stretch; text-align: center; } .custom .btn { align-self: center; } }
   </style>
 </head>
 <body>
@@ -75,7 +79,7 @@
     <section class="shop-hero">
       <div class="shop-hero__txt">
         <h1>Авторские пособия</h1>
-        <p>Игры-тренажёры и прописи, которые я <b>делаю сама</b> для своих занятий. Работают на любом компьютере и планшете <b>без интернета</b>; печатные листы приходят <b>PDF-файлом</b>.</p>
+        <p>Игры-тренажёры и прописи, которые я <b>делаю сама</b> для своих занятий. Всё в электронном виде: работает на любом компьютере и планшете <b>без интернета</b>.</p>
       </div>
       <img class="shop-hero__img" src="assets/shop/hero-girl.png" alt="Ребёнок играет в логопедическую игру, мама вырезает карточки">
     </section>
@@ -85,7 +89,7 @@
       <span class="combo__label">Большой набор логопеда</span>
       <h2>Полный комплект пособий (4&nbsp;в&nbsp;1)</h2>
       <ul class="combo__list">
-        <li>✔ Логопедический Доббль — онлайн + печатные карты</li>
+        <li>✔ Логопедический Доббль — онлайн-игра + листы А4 для печати</li>
         <li>✔ Игра «Покорми меня» с настраиваемыми наборами</li>
         <li>✔ «Неречевые звуки» — 166 карточек с записями</li>
         <li>✔ Школьные и логопедические прописи (конструктор)</li>
@@ -168,6 +172,14 @@
       </article>
     </section>
 
+    <section class="custom">
+      <div>
+        <h3>Изготовлю любую логопедическую игру или пособие на заказ</h3>
+        <p>Разработаю с нуля интерактивную игру для занятий или комплект карточек и рабочих листов для печати А4 строго под ваш запрос — под конкретный звук, лексическую тему, слоговую структуру или возраст ребёнка.</p>
+      </div>
+      <button type="button" class="btn buy" data-name="Индивидуальная игра / пособие" data-msg="Здравствуйте, Елена Николаевна! Хочу заказать разработку индивидуальной игры / пособия.">Обсудить и заказать</button>
+    </section>
+
     <section class="shop-steps">
       <h2>Как заказать</h2>
       <ol>
@@ -202,7 +214,7 @@
       function open(card, mode) {
         box();
         var name = card.dataset.name, price = card.dataset.price;
-        var msg = encodeURIComponent("Здравствуйте, Елена Николаевна! Хочу приобрести пособие «" + name + "».");
+        var msg = encodeURIComponent(card.dataset.msg || "Здравствуйте, Елена Николаевна! Хочу приобрести пособие «" + name + "».");
         mImgs.innerHTML = ""; mDesc.innerHTML = ""; mDesc.hidden = true; mPrice.hidden = true; mNote.hidden = true; mLinks.innerHTML = "";
         if (mode === "look") {
           mTitle.textContent = name + " — примеры"; mSub.textContent = "Крупные образцы карточек и листов.";
@@ -213,7 +225,7 @@
           mLinks.innerHTML = '<a class="btn btn--small" target="_blank" rel="noopener" href="' + TG + msg + '">Написать в Telegram</a><a class="btn btn--small" target="_blank" rel="noopener" href="' + WA + msg + '">Написать в WhatsApp</a>';
         } else {
           mTitle.textContent = name; mSub.textContent = "Оформление за один шаг — выберите мессенджер.";
-          mPrice.hidden = false; mPrice.textContent = price;
+          mPrice.hidden = !price; if (price) mPrice.textContent = price;
           mNote.hidden = false; mNote.textContent = "Пособие отправляется сразу после оплаты и работает на любом компьютере и планшете без интернета.";
           mLinks.innerHTML = '<a class="btn btn--small" target="_blank" rel="noopener" href="' + TG + msg + '">Написать в Telegram</a><a class="btn btn--small" target="_blank" rel="noopener" href="' + WA + msg + '">Написать в WhatsApp</a><a class="btn btn--small btn--outline" target="_blank" rel="noopener" href="' + VK + '">Написать во ВКонтакте</a><a class="btn btn--small btn--outline" href="mailto:florko.e@yandex.ru?subject=' + msg + '">Почта: florko.e@yandex.ru</a>';
         }
@@ -225,6 +237,7 @@
         card.querySelector(".info").addEventListener("click", function () { open(card, "info"); });
       });
       document.querySelector(".combo .buy").addEventListener("click", function () { open(this, "buy"); });
+      document.querySelector(".custom .buy").addEventListener("click", function () { open(this, "buy"); });
     })();
   </script>
 </body>
