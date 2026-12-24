@@ -15,7 +15,7 @@
     { ns: "sasha", codes: ["АЗОВ САША", "САША"], title: "Дневник Саши", sub: "Персональная программа домашних игр для Саши", games: ["wind", "hide"] },
     { ns: "molchun", codes: ["МОЛЧУН"], title: "Каталог игр — неговорящие", sub: "Стенд всех игр стадии «неговорящие» — только для логопеда", games: ["wind", "buba", "hide", "dandelion", "tree"] }
   ];
-  // Гейт по хосту: на боевом домене florko-logoped.ru каталог «МОЛЧУН» скрыт от обычного ученика (правило agents.md 14–15).
+  // Гейт по хосту: на боевом домене florko-logoped.ru каталоги «МОЛЧУН» и дневники ясель (ЗАПУСК РЕЧИ, ЭНДРЮ, САША) скрыты от обычного ученика (правило agents.md 14–15).
   // Единое правило тайной комнаты логопеда: в режиме teacher (mode=teacher, admin=1 или код ELENA2026)
   // все замки и заглушки снимаются — логопед видит на живом сайте все дневники, занятия и разделы любого ученика.
   var IS_PROD_SITE = !(location.protocol === "file:" || location.hostname === "" ||
@@ -34,7 +34,9 @@
   // Гейт действует только для обычного ученика на боевом домене; в режиме логопеда замки снимаются.
   var HIDDEN_ON_PROD = IS_PROD_SITE && !TEACHER_UNLOCK;
   if (HIDDEN_ON_PROD) {
-    for (var dx = DIARIES.length - 1; dx >= 0; dx--) if (DIARIES[dx].ns === "molchun") DIARIES.splice(dx, 1);
+    var HIDDEN_NS = { molchun: 1, start: 1, andrew: 1, sasha: 1 };
+    for (var dx = DIARIES.length - 1; dx >= 0; dx--) if (HIDDEN_NS[DIARIES[dx].ns]) DIARIES.splice(dx, 1);
+    if (!DIARIES.length) DIARIES = [{ ns: "none", codes: [], title: "Дневник", sub: "", games: [] }];
   }
   window.FLORKO_TEACHER = TEACHER_UNLOCK;
   window.FLORKO_PROD_HOST = HIDDEN_ON_PROD;

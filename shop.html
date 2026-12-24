@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Магазин пособий — Елена Николаевна Флорко, логопед-дефектолог</title>
+  <meta name="description" content="Авторские логопедические пособия: Доббль, «Покорми меня», «Неречевые звуки», прописи. Комплект со скидкой.">
+  <link rel="canonical" href="https://florko-logoped.ru/shop.html">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <style>
+    .shop-hero { padding: 34px 0 6px; display: flex; align-items: center; gap: 26px; }
+    .shop-hero__txt { flex: 1; }
+    .shop-hero__img { width: 40%; max-width: 400px; border-radius: 16px; box-shadow: 0 10px 26px rgba(60, 50, 30, .18); }
+    .shop-hero h1 { font-size: 2.1rem; margin-bottom: 12px; color: var(--olive-dark); }
+    .shop-hero p { max-width: 640px; margin: 0; color: var(--ink); font-size: 1.05rem; line-height: 1.5; }
+    .shop-hero p b { color: var(--olive-dark); }
+    @media (max-width: 760px) { .shop-hero { flex-direction: column-reverse; padding: 22px 0 6px; } .shop-hero__img { width: 100%; max-width: none; } }
+    .combo { position: relative; margin: 28px 0 26px; padding: 26px 30px 24px; border: 1px solid #c9a24b; border-radius: var(--radius); background: linear-gradient(120deg, #f3efdf, #ece7d3 55%, #e6e0c8); box-shadow: var(--shadow); overflow: hidden; }
+    .combo__fan { position: absolute; right: -20px; bottom: 14px; width: min(560px, 52%); opacity: .95; pointer-events: none; }
+    .combo__label { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--olive-dark); }
+    .combo h2 { font-size: 1.6rem; margin: 8px 0 10px; color: var(--ink); max-width: 560px; }
+    .combo__list { margin: 0 0 14px; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; color: var(--ink-soft); font-size: .95rem; max-width: 620px; }
+    .combo__price { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+    .combo__new { font-size: 1.5rem; font-weight: 800; color: var(--olive-dark); }
+    .combo__old { color: #9a948a; text-decoration: line-through; }
+    .combo__sale { background: #c9a24b; color: #fff; border-radius: 999px; font-size: .78rem; font-weight: 700; padding: 3px 10px; }
+    @media (max-width: 760px) { .combo__fan { display: none; } .combo__list { grid-template-columns: 1fr; } }
+    .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 8px 0 8px; }
+    .shop-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 0 24px 22px; display: flex; flex-direction: column; gap: 10px; }
+    .shop-card__img { width: calc(100% + 48px); margin: 0 -24px 6px; height: 240px; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; background: var(--bg-alt); }
+    .badge { position: absolute; top: 14px; left: 14px; background: rgba(255, 253, 249, .92); color: var(--olive-dark); border: 1px solid var(--line); border-radius: 999px; font-size: .78rem; font-weight: 700; padding: 4px 12px; }
+    .shop-card h2 { font-size: 1.25rem; }
+    .shop-card__pts { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; flex: 1; color: var(--ink-soft); font-size: .93rem; }
+    .shop-card__pts li { display: flex; gap: 8px; align-items: flex-start; }
+    .shop-card__pts svg { width: 17px; height: 17px; flex: none; margin-top: 3px; color: var(--olive); }
+    .shop-card__price { font-weight: 800; color: var(--olive-dark); font-size: 1.15rem; }
+    .shop-card__btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn--outline { background: transparent; color: var(--olive-dark); border: 2px solid var(--olive); }
+    .btn--outline:hover { background: var(--bg-alt); }
+    @media (max-width: 900px) { .shop-grid { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; } }
+    .modal { position: fixed; inset: 0; background: rgba(44, 42, 36, .55); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 60; }
+    .modal.is-open { display: flex; }
+    .modal__box { background: var(--surface); border-radius: var(--radius); max-width: 760px; width: 100%; max-height: 92vh; overflow: auto; padding: 26px 28px 24px; position: relative; box-shadow: 0 18px 48px rgba(0, 0, 0, .28); }
+    .modal__close { position: absolute; top: 10px; right: 12px; border: 0; background: var(--bg-alt); color: var(--ink); width: 34px; height: 34px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+    .modal h3 { margin: 0 0 4px; font-size: 1.3rem; color: var(--ink); }
+    .modal__sub { color: var(--ink-soft); margin: 0 0 14px; }
+    .modal__imgs { display: grid; gap: 14px; }
+    .modal__imgs img { width: 100%; border: 1px solid var(--line); border-radius: 12px; }
+    .modal__price { font-size: 1.4rem; font-weight: 800; color: var(--olive-dark); margin: 8px 0; }
+    .modal__note { background: var(--bg-alt); border-radius: 12px; padding: 14px 16px; color: var(--ink-soft); font-size: .93rem; margin: 10px 0 16px; }
+    .modal__desc { color: var(--ink); font-size: .95rem; line-height: 1.55; }
+    .modal__desc h4 { margin: 14px 0 4px; color: var(--olive-dark); font-size: 1rem; }
+    .modal__desc p { margin: 0 0 8px; }
+    .modal__desc ul { margin: 0 0 10px; padding-left: 20px; }
+    .modal__desc li { margin-bottom: 5px; }
+    .modal__links { display: grid; gap: 10px; }
+    .modal__links .btn { text-align: center; }
+    .shop-steps { background: var(--bg-alt); border-radius: var(--radius); padding: 26px; margin: 30px 0 40px; }
+    .shop-steps h2 { font-size: 1.2rem; margin-bottom: 14px; }
+    .shop-steps ol { margin-left: 20px; color: var(--ink-soft); display: grid; gap: 8px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Елена Николаевна Флорко<span class="logo__sub">логопед-дефектолог · Дубна</span></a>
+      <nav class="nav">
+        <a href="index.html" class="nav-pill">На главную</a>
+        <a href="homework.html" class="nav-pill">Ученикам</a>
+        <a href="mailto:florko.e@yandex.ru" class="btn btn--small">Написать</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="shop-hero">
+      <div class="shop-hero__txt">
+        <h1>Авторские пособия</h1>
+        <p>Игры-тренажёры и прописи, которые я <b>делаю сама</b> для своих занятий. Работают на любом компьютере и планшете <b>без интернета</b>; печатные листы приходят <b>PDF-файлом</b>.</p>
+      </div>
+      <img class="shop-hero__img" src="assets/shop/hero-girl.png" alt="Ребёнок играет в логопедическую игру, мама вырезает карточки">
+    </section>
+
+    <section class="combo">
+      <img class="combo__fan" src="assets/shop/banner-fan.png" alt="" loading="lazy">
+      <span class="combo__label">Большой набор логопеда</span>
+      <h2>Полный комплект пособий (4&nbsp;в&nbsp;1)</h2>
+      <ul class="combo__list">
+        <li>✔ Логопедический Доббль — онлайн + печатные карты</li>
+        <li>✔ Игра «Покорми меня» с настраиваемыми наборами</li>
+        <li>✔ «Неречевые звуки» — 166 карточек с записями</li>
+        <li>✔ Школьные и логопедические прописи (конструктор)</li>
+      </ul>
+      <div class="combo__price">
+        <span class="combo__new">1 690 ₽</span>
+        <span class="combo__old">2 360 ₽</span>
+        <span class="combo__sale">выгода 770 ₽</span>
+      </div>
+      <button type="button" class="btn btn--small buy" data-name="Полный комплект пособий (4 в 1)" data-price="1 690 ₽">Заказать весь комплект</button>
+    </section>
+
+    <section class="shop-grid" aria-label="Каталог пособий">
+      <article class="shop-card" data-name="Логопедический Доббль" data-price="490 ₽" data-imgs="assets/shop/ex-dobble2.png,assets/shop/ex-dobble3.png,assets/shop/ex-dobble4.png,assets/shop/cover-dobble.png">
+        <img class="shop-card__img" src="assets/shop/cover-dobble.png" alt="Логопедический Доббль" loading="lazy">
+        <span class="badge">от 3 лет</span>
+        <h2>Логопедический Доббль</h2>
+        <ul class="shop-card__pts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Слуховое внимание и быстрое называние слов на автоматизации звука</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Онлайн-игра + печатные листы А4: своё количество карточек и рамки</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Мастер карточек: собери свою карту — играй онлайн или печатай</li>
+        </ul>
+        <span class="shop-card__price">490 ₽</span>
+        <div class="shop-card__btns">
+          <button type="button" class="btn btn--small buy">Приобрести</button>
+          <button type="button" class="btn btn--small btn--outline info">Описание</button>
+          <button type="button" class="btn btn--small btn--outline look">Пример страниц</button>
+        </div>
+      </article>
+
+      <article class="shop-card" data-name="Игра «Покорми меня»" data-price="490 ₽" data-imgs="assets/shop/cover-pokormi.png,assets/shop/ex-kot.png,assets/shop/ex-tigr.png,assets/shop/ex-pokormi.png,assets/shop/ex-pokormi1.png">
+        <img class="shop-card__img" src="assets/shop/cover-pokormi.png" alt="Игра «Покорми меня»" loading="lazy">
+        <span class="badge">2,5–7 лет</span>
+        <h2>Игра «Покорми меня»</h2>
+        <ul class="shop-card__pts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Многоступенчатые инструкции от 1 до 4 ступеней — понимание речи</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>12 добрых героев и «Меню» — ребёнок сам выбирает, кого кормить</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Слоговая структура слова (1–4 классы) и звёздочки за правильные ответы</li>
+        </ul>
+        <span class="shop-card__price">490 ₽</span>
+        <div class="shop-card__btns">
+          <button type="button" class="btn btn--small buy">Приобрести</button>
+          <button type="button" class="btn btn--small btn--outline info">Описание</button>
+          <button type="button" class="btn btn--small btn--outline look">Пример страниц</button>
+        </div>
+      </article>
+
+      <article class="shop-card" data-name="Неречевые звуки (166 карточек)" data-price="890 ₽" data-imgs="assets/shop/ex-zvuki1.png,assets/shop/ex-zvuki2.png,assets/shop/ex-zvuki3.png,assets/shop/ex-zvuki4.png,assets/shop/cover-zvuki.png">
+        <img class="shop-card__img" src="assets/shop/cover-zvuki.png" alt="Неречевые звуки" loading="lazy">
+        <span class="badge">2–7 лет</span>
+        <h2>«Неречевые звуки» · 166 карточек</h2>
+        <ul class="shop-card__pts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Слуховое восприятие и понимание речи — база для запуска речи</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>166 карточек с авторскими иллюстрациями и чистыми записями</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Набор 2–8 карточек, перемешивание, счётчик «угадано/всего»</li>
+        </ul>
+        <span class="shop-card__price">890 ₽</span>
+        <div class="shop-card__btns">
+          <button type="button" class="btn btn--small buy">Приобрести</button>
+          <button type="button" class="btn btn--small btn--outline info">Описание</button>
+          <button type="button" class="btn btn--small btn--outline look">Пример страниц</button>
+        </div>
+      </article>
+
+      <article class="shop-card" data-name="Школьные и логопедические прописи (конструктор)" data-price="490 ₽" data-imgs="assets/shop/ex-propisi1.png,assets/shop/ex-propisi2.png,assets/shop/ex-propisi3.png,assets/shop/cover-propisi.png">
+        <img class="shop-card__img" src="assets/shop/cover-propisi.png" alt="Прописи" loading="lazy" style="object-fit:contain;background:#f7f1e8">
+        <span class="badge">5–10 лет · 1–4 класс</span>
+        <h2>Школьные и логопедические прописи</h2>
+        <ul class="shop-card__pts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Конструктор листов А4: имя ребёнка, его слова, чистоговорки, тексты</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>9 разлиновок и 4 вида шрифта: от точек для обводки до письма самому</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Цветное выделение гласных и согласных — помощь при путанице букв</li>
+        </ul>
+        <span class="shop-card__price">490 ₽</span>
+        <div class="shop-card__btns">
+          <button type="button" class="btn btn--small buy">Приобрести</button>
+          <button type="button" class="btn btn--small btn--outline info">Описание</button>
+          <button type="button" class="btn btn--small btn--outline look">Пример страниц</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="shop-steps">
+      <h2>Как заказать</h2>
+      <ol>
+        <li>Нажмите «Приобрести» — выберите Telegram, WhatsApp или ВКонтакте, сообщение уже готово.</li>
+        <li>Напишите звук и возраст ребёнка — подскажу уровень и посчитаю стоимость под задачу.</li>
+        <li>Пособие приходит сразу после оплаты: файлы для компьютера или PDF для печати.</li>
+      </ol>
+      <p style="margin-top:12px;color:var(--ink-soft)">Или напишите: <a href="mailto:florko.e@yandex.ru">florko.e@yandex.ru</a></p>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var TG = "https://t.me/Elen_Florko?text=", WA = "https://wa.me/79267214261?text=", VK = "https://vk.com/eflorko";
+      var modal = null, mTitle, mSub, mPrice, mNote, mLinks, mImgs, mDesc;
+      var DESCS = {
+        "Логопедический Доббль": "<p>Авторская настольная игра «Доббль» от логопеда-дефектолога для автоматизации и дифференциации звуков, развития внимания, скорости реакции и речи у детей от 3 лет. Теперь вы сами создаете свои доббли!</p><h4>Как устроено</h4><p>В тренажере есть уровень «Игра» и «Мастер карточек». Мастер карточек дает возможность распечатать и вырезать готовый материал.</p><h4>Что входит в комплект и варианты карточек</h4><ul><li>Готовый формат на листах А4 (удобно выбирать количество карточек на листе и форму рамки — круглую или квадратную).</li><li>3 уровня сложности: 4 картинки на карточке (для малышей 3–4 лет), 6 картинок (оптимально для дошкольников 4–6 лет) и 8 картинок (классический вариант для детей 6+ и взрослых).</li><li>Гибкая настройка под любую задачу: вы сможете легко подготавливать свои колоды под нужный звук (С, З, Ш, Ж, Л, Р и др.) или лексическую тему («Фрукты и ягоды», «Овощи», «Животные» и любые другие).</li><li>Готовые наборы на автоматизацию звуков уже включены в комплект.</li></ul>",
+        "Игра «Покорми меня»": "<p>Авторское логопедическое пособие «Покорми меня» от логопеда-дефектолога для запуска речи, развития слухоречевой памяти, понимания речи и отработки слоговой структуры слова у детей от 2,5 до 7 лет.</p><p>Подойдёт для индивидуальных и групповых занятий дома, в детском саду и в кабинете логопеда. В комплекте собраны яркие авторские иллюстрации в едином книжном стиле.</p><h4>Что входит в пособие и как строятся занятия</h4><ul><li>Выбор персонажей на любой вкус: 12 добрых героев (ребята Таня и Петя, Котёнок, Щенок, Лисёнок, Зайчонок, Волчонок, Медвежонок, Тигрёнок, Слонёнок, Пингвинёнок, Енотик) — ребёнок сам выбирает, кого будет угощать.</li><li>Тренировка слуховой памяти и внимания: многоступенчатые речевые инструкции от 1 до 4 ступеней («Дай Тане кашу», «Дай Пете воду, а Тане пюре» и др.) с проверкой понимания и отличием съедобного от несъедобного.</li><li>Отработка слоговой структуры слова (1–4 классы): подбор продуктов по классам слоговой сложности, иллюстрированное «Меню» для знакомства со словами и отдельный тренажёр послогового проговаривания с цветными кружочками-повторами (3 раза по слогам).</li><li>Наглядная система поощрения (звёздочки за правильные ответы), поддерживающая интерес ребёнка на протяжении всего занятия.</li></ul>",
+        "Неречевые звуки (166 карточек)": "<p>Авторское дидактическое пособие «Неречевые звуки» от логопеда-дефектолога для развития слухового внимания, неречевого слуха, памяти и запуска речи у детей от 2 до 7 лет.</p><p>Подойдёт для индивидуальных и групповых занятий дома, в детском саду и в кабинете логопеда. В комплекте собраны 166 ярких авторских иллюстраций в едином книжном стиле.</p><h4>Что входит в пособие и как строятся занятия</h4><ul><li>166 тематических карточек со звуковыми образами: звуки природы, животные и птицы, бытовые шумы дома, транспорт, музыкальные инструменты, действия и звуки человека.</li><li>4 уровня сложности: выбор от 2 до 8 карточек одновременно (удобно начинать с малышей 2–3 лет с выбора из 2 картинок и постепенно усложнять до 8).</li><li>Удобная разбивка по наборам (по 8 карточек в серии) и возможность перемешивать порядок расположения, чтобы ребёнок опирался именно на слух, а не запоминал место картинки.</li><li>Подробная памятка для родителей и педагогов с рекомендациями, как правильно проводить слуховые игры.</li></ul>",
+        "Школьные и логопедические прописи (конструктор)": "<p>Авторские рабочие прописи от логопеда-дефектолога для подготовки к школе, учеников 1–4 классов и коррекции почерка.</p><p>Вы сможете сами легко подготавливать индивидуальные листы А4 под любой запрос: с именем ребёнка, сложными словами, слоговыми таблицами, чистоговорками или текстами из школьной программы. И всегда под рукой.</p><h4>Варианты оформления листов</h4><ul><li>9 видов разлиновки: частая косая (мазинская), узкая косая (1 класс), узкая линейка (2 класс), широкая линейка, широкая с пунктиром, крупная клетка 7 и 10 мм, клетка 5 мм, чистый лист.</li><li>4 варианта шрифта для тренировки: точками для обводки, контурный (полый), светло-серый и сплошной образец.</li><li>Прописной и печатный шрифт (включая заглавные печатные буквы для дошкольников 5–6 лет и цифры).</li><li>Логопедическое выделение букв цветом: гласные — красным, согласные — синим, помощь при путанице букв (б–д и др.).</li><li>Удобный формат для занятий: образец в начале строки + пустое место для самостоятельного письма, строка «Имя / Дата» сверху листа.</li></ul>"
+      };
+      function box() {
+        if (modal) return;
+        modal = document.createElement("div"); modal.className = "modal";
+        modal.innerHTML = '<div class="modal__box"><button class="modal__close" type="button">✕</button><h3></h3><p class="modal__sub"></p><div class="modal__desc"></div><div class="modal__imgs"></div><div class="modal__price"></div><div class="modal__note"></div><div class="modal__links"></div></div>';
+        document.body.appendChild(modal);
+        mTitle = modal.querySelector("h3"); mSub = modal.querySelector(".modal__sub");
+        mPrice = modal.querySelector(".modal__price"); mNote = modal.querySelector(".modal__note");
+        mLinks = modal.querySelector(".modal__links"); mImgs = modal.querySelector(".modal__imgs");
+        mDesc = modal.querySelector(".modal__desc");
+        modal.addEventListener("click", function (e) { if (e.target === modal || e.target.classList.contains("modal__close")) modal.classList.remove("is-open"); });
+      }
+      function open(card, mode) {
+        box();
+        var name = card.dataset.name, price = card.dataset.price;
+        var msg = encodeURIComponent("Здравствуйте, Елена Николаевна! Хочу приобрести пособие «" + name + "».");
+        mImgs.innerHTML = ""; mDesc.innerHTML = ""; mDesc.hidden = true; mPrice.hidden = true; mNote.hidden = true; mLinks.innerHTML = "";
+        if (mode === "look") {
+          mTitle.textContent = name + " — примеры"; mSub.textContent = "Крупные образцы карточек и листов.";
+          (card.dataset.imgs || "").split(",").forEach(function (u) { if (!u) return; var i = document.createElement("img"); i.src = u; i.alt = name; mImgs.appendChild(i); });
+        } else if (mode === "info") {
+          mTitle.textContent = name; mSub.textContent = "Об игре и её механике.";
+          mDesc.hidden = false; mDesc.innerHTML = DESCS[name] || "";
+          mLinks.innerHTML = '<a class="btn btn--small" target="_blank" rel="noopener" href="' + TG + msg + '">Написать в Telegram</a><a class="btn btn--small" target="_blank" rel="noopener" href="' + WA + msg + '">Написать в WhatsApp</a>';
+        } else {
+          mTitle.textContent = name; mSub.textContent = "Оформление за один шаг — выберите мессенджер.";
+          mPrice.hidden = false; mPrice.textContent = price;
+          mNote.hidden = false; mNote.textContent = "Пособие отправляется сразу после оплаты и работает на любом компьютере и планшете без интернета.";
+          mLinks.innerHTML = '<a class="btn btn--small" target="_blank" rel="noopener" href="' + TG + msg + '">Написать в Telegram</a><a class="btn btn--small" target="_blank" rel="noopener" href="' + WA + msg + '">Написать в WhatsApp</a><a class="btn btn--small btn--outline" target="_blank" rel="noopener" href="' + VK + '">Написать во ВКонтакте</a><a class="btn btn--small btn--outline" href="mailto:florko.e@yandex.ru?subject=' + msg + '">Почта: florko.e@yandex.ru</a>';
+        }
+        modal.classList.add("is-open");
+      }
+      document.querySelectorAll(".shop-card").forEach(function (card) {
+        card.querySelector(".buy").addEventListener("click", function () { open(card, "buy"); });
+        card.querySelector(".look").addEventListener("click", function () { open(card, "look"); });
+        card.querySelector(".info").addEventListener("click", function () { open(card, "info"); });
+      });
+      document.querySelector(".combo .buy").addEventListener("click", function () { open(this, "buy"); });
+    })();
+  </script>
+</body>
+</html>
