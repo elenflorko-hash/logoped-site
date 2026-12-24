@@ -1419,8 +1419,14 @@ window.HW_GAMES = (function () {
       var a = window.ZVUKI_AUTHORS && (window.ZVUKI_AUTHORS[n] || window.ZVUKI_AUTHORS["*"]);
       if (!a) { box.innerHTML = ""; return; }
       box.innerHTML = a.map(function (au, i) {
-        return '<span class="l8-tab ' + au.cls + '" style="top:' + (i * 60) + 'px"><span>' + au.name + '</span></span>';
+        return '<button type="button" class="l8-tab ' + au.cls + '" style="top:' + (i * 60) + 'px" data-ztab="c" aria-controls="zBlockC"><span>' + au.name + '</span></button>';
       }).join("");
+      Array.prototype.forEach.call(box.querySelectorAll("[data-ztab]"), function (b) {
+        b.addEventListener("click", function () {
+          var p = document.querySelector('.z-rail .zst[data-ztab="' + b.getAttribute("data-ztab") + '"]');
+          if (p) p.click();
+        });
+      });
     }
     function show(n) {
       if (!list) return;
@@ -2211,7 +2217,7 @@ window.HW_GAMES = (function () {
        paint();
     }
     (function () {
-    var rail = document.querySelector(".z-rail");
+    var rail = document.querySelector("#hwPanel6 .z-rail");
     var p6 = document.getElementById("hwPanel6");
     if (!rail || !p6) return;
     function railSync() {
@@ -2222,12 +2228,35 @@ window.HW_GAMES = (function () {
       rail.style.position = "fixed";
       rail.style.zIndex = "6";
       rail.style.left = Math.round(pr.right - 196) + "px";
-      rail.style.top = Math.max(Math.round(pr.top), -2) + "px";
+      var topPos = Math.max(Math.round(pr.top), 96);
+      if (topPos > innerHeight - 500) topPos = Math.max(96, innerHeight - 500);
+      rail.style.top = topPos + "px";
     }
     window.addEventListener("scroll", railSync, { passive: true });
     window.addEventListener("resize", railSync);
-    if (window.MutationObserver) { new MutationObserver(railSync).observe(p6, { attributes: true, attributeFilter: ["hidden"] }); }
+    if (window.MutationObserver) { new MutationObserver(railSync).observe(p6, { attributes: true, attributeFilter: ["hidden"], subtree: true }); }
     railSync();
+  })();
+  (function () {
+    var rail = document.querySelector("#hwPanel4 .z-rail");
+    var p4 = document.getElementById("hwPanel4");
+    if (!rail || !p4) return;
+    function railSync4() {
+      if (p4.hidden) { rail.style.visibility = "hidden"; return; }
+      var pr = p4.getBoundingClientRect();
+      if (pr.width === 0) { rail.style.visibility = "hidden"; return; }
+      rail.style.visibility = "";
+      rail.style.position = "fixed";
+      rail.style.zIndex = "6";
+      rail.style.left = Math.round(pr.right - 196) + "px";
+      var topPos = Math.max(Math.round(pr.top), 96);
+      if (topPos > innerHeight - 500) topPos = Math.max(96, innerHeight - 500);
+      rail.style.top = topPos + "px";
+    }
+    window.addEventListener("scroll", railSync4, { passive: true });
+    window.addEventListener("resize", railSync4);
+    if (window.MutationObserver) { new MutationObserver(railSync4).observe(p4, { attributes: true, attributeFilter: ["hidden"], subtree: true }); }
+    railSync4();
   })();
   enhance(document.getElementById("zLessonC"), "C");
     enhance(document.getElementById("zLessonR"), "R");
