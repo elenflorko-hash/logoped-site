@@ -131,9 +131,9 @@
 
     <section class="combo" id="setbuilder">
       <img class="combo__fan" src="assets/shop/banner-fan.png?v=2" alt="" loading="lazy">
-      <span class="combo__label">Набор логопеда · скидка до 35%</span>
+      <span class="combo__label">Набор логопеда · скидка до 30%</span>
       <h2>Соберите свой набор логопеда</h2>
-      <p class="combo__hint">Отметьте «Добавить в набор со скидкой» на карточках ниже — здесь появится список выбранных игр и расчёт: 2 игры — скидка&nbsp;15%, 3 игры — 25%, 4 и более — 35%.</p>
+      <p class="combo__hint">Отметьте «Добавить в набор со скидкой» на карточках ниже — здесь появится список выбранных игр и расчёт: 2 игры — скидка&nbsp;10%, 3 игры — 20%, 4 и более — 30%.</p>
       <ul class="setitems" id="setitems" hidden></ul>
       <p class="setempty" id="setempty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.3 11a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/><path d="M3.5 8h17"/></svg>Корзина пуста</p>
       <div class="combo__price off" id="setsum"></div>
@@ -318,7 +318,7 @@
         { name: "Игра «Закрой-ка»", short: "Игра «Закрой-ка»", price: 300 }
       ];
       function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0") + " ₽"; }
-      function disc(n) { return n >= 4 ? 35 : n === 3 ? 25 : n === 2 ? 15 : 0; }
+      function disc(n) { return n >= 4 ? 30 : n === 3 ? 20 : n === 2 ? 10 : 0; }
       function plural(n, one, few, many) { var m10 = n % 10, m100 = n % 100; return (m10 === 1 && m100 !== 11) ? one : (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) ? few : many; }
       var CK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>';
       function selected() { var s = []; document.querySelectorAll(".setadd input:checked").forEach(function (c) { s.push(c.dataset.setname); }); return s; }
