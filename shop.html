@@ -84,6 +84,7 @@
     .btn--outline { background: transparent; color: var(--olive-dark); border: 2px solid var(--olive); }
     .btn--outline:hover { background: var(--bg-alt); }
     @media (max-width: 900px) { .shop-grid { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; } }
+    @media (max-width: 560px) { .header__inner { flex-wrap: wrap; gap: 8px 14px; } .nav { flex-wrap: wrap; gap: 8px; } }
     .modal { position: fixed; inset: 0; background: rgba(44, 42, 36, .55); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 60; }
     .modal.is-open { display: flex; }
     .modal__box { background: var(--surface); border-radius: var(--radius); max-width: 760px; width: 100%; max-height: 92vh; overflow: auto; padding: 26px 28px 24px; position: relative; box-shadow: 0 18px 48px rgba(0, 0, 0, .28); }
@@ -141,7 +142,7 @@
     </section>
 
     <section class="shop-grid" aria-label="Каталог пособий">
-      <article class="shop-card" data-name="Логопедический Доббль" data-price="490 ₽" data-imgs="assets/shop/ex-dobble2.png?v=2,assets/shop/ex-dobble3.png?v=2,assets/shop/ex-dobble4.png?v=2,assets/shop/cover-dobble.png?v=2">
+      <article class="shop-card" data-name="Логопедический Доббль" data-price="490 ₽" data-imgs="assets/shop/ex-dobble2.png?v=2,assets/shop/ex-dobble3.png?v=2,assets/shop/ex-dobble4.png?v=2,assets/shop/ex-dobble5.png?v=1">
         <img class="shop-card__img" src="assets/shop/cover-dobble.png?v=2" alt="Логопедический Доббль" loading="lazy">
         <span class="badge">от 3 лет</span>
         <h2>Логопедический Доббль</h2>
@@ -159,7 +160,7 @@
         </div>
       </article>
 
-      <article class="shop-card" data-name="Игра «Покорми меня»" data-price="490 ₽" data-imgs="assets/shop/cover-pokormi.png?v=3,assets/shop/ex-kot.png?v=2,assets/shop/ex-tigr.png?v=2,assets/shop/ex-pokormi.png?v=2,assets/shop/ex-pokormi1.png?v=2">
+      <article class="shop-card" data-name="Игра «Покорми меня»" data-price="490 ₽" data-imgs="assets/shop/ex-tigr.png?v=2,assets/shop/ex-pokormi.png?v=2,assets/shop/ex-pokormi1.png?v=2">
         <img class="shop-card__img" src="assets/shop/cover-pokormi.png?v=3" alt="Игра «Покорми меня»" loading="lazy">
         <span class="badge">2,5–7 лет</span>
         <h2>Игра «Покорми меня»</h2>
@@ -176,7 +177,7 @@
         </div>
       </article>
 
-      <article class="shop-card" data-name="«Неречевые звуки» · 166 карточек" data-price="890 ₽" data-imgs="assets/shop/ex-zvuki1.png?v=2,assets/shop/ex-zvuki2.png?v=2,assets/shop/ex-zvuki3.png?v=2,assets/shop/ex-zvuki4.png?v=2,assets/shop/cover-zvuki.png?v=2">
+      <article class="shop-card" data-name="«Неречевые звуки» · 166 карточек" data-price="890 ₽" data-imgs="assets/shop/ex-zvuki1.png?v=2,assets/shop/ex-zvuki2.png?v=2,assets/shop/ex-zvuki3.png?v=2,assets/shop/ex-zvuki4.png?v=2">
         <div class="cover cover-zv" role="img" aria-label="Неречевые звуки: сова и дятел на карточках">
           <img class="pc pc--l" src="assets/shop/zvuki-filin.png?v=2" alt="Сова" loading="lazy">
           <img class="pc pc--r" src="assets/shop/zvuki-dyatel.png?v=2" alt="Дятел" loading="lazy">
@@ -214,7 +215,7 @@
         </div>
       </article>
 
-      <article class="shop-card" data-name="Игра «Закрой-ка»" data-price="300 ₽" data-imgs="assets/shop/ex-zakroyka.png?v=2,dist/zakroy-img/toys/вертолет_игрушечный.png,dist/zakroy-img/fruits/яблоко.png,dist/zakroy-img/veggies/помидор.png">
+      <article class="shop-card" data-name="Игра «Закрой-ка»" data-price="300 ₽" data-imgs="assets/shop/ex-zakroyka.png?v=2,assets/shop/ex-zakroyka1.png?v=1,assets/shop/ex-zakroyka2.png?v=1">
         <div class="cover cover-zk" role="img" aria-label="Закрой-ка: накрой цветной фишкой нужную игрушку">
           <img class="pc pc--l" src="dist/zakroy-img/toys/юла.png" alt="Юла" loading="lazy">
           <img class="pc pc--m" src="dist/zakroy-img/toys/плюшевый_мишка.png" alt="Плюшевый мишка" loading="lazy">
